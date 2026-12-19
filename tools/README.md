@@ -34,3 +34,18 @@ node pdf.js biru-langit --no-colophon      # skip the last credits page
 
 The pen name lives in `penulis.json` (`{ "penulis": "Tim Bapak Kumis" }`); `--penulis "Nama lain"` overrides it for one run.
 Fonts load from Google Fonts, so the first run needs internet. `pdf/` is git-ignored.
+
+## Checking on old Safari (iPadOS 16)
+
+Older iPads run Safari 16. To check a change there, serve `site/` and run WebKit 16.0 from Playwright's 1.25 image:
+
+```sh
+cd site && python3 -m http.server 8766 &
+docker run --rm --network host -v /tmp:/out -v "$PWD/../tools/safari16/check.py:/t.py" \
+  mcr.microsoft.com/playwright/python:v1.25.0-focal \
+  python3 /t.py http://localhost:8766/ dark / /cerita/giliran-kiki.html
+```
+
+It prints any script errors and saves screenshots to /tmp. Two things to avoid:
+- Wrap page scripts in `(function(){ … })();`, not a bare `{ … }` block. Safari before 16.4 can't see the block's `const`/`let` from functions declared in it.
+- `light-dark()` needs Safari 17.5. Every page keeps a `@supports not (color:light-dark(#000,#fff))` block with plain colours. Add a new colour there too.

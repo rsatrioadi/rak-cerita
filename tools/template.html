@@ -9,8 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1b1922);--ink:light-dark(#2a2320,#f6efe4);--soft:light-dark(#76665a,#b9ad9f);--card:light-dark(#ffffff,#25222e);--shelf:light-dark(#c98b55,#6b4a33);--acc:#e63946}
+:root{color-scheme:light dark;--ld1:light-dark(#f1dfc4,#2f2b38);--ld2:light-dark(#ecd7b8,#14121a);--ld3:light-dark(#e8d3b2,#3a3545);--ld4:light-dark(#fff1d6,#33303d);--bg:light-dark(#fff6e6,#1b1922);--ink:light-dark(#2a2320,#f6efe4);--soft:light-dark(#76665a,#b9ad9f);--card:light-dark(#ffffff,#25222e);--shelf:light-dark(#c98b55,#6b4a33);--acc:#e63946}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Safari before 17.5 has no light-dark(): plain colours for it. */
+@supports not (color:light-dark(#000,#fff)){:root,:root[data-theme=light]{--bg:#fff6e6;--ink:#2a2320;--soft:#76665a;--card:#ffffff;--shelf:#c98b55;--ld1:#f1dfc4;--ld2:#ecd7b8;--ld3:#e8d3b2;--ld4:#fff1d6;}@media(prefers-color-scheme:dark){:root{--bg:#1b1922;--ink:#f6efe4;--soft:#b9ad9f;--card:#25222e;--shelf:#6b4a33;--ld1:#2f2b38;--ld2:#14121a;--ld3:#3a3545;--ld4:#33303d;}}:root[data-theme=dark]{--bg:#1b1922;--ink:#f6efe4;--soft:#b9ad9f;--card:#25222e;--shelf:#6b4a33;--ld1:#2f2b38;--ld2:#14121a;--ld3:#3a3545;--ld4:#33303d;}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -22,7 +24,7 @@ h1{font:700 clamp(40px,6vw,60px)/1.05 "Patrick Hand",Andika,sans-serif;margin:0 
 .lead{margin:0;max-width:34em;font-size:18px}
 .hero{flex:0 1 420px;display:block;align-self:flex-end}
 .hero svg{display:block;width:100%;height:auto}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid light-dark(#f1dfc4,#2f2b38)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ld1)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;font:700 16px Andika,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--c,var(--ink));background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
@@ -37,7 +39,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 16px 48px}
 .badge{display:inline-grid;place-items:center;min-width:52px;height:52px;padding:0 10px;border-radius:16px;background:var(--c);color:#fff;font:700 26px Andika,sans-serif}
 .lvl>p{margin:0 0 16px;color:var(--soft);max-width:44em}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px 20px;padding-bottom:18px;border-bottom:12px solid var(--shelf);border-radius:0 0 4px 4px}
-.book{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 light-dark(#ecd7b8,#14121a),0 8px 20px -10px #0005;transition:transform .15s}
+.book{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 var(--ld2),0 8px 20px -10px #0005;transition:transform .15s}
 .book:hover{transform:translateY(-4px) rotate(-.4deg)}
 .cov{aspect-ratio:8/5;background:#cfe9f7;position:relative}
 .cov svg{display:block;width:100%;height:100%}
@@ -46,8 +48,8 @@ main{max-width:1240px;margin:0 auto;padding:8px 16px 48px}
 .meta b{font:700 24px/1.15 "Patrick Hand",Andika,sans-serif}
 .meta span{font-size:15px;color:var(--soft)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.tags i{font-style:normal;font-size:14px;padding:2px 10px;border-radius:999px;background:light-dark(#fff1d6,#33303d)}
-.empty{color:var(--soft);font-size:16px;margin:30px 0 0;padding-top:16px;border-top:2px dashed light-dark(#e8d3b2,#3a3545)}
+.tags i{font-style:normal;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--ld4)}
+.empty{color:var(--soft);font-size:16px;margin:30px 0 0;padding-top:16px;border-top:2px dashed var(--ld3)}
 @media(max-width:600px){.hero{flex-basis:100%;max-width:300px;margin:0 auto}.top div{padding-bottom:8px}}
 footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-size:15px}
 .drift{animation:drift 7s ease-in-out infinite alternate}.drift.slow{animation-duration:11s}
@@ -89,7 +91,8 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font
 __COVERS__
 
 <script>
-{
+/* An IIFE, not a bare { } block: Safari before 16.4 loses the block's let/const inside functions declared in a bare block. */
+(function(){
 /* ---------- To add a book: add one entry here and one <template data-cover="id"> above. ---------- */
 const BOOKS=[
  {id:'giliran-kiki',title:'Giliran Kiki',level:'A',url:'https://claude.ai/artifact/SboNgRGJVw6QyatE91PfCa',
@@ -136,7 +139,7 @@ document.getElementById('chips').addEventListener('click',e=>{
 });
 addEventListener('claude:export',e=>e.detail.setRows('#shelves',BOOKS.map(b=>({Judul:b.title,Jenjang:b.level,Tema:b.strand,Ringkasan:b.blurb,Halaman:b.pages,Kata:b.words,Tautan:b.url}))));
 draw();
-}
+})();
 </script>
 </body>
 </html>
