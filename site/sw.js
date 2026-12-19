@@ -1,6 +1,6 @@
 /* Rak cerita service worker: makes the app installable and readable offline.
    When you add a book, add its page to PAGES and bump VERSION. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'rak-cerita-' + VERSION;
 const FONTS = 'rak-cerita-fonts';
 const PAGES = [

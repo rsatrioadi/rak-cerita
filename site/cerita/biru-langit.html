@@ -254,7 +254,7 @@ const hand=()=>'';
 function box(x,y,s=1,state='full',lid=false){
  let c='';COLS.forEach((col,i)=>{if(state!=='full'&&col===SKY)return;const tall=col===SKY;c+=piece(-55+i*10,-12,0,tall?36:28,true,col)});
  const extra=state==='gap'?piece(78,14,80,16,false)+piece(80,2,96,16,true):'';
- return `<g transform="translate(${x} ${y}) scale(${s})"><g data-w="krayon">${lid?`<rect x="-64" y="-74" width="128" height="40" rx="4" fill="#f2b705" transform="rotate(-8 -64 -34)"/>`:''}${c}<rect x="-64" y="-14" width="128" height="36" rx="5" fill="#ffd23f"/><path d="M-64 -14 h128 v8 h-128z" fill="#f2b705"/><text x="0" y="14" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="15" fill="#c8553d">KRAYON 12 WARNA</text>${extra}</g></g>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><g data-w="krayon">${lid?`<rect x="-64" y="-74" width="128" height="40" rx="4" fill="#f2b705" transform="rotate(-8 -64 -34)"/>`:''}${c}<rect x="-64" y="-14" width="128" height="36" rx="5" fill="#ffd23f"/><path d="M-64 -14 h128 v8 h-128z" fill="#f2b705"/><text x="0" y="13" text-anchor="middle" font-family="Andika,'Trebuchet MS',sans-serif" font-weight="700" font-size="15" fill="#c8553d" textLength="104" lengthAdjust="spacingAndGlyphs">KRAYON 12 WARNA</text>${extra}</g></g>`;
 }
 const paperSheet=(x,y,w,h,inner='',id='')=>`<g transform="translate(${x} ${y})"><g ${id?`id="${id}"`:''} data-w="kertas"><path d="M10 0 H${w} L${w-10} ${h} H0Z" fill="#fffdf6" stroke="#e5d9c0" stroke-width="2"/>${inner}</g></g>`;
 const waves=(n,cls='')=>[0,1,2].map(i=>`<path class="${cls}w${i+1}" ${cls?'opacity="0"':''} d="M14 ${18+i*12} q10 -8 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="${SKY}" stroke-width="4" stroke-linecap="round"/>`).slice(0,n).join('');
@@ -290,10 +290,10 @@ S[8]=()=>`${classroom()}<path d="M-40 380 L200 380 L230 430 L-60 430Z" fill="#d9
  ${person({...NARA,x:440,y:470,arms:'hold',mood:'neutral'})}${heart(440,368)}${piece(428,386,-20,14,true)}${piece(452,388,24,14,false)}`;
 S[9]=()=>`${classroom()}${person({...NARA,x:330,y:470,arms:'offer',mood:'sad'})}${piece(388,370,-14,14,true)}${piece(398,372,20,14,false)}${person({...SARI,x:530,y:470,flip:true,mood:'neutral'})}`;
 S[10]=()=>`${classroom()}${person({...NARA,x:300,y:470,mood:'sad'})}${person({...SARI,x:500,y:470,arms:'cross',mood:'sad'})}`;
-S[11]=()=>`${classroom()}<g transform="translate(470 230)"><circle r="26" fill="#fff" stroke="#6b5a4a" stroke-width="5"/><path d="M0 0V-14" stroke="#2b2220" stroke-width="4" stroke-linecap="round"/><g class="spin slow"><path d="M0 0V-20" stroke="#e63946" stroke-width="3" stroke-linecap="round"/><circle r="3" fill="none"/><circle cy="20" r="0.1" fill="none"/></g></g>
+S[11]=()=>`${classroom()}<g transform="translate(470 230)"><circle r="26" fill="#fff" stroke="#6b5a4a" stroke-width="5"/><path d="M0 0V-14" stroke="#2b2220" stroke-width="4" stroke-linecap="round"/><g><path d="M0 0V-20" stroke="#e63946" stroke-width="3" stroke-linecap="round"/><circle r="3" fill="#2b2220"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/></g></g>
  ${person({...NARA,x:300,y:455,mood:'neutral'})}${person({...SARI,x:470,y:455,mood:'sad'})}${tableTop}${piece(390,410,-20,14,true)}${piece(404,412,24,14,false)}`;
 S[12]=()=>`${classroom()}${person({...NARA,x:280,y:455,mood:'happy'})}${person({...SARI,x:480,y:455,arms:'both',mood:'big'})}${piece(432,310,-10,14,true)}${piece(528,310,10,14,false)}${tableTop}
- ${star(430,260,1,0)}${star(530,250,.9,.5)}${star(480,220,1.1,1)}${word('Dua biru!',480,170,SKY,34,'bob')}`;
+ ${star(430,260,1,0)}${star(530,250,.9,.5)}${star(480,220,1.1,1)}${word('Aha!',480,170,SKY,40,'bob')}`;
 S[13]=()=>`${classroom()}${person({...NARA,x:300,y:455,mood:'happy'})}${person({...SARI,x:500,y:455,mood:'happy'})}${tableTop}
  ${hand(330,404,NARA.skin)}${hand(470,404,SARI.skin)}
  <g id="h13a" transform="translate(392 410)">${piece(0,0,70,14,true)}</g><g id="h13b" transform="translate(410 414)">${piece(0,0,110,14,false)}</g>`;
@@ -318,7 +318,7 @@ const T=[null,
 'Nara bilang krayonnya patah. Nara minta maaf.',
 'Sari sedih. Wajahnya cemberut.',
 'Nara menunggu. Nara tidak pergi.',
-'Lalu Sari melihat krayon itu. Sekarang ada dua biru!',
+'Lalu Sari melihat krayon itu. Aha! Sekarang ada dua krayon biru!',
 'Sari mengambil satu. Nara mengambil satu.',
 'Mereka menggambar langit bersama. Langitnya luas sekali.',
 'Besoknya, Sari meminjamkan krayonnya lagi.',

@@ -25,7 +25,7 @@ The official text (Perka BSKAP 030/P/2022) couldn't be opened from here. These r
 - **Pictures dominate.** One or two short sentences per page.
 - **Vocabulary:** familiar words. One new word is allowed if the picture explains it (*berdebar*, *cemberut*).
 
-## 3. Text (15 story pages, 92 words, every sentence 7 words or fewer)
+## 3. Text (15 story pages, 94 words, every sentence 7 words or fewer)
 
 1. Sari punya krayon baru.
 2. Ada dua belas warna. Sari paling suka biru langit.
@@ -38,7 +38,7 @@ The official text (Perka BSKAP 030/P/2022) couldn't be opened from here. These r
 9. Nara bilang krayonnya patah. Nara minta maaf.
 10. Sari sedih. Wajahnya cemberut.
 11. Nara menunggu. Nara tidak pergi.
-12. Lalu Sari melihat krayon itu. Sekarang ada dua biru!
+12. Lalu Sari melihat krayon itu. Aha! Sekarang ada dua krayon biru!
 13. Sari mengambil satu. Nara mengambil satu.
 14. Mereka menggambar langit bersama. Langitnya luas sekali.
 15. Besoknya, Sari meminjamkan krayonnya lagi.
