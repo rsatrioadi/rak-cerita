@@ -5,14 +5,14 @@ Buku cerita anak berbahasa Indonesia: interaktif di layar, dan bisa dicetak.
 Interactive Indonesian picture books for children, grouped by reading level (jenjang A to E),
 with small animated illustrations, read-along narration and printable pages.
 
-**Live site:** https://rsatrioadi.github.io/rak-cerita/
+**Live site:** https://satrio.rukmono.id/rak-cerita/
 
 ## Books
 
 | Book | Level | Strand |
 |---|---|---|
-| [Giliran Kiki](https://rsatrioadi.github.io/rak-cerita/cerita/giliran-kiki.html) | A (Pembaca Dini) | Adil dan tidak adil |
-| [Layangan Miring](https://rsatrioadi.github.io/rak-cerita/cerita/layangan-miring.html) | B2 (Pembaca Awal) | Adil dan tidak adil |
+| [Giliran Kiki](https://satrio.rukmono.id/rak-cerita/cerita/giliran-kiki.html) | A (Pembaca Dini) | Adil dan tidak adil |
+| [Layangan Miring](https://satrio.rukmono.id/rak-cerita/cerita/layangan-miring.html) | B2 (Pembaca Awal) | Adil dan tidak adil |
 
 ## Repository layout
 
