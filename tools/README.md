@@ -16,3 +16,21 @@
    (`id`, `title`, `level`, `url: 'cerita/<id>.html'`, `blurb`, `pages`, `words`, `strand`).
 
 `template.html` is an empty copy of the shelf page (no books), for starting a new shelf.
+
+## Making a PDF of a book
+
+`pdf.js` prints a book with its own print layout (A4 landscape, one story page per sheet) using headless Chromium.
+It swaps the cover's tap/swipe instructions for a byline, adds a small colophon page at the end,
+and sets the PDF's Author to the pen name only (no personal names or tool details in the metadata).
+
+```sh
+cd tools && npm install
+npx playwright install chromium            # first time only
+node pdf.js giliran-kiki                   # -> pdf/giliran-kiki.pdf
+node pdf.js layangan-miring --out ~/Desktop/layangan.pdf
+node pdf.js --all                          # every book in site/cerita/ -> pdf/
+node pdf.js biru-langit --no-colophon      # skip the last credits page
+```
+
+The pen name lives in `penulis.json` (`{ "penulis": "Tim Bapak Kumis" }`); `--penulis "Nama lain"` overrides it for one run.
+Fonts load from Google Fonts, so the first run needs internet. `pdf/` is git-ignored.
