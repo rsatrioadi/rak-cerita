@@ -1,6 +1,6 @@
 # Biru Langit (jenjang B1): manuscript and storyboard
 
-Status: storyboard draft, waiting for Satrio's OK before the book is built.
+Status: built as site/cerita/biru-langit.html (storyboard approved by Satrio, 2026-12-19).
 
 ## 1. Strand and its nuance
 
