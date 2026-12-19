@@ -35,7 +35,12 @@ body{background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",s
 .bar button{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;border:2px solid light-dark(#f0d9b5,#4a4456);background:transparent;color:var(--ink);font:700 17px Andika,sans-serif;cursor:pointer}
 .bar button svg{width:22px;height:22px}
 .bar #play{background:var(--acc);border-color:var(--acc);color:#fff;padding:0 20px}
-.bar button:focus-visible,.start:focus-visible,label:focus-within{outline:3px solid #3a7bd5;outline-offset:2px}
+.bar .home{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;border:2px solid light-dark(#f0d9b5,#4a4456);color:var(--ink);font:700 17px Andika,sans-serif;text-decoration:none}
+.bar .home svg{width:22px;height:22px}
+@media(max-width:380px){.bar{gap:6px;padding-inline:8px}}
+@media(max-width:520px){.bar .home{order:9}.bar .home span{display:none}.bar label{order:10}}
+@media print{.bar .home{display:none}}
+.bar .home:focus-visible,.bar button:focus-visible,.start:focus-visible,label:focus-within{outline:3px solid #3a7bd5;outline-offset:2px}
 #count{min-width:64px;text-align:center;font-weight:700;color:var(--soft)}
 label{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--soft);min-height:44px;padding:0 6px;border-radius:10px;cursor:pointer}
 label input{width:20px;height:20px;accent-color:var(--acc)}
@@ -117,6 +122,7 @@ svg g[class]{transform-box:fill-box;transform-origin:50% 50%}
 <main class="book" id="book" aria-label="Buku Giliran Kiki"></main>
 
 <nav class="bar" aria-label="Kontrol buku">
+ <a class="home" href="../index.html" aria-label="Kembali ke rak cerita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Rak cerita</span></a>
  <button id="prev" type="button" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
  <span id="count" aria-live="polite">1 / 16</span>
  <button id="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Bacakan</span></button>
