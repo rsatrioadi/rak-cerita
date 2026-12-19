@@ -11,8 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1b1922);--ink:light-dark(#2a2320,#f6efe4);--soft:light-dark(#7a6a5c,#b9ad9f);--bar:light-dark(#ffffff,#25222e);--acc:#ff8a1f;--hl:#ffd166}
+:root{color-scheme:light dark;--ld1:light-dark(#f0e2c8,#34303d);--ld2:light-dark(#f0d9b5,#4a4456);--bg:light-dark(#fff6e6,#1b1922);--ink:light-dark(#2a2320,#f6efe4);--soft:light-dark(#7a6a5c,#b9ad9f);--bar:light-dark(#ffffff,#25222e);--acc:#ff8a1f;--hl:#ffd166}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Safari before 17.5 has no light-dark(): plain colours for it. */
+@supports not (color:light-dark(#000,#fff)){:root,:root[data-theme=light]{--bg:#fff6e6;--ink:#2a2320;--soft:#7a6a5c;--bar:#ffffff;--ld1:#f0e2c8;--ld2:#f0d9b5;}@media(prefers-color-scheme:dark){:root{--bg:#1b1922;--ink:#f6efe4;--soft:#b9ad9f;--bar:#25222e;--ld1:#34303d;--ld2:#4a4456;}}:root[data-theme=dark]{--bg:#1b1922;--ink:#f6efe4;--soft:#b9ad9f;--bar:#25222e;--ld1:#34303d;--ld2:#4a4456;}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
@@ -30,11 +32,11 @@ body{background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",s
 .w{border-radius:8px;padding:0 2px;margin:0 -2px;cursor:pointer;transition:background .12s}
 .w.hl{background:var(--hl);color:#2a2320}
 .start{display:block;margin:14px auto 0;font:700 20px Andika,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 28px;min-height:48px;cursor:pointer}
-.bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:1px solid light-dark(#f0e2c8,#34303d)}
-.bar button{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;border:2px solid light-dark(#f0d9b5,#4a4456);background:transparent;color:var(--ink);font:700 17px Andika,sans-serif;cursor:pointer}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:1px solid var(--ld1)}
+.bar button{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;border:2px solid var(--ld2);background:transparent;color:var(--ink);font:700 17px Andika,sans-serif;cursor:pointer}
 .bar button svg{width:22px;height:22px}
 .bar #play{background:var(--acc);border-color:var(--acc);color:#fff;padding:0 20px}
-.bar .home{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;border:2px solid light-dark(#f0d9b5,#4a4456);color:var(--ink);font:700 17px Andika,sans-serif;text-decoration:none}
+.bar .home{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;border:2px solid var(--ld2);color:var(--ink);font:700 17px Andika,sans-serif;text-decoration:none}
 .bar .home svg{width:22px;height:22px}
 @media(max-width:380px){.bar{gap:6px;padding-inline:8px}}
 @media(max-width:520px){.bar .home{order:9}.bar .home span{display:none}.bar label{order:10}}
@@ -122,7 +124,8 @@ svg g[class]{transform-box:fill-box;transform-origin:50% 50%}
 </nav>
 
 <script>
-{
+/* An IIFE, not a bare { } block: Safari before 16.4 loses the block's let/const inside functions declared in a bare block. */
+(function(){
 /* ---------- drawing helpers ---------- */
 const sky=g=>`<rect width="800" height="500" fill="url(#${g})"/>`;
 const sun=(x,y,r=34,c='#ffd23f')=>`<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="${c}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
@@ -420,7 +423,7 @@ book.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 const start=d=>{if(d&&d.auto)$('auto').checked=true;const p=d&&Number.isInteger(d.p)?d.p:0;requestAnimationFrame(()=>go(p,false))};
 hot?.ready?hot.ready(start):start(hot?.data??{});
-}
+})();
 </script>
 </body>
 </html>
