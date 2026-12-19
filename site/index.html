@@ -6,6 +6,12 @@
 <meta name="claude:search" content="The home screen of an Indonesian children's story app: a bookshelf of interactive picture books grouped by reading level, from the youngest readers (jenjang A) up to fluent readers (jenjang E). Each book shows an illustrated cover, its level, theme and length; tapping a cover opens the book. Like the library screen of a storybook or e-reader app for kids.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e63946">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Rak cerita">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap">
 <style>
@@ -184,5 +190,6 @@ addEventListener('claude:export',e=>e.detail.setRows('#shelves',BOOKS.map(b=>({J
 draw();
 })();
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})});</script>
 </body>
 </html>

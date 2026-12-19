@@ -49,3 +49,9 @@ docker run --rm --network host -v /tmp:/out -v "$PWD/../tools/safari16/check.py:
 It prints any script errors and saves screenshots to /tmp. Two things to avoid:
 - Wrap page scripts in `(function(){ … })();`, not a bare `{ … }` block. Safari before 16.4 can't see the block's `const`/`let` from functions declared in it.
 - `light-dark()` needs Safari 17.5. Every page keeps a `@supports not (color:light-dark(#000,#fff))` block with plain colours. Add a new colour there too.
+
+## App install and offline (PWA)
+
+`site/manifest.webmanifest`, `site/icons/` and `site/sw.js` make the shelf installable ("Add to Home Screen") and readable offline.
+Every page links the manifest and registers `sw.js` near `</body>`. A new book copied from an existing one keeps those lines.
+**When you add a book, add `cerita/<id>.html` to `PAGES` in `site/sw.js` and bump `VERSION`**, so installed apps download it for offline reading.
