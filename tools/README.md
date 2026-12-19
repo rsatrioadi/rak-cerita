@@ -32,5 +32,5 @@ node pdf.js --all                          # every book in site/cerita/ -> pdf/
 node pdf.js biru-langit --no-colophon      # skip the last credits page
 ```
 
-The pen name lives in `penulis.json` (`{ "penulis": "Kak Lintang" }`); `--penulis "Nama lain"` overrides it for one run.
+The pen name lives in `penulis.json` (`{ "penulis": "Tim Bapak Kumis" }`); `--penulis "Nama lain"` overrides it for one run.
 Fonts load from Google Fonts, so the first run needs internet. `pdf/` is git-ignored.
