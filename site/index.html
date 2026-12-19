@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rak cerita</title>
+<meta name="claude:search" content="The home screen of an Indonesian children's story app: a bookshelf of interactive picture books grouped by reading level, from the youngest readers (jenjang A) up to fluent readers (jenjang E). Each book shows an illustrated cover, its level, theme and length; tapping a cover opens the book. Like the library screen of a storybook or e-reader app for kids.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e63946">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1b1922);--ink:light-dark(#2a2320,#f6efe4);--soft:light-dark(#76665a,#b9ad9f);--card:light-dark(#ffffff,#25222e);--shelf:light-dark(#c98b55,#6b4a33);--acc:#e63946}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--acc);color:#fff;padding:28px 16px 0;overflow:hidden}
+.in{max-width:1240px;margin:0 auto}
+.top{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.top div{flex:1 1 300px;padding-bottom:26px}
+h1{font:700 clamp(40px,6vw,60px)/1.05 "Patrick Hand",Andika,sans-serif;margin:0 0 8px}
+.lead{margin:0;max-width:34em;font-size:18px}
+.hero{flex:0 1 420px;display:block;align-self:flex-end}
+.hero svg{display:block;width:100%;height:auto}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid light-dark(#f1dfc4,#2f2b38)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:700 16px Andika,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--c,var(--ink));background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff;border-color:var(--c,var(--ink))}
+.chips button:not([data-l]):is([aria-pressed=true]){color:var(--bg)}
+.chips button[disabled]{opacity:.4;cursor:default}
+.chips small{font-weight:400;font-size:14px;opacity:.8}
+button:focus-visible,a:focus-visible{outline:3px solid #3a7bd5;outline-offset:3px}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 48px}
+.lvl{margin-top:34px}
+.lvl h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px;font:700 clamp(26px,3vw,34px)/1.1 "Patrick Hand",Andika,sans-serif}
+.badge{display:inline-grid;place-items:center;min-width:52px;height:52px;padding:0 10px;border-radius:16px;background:var(--c);color:#fff;font:700 26px Andika,sans-serif}
+.lvl>p{margin:0 0 16px;color:var(--soft);max-width:44em}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px 20px;padding-bottom:18px;border-bottom:12px solid var(--shelf);border-radius:0 0 4px 4px}
+.book{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 light-dark(#ecd7b8,#14121a),0 8px 20px -10px #0005;transition:transform .15s}
+.book:hover{transform:translateY(-4px) rotate(-.4deg)}
+.cov{aspect-ratio:8/5;background:#cfe9f7;position:relative}
+.cov svg{display:block;width:100%;height:100%}
+.cov .lv{position:absolute;left:10px;bottom:10px;background:var(--c);color:#fff;font:700 15px Andika,sans-serif;border-radius:9px;padding:2px 10px}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.meta b{font:700 24px/1.15 "Patrick Hand",Andika,sans-serif}
+.meta span{font-size:15px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags i{font-style:normal;font-size:14px;padding:2px 10px;border-radius:999px;background:light-dark(#fff1d6,#33303d)}
+.empty{color:var(--soft);font-size:16px;margin:30px 0 0;padding-top:16px;border-top:2px dashed light-dark(#e8d3b2,#3a3545)}
+@media(max-width:600px){.hero{flex-basis:100%;max-width:300px;margin:0 auto}.top div{padding-bottom:8px}}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-size:15px}
+.drift{animation:drift 7s ease-in-out infinite alternate}.drift.slow{animation-duration:11s}
+.sway{animation:sway 3.2s ease-in-out infinite;transform-origin:50% 15%}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes drift{to{transform:translateX(18px)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="in top">
+  <div>
+   <h1>Rak cerita</h1>
+   <p class="lead">Buku bergambar yang bisa dibacakan, disentuh, dan dicetak. Pilih jenjang yang pas, lalu ketuk sampulnya untuk mulai membaca.</p>
+  </div>
+  <span class="hero" aria-hidden="true"><svg viewBox="0 0 420 170">
+   <rect x="0" y="150" width="420" height="20" rx="4" fill="#9c2a33"/>
+   <g><rect x="30" y="40" width="44" height="110" rx="5" fill="#ffd166"/><rect x="38" y="58" width="28" height="6" rx="3" fill="#fff8"/></g>
+   <g><rect x="78" y="62" width="34" height="88" rx="5" fill="#3a7bd5"/><rect x="84" y="78" width="22" height="5" rx="2" fill="#fff8"/></g>
+   <g transform="rotate(-9 140 150)"><rect x="118" y="30" width="46" height="120" rx="5" fill="#6fbf62"/><rect x="126" y="50" width="30" height="6" rx="3" fill="#fff8"/></g>
+   <g><rect x="178" y="52" width="38" height="98" rx="5" fill="#fff6e6"/><rect x="185" y="70" width="24" height="5" rx="2" fill="#e6394655"/></g>
+   <g><rect x="220" y="72" width="30" height="78" rx="5" fill="#f4a261"/></g>
+   <g class="bob"><path d="M300 34 L340 14 L380 34 L340 98Z" fill="#ffd166"/><path d="M300 34 L380 34 M340 14 L340 98" stroke="#9c2a33" stroke-width="3"/><path d="M340 98 q-10 18 4 30 q12 10 -2 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+   <g class="drift"><ellipse cx="270" cy="40" rx="30" ry="10" fill="#fff" opacity=".9"/><circle cx="258" cy="34" r="11" fill="#fff" opacity=".9"/><circle cx="276" cy="30" r="14" fill="#fff" opacity=".9"/></g>
+  </svg></span>
+ </div>
+</header>
+
+<nav aria-label="Pilih jenjang"><div class="chips" id="chips"></div></nav>
+
+<main id="shelves"><p>Memuat rak…</p></main>
+
+<footer><div>Jenjang mengikuti Perjenjangan Buku Kemendikbudristek (Perka BSKAP 030/P/2022). Buku dibuka di halamannya sendiri, lengkap dengan suara narasi dan versi cetak.</div></footer>
+
+<!-- Covers: one <template> per book, data-cover = the book's id in BOOKS. -->
+<template data-cover="giliran-kiki"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="kiki-gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec2f2"></stop><stop offset="1" stop-color="#d8f0ff"></stop></linearGradient>
+<linearGradient id="kiki-gAft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c3ef"></stop><stop offset="1" stop-color="#ffe2b3"></stop></linearGradient>
+<linearGradient id="kiki-gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"></stop><stop offset="1" stop-color="#ffd98a"></stop></linearGradient>
+<linearGradient id="kiki-gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363c7a"></stop><stop offset="1" stop-color="#f2a57a"></stop></linearGradient>
+<linearGradient id="kiki-gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111737"></stop><stop offset="1" stop-color="#2d3876"></stop></linearGradient>
+<linearGradient id="kiki-gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4c0"></stop><stop offset="1" stop-color="#f0cd98"></stop></linearGradient>
+<linearGradient id="kiki-gEve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c28f"></stop><stop offset="1" stop-color="#d9ad74"></stop></linearGradient>
+<linearGradient id="kiki-gGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a1ae"></stop><stop offset="1" stop-color="#d3d9de"></stop></linearGradient>
+<radialGradient id="kiki-gGlow"><stop offset="0" stop-color="#fff2a8" stop-opacity=".95"></stop><stop offset="1" stop-color="#fff2a8" stop-opacity="0"></stop></radialGradient>
+</defs><rect width="800" height="500" fill="url(#kiki-gDay)"></rect><circle cx="90" cy="70" r="53.199999999999996" fill="#ffd23f" opacity=".22"></circle><circle cx="90" cy="70" r="28" fill="#ffd23f"></circle><g transform="translate(270 70) scale(1)" opacity="1"><g class="drift"><ellipse cx="0" cy="0" rx="48" ry="16" fill="#fff"></ellipse><circle cx="-20" cy="-8" r="18" fill="#fff"></circle><circle cx="12" cy="-14" r="23" fill="#fff"></circle></g></g><g transform="translate(640 50) scale(0.8)" opacity="1"><g class="drift"><ellipse cx="0" cy="0" rx="48" ry="16" fill="#fff"></ellipse><circle cx="-20" cy="-8" r="18" fill="#fff"></circle><circle cx="12" cy="-14" r="23" fill="#fff"></circle></g></g><path d="M0 330 Q140 282 300 318 T600 300 T800 312 V500 H0Z" fill="#a9d79a"></path><path d="M0 382 Q260 352 520 374 T800 368 V500 H0Z" fill="#6fbf62"></path><path d="M0 318H800M0 336H800" stroke="#fff8ec" stroke-width="5"></path><rect x="10" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="50" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="90" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="130" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="170" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="210" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="250" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="290" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="330" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="370" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="410" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="450" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="490" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="530" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="570" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="610" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="650" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="690" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="730" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><rect x="770" y="306" width="7" height="44" rx="2" fill="#fff8ec"></rect><g transform="translate(745 350) scale(0.9)"><rect x="-8" y="-64" width="16" height="64" rx="4" fill="#8a5a3b"></rect><circle cx="0" cy="-92" r="40" fill="#4f9d52"></circle><circle cx="18" cy="-104" r="24" fill="#66b85f"></circle><path d="M8 -64 h8 v64 h-8z" fill="#000" opacity=".12"></path></g><path d="M370 140 L336 430 M370 140 L400 430 M570 140 L540 430 M570 140 L604 430" stroke="#c8553d" stroke-width="10" stroke-linecap="round"></path><rect x="358" y="132" width="224" height="14" rx="6" fill="#e63946"></rect><g transform="translate(470 144)"><g><path d="M-24 0 V190 M24 0 V190" stroke="#6d6d7a" stroke-width="3"></path><g><rect x="-34" y="190" width="68" height="10" rx="3" fill="#8a5a3b"></rect></g><g transform="translate(-14 240) scale(1 1)"><g><rect x="-14" y="-62" width="60" height="12" rx="6" fill="#8d5a3b"></rect><rect x="-14" y="-50" width="56" height="12" rx="6" fill="#8d5a3b"></rect><ellipse cx="50" cy="-58" rx="6" ry="10" fill="#2b2b33"></ellipse><ellipse cx="46" cy="-45" rx="6" ry="10" fill="#2b2b33"></ellipse><rect x="-21" y="-78" width="42" height="32" rx="8" fill="#2d6a8f"></rect><rect x="-8" y="-66" width="34" height="22" rx="8" fill="#2d6a8f"></rect><rect x="-25" y="-126" width="50" height="58" rx="16" fill="#e63946"></rect><path d="M8 -124 Q25 -122 25 -106 L25 -86 Q25 -68 10 -68Z" fill="#000" opacity=".09"></path><path d="M-22 -114 Q-30 -136 -20 -158" fill="none" stroke="#8d5a3b" stroke-width="11" stroke-linecap="round"></path><circle cx="-20" cy="-158" r="6.5" fill="#8d5a3b"></circle><path d="M22 -114 Q34 -136 34 -158" fill="none" stroke="#8d5a3b" stroke-width="11" stroke-linecap="round"></path><circle cx="34" cy="-158" r="6.5" fill="#8d5a3b"></circle><rect x="-6" y="-134" width="12" height="12" fill="#8d5a3b"></rect><circle cx="-30" cy="-156" r="7" fill="#8d5a3b"></circle><circle cx="30" cy="-156" r="7" fill="#8d5a3b"></circle><circle cx="0" cy="-158" r="31" fill="#8d5a3b"></circle><path d="M14 -184 Q31 -172 31 -158 Q31 -136 12 -128 Q24 -150 14 -184Z" fill="#000" opacity=".07"></path><path d="M-32 -160 Q-34 -197 0 -197 Q34 -197 32 -160 Q26 -177 8 -177 Q-2 -169 -14 -177 Q-27 -175 -32 -160Z" fill="#1d1714"></path><path d="M-34 -150 Q-38 -200 0 -199 Q38 -200 34 -150 L36 -132 Q30 -128 25 -134 L26 -168 Q8 -178 -12 -173 Q-24 -168 -26 -160 L-25 -134 Q-30 -128 -36 -132Z" fill="#1d1714"></path><circle cx="-11" cy="-158" r="3.8" fill="#2b2220"></circle><circle cx="11" cy="-158" r="3.8" fill="#2b2220"></circle><path d="M-10 -146 Q0 -137 10 -146" fill="none" stroke="#2b2220" stroke-width="2.8" stroke-linecap="round"></path><circle cx="-19" cy="-146" r="5" fill="#ff6f6f" opacity=".3"></circle><circle cx="19" cy="-146" r="5" fill="#ff6f6f" opacity=".3"></circle></g></g><animateTransform attributeName="transform" type="rotate" values="-24;24;-24" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="2.4s" repeatCount="indefinite"></animateTransform></g></g><g transform="translate(640 170)"><g class="bob" style="animation-delay:0s"><text text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="40" fill="#e63946" stroke="#fff" stroke-width="5" paint-order="stroke">Wiii!</text></g></g></svg></template>
+<template data-cover="layangan-miring"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="layang-gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec2f2"></stop><stop offset="1" stop-color="#d8f0ff"></stop></linearGradient>
+<linearGradient id="layang-gAft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c3ef"></stop><stop offset="1" stop-color="#ffe2b3"></stop></linearGradient>
+<linearGradient id="layang-gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"></stop><stop offset="1" stop-color="#ffd98a"></stop></linearGradient>
+<linearGradient id="layang-gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363c7a"></stop><stop offset="1" stop-color="#f2a57a"></stop></linearGradient>
+<linearGradient id="layang-gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111737"></stop><stop offset="1" stop-color="#2d3876"></stop></linearGradient>
+<linearGradient id="layang-gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4c0"></stop><stop offset="1" stop-color="#f0cd98"></stop></linearGradient>
+<linearGradient id="layang-gEve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c28f"></stop><stop offset="1" stop-color="#d9ad74"></stop></linearGradient>
+<linearGradient id="layang-gGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a1ae"></stop><stop offset="1" stop-color="#d3d9de"></stop></linearGradient>
+<radialGradient id="layang-gGlow"><stop offset="0" stop-color="#fff2a8" stop-opacity=".95"></stop><stop offset="1" stop-color="#fff2a8" stop-opacity="0"></stop></radialGradient>
+</defs><rect width="800" height="500" fill="url(#layang-gDay)"></rect><circle cx="660" cy="80" r="64.6" fill="#ffd23f" opacity=".22"></circle><circle cx="660" cy="80" r="34" fill="#ffd23f"></circle><g transform="translate(160 90) scale(1.1)" opacity="1"><g class="drift"><ellipse cx="0" cy="0" rx="48" ry="16" fill="#fff"></ellipse><circle cx="-20" cy="-8" r="18" fill="#fff"></circle><circle cx="12" cy="-14" r="23" fill="#fff"></circle></g></g><g transform="translate(470 60) scale(0.8)" opacity="1"><g class="drift"><ellipse cx="0" cy="0" rx="48" ry="16" fill="#fff"></ellipse><circle cx="-20" cy="-8" r="18" fill="#fff"></circle><circle cx="12" cy="-14" r="23" fill="#fff"></circle></g></g><path d="M0 330 Q140 282 300 318 T600 300 T800 312 V500 H0Z" fill="#a9d79a"></path><path d="M0 382 Q260 352 520 374 T800 368 V500 H0Z" fill="#6fbf62"></path><g transform="translate(110 350) scale(1)"><rect x="-8" y="-64" width="16" height="64" rx="4" fill="#8a5a3b"></rect><circle cx="0" cy="-92" r="40" fill="#4f9d52"></circle><circle cx="18" cy="-104" r="24" fill="#66b85f"></circle><path d="M8 -64 h8 v64 h-8z" fill="#000" opacity=".12"></path></g><g transform="translate(720 330) scale(0.8)"><rect x="-8" y="-64" width="16" height="64" rx="4" fill="#8a5a3b"></rect><circle cx="0" cy="-92" r="40" fill="#4f9d52"></circle><circle cx="18" cy="-104" r="24" fill="#66b85f"></circle><path d="M8 -64 h8 v64 h-8z" fill="#000" opacity=".12"></path></g>
+ <path d="M350 302 Q453 261 520 152" fill="none" stroke="#fffdf6" stroke-width="1.8"></path><g transform="translate(520 150) rotate(0) scale(1.05)"><g><g class="sway">
+ <path d="M-2 50 q-12 20 4 36 t-3 40 t6 36" fill="none" stroke="#ff8a1f" stroke-width="3"></path>
+ <path d="M-8 82 l8 4 -8 4z M-6 120 l8 4 -8 4z M-4 156 l8 4 -8 4z" fill="#ffd166"></path>
+ <path d="M3 -46 L38 -3 L-2 50 L-30 3Z" fill="#ff8a1f"></path>
+ <path d="M3 -46 L38 -3 L-2 50Z" fill="#ffd166" opacity=".6"></path>
+ <path d="M3 -46 L-2 50 M-30 3 L38 -3" stroke="#7a5230" stroke-width="2.6"></path>
+ </g></g></g><g transform="translate(300 462) scale(1 1)"><g><ellipse cx="0" cy="0" rx="38" ry="7" fill="#000" opacity=".14"></ellipse><rect x="-17" y="-54" width="12" height="52" rx="6" fill="#a8714a"></rect><rect x="5" y="-54" width="12" height="52" rx="6" fill="#a8714a"></rect><rect x="-21" y="-78" width="42" height="30" rx="8" fill="#34495e"></rect><ellipse cx="-11" cy="-3" rx="11" ry="5.5" fill="#2b2b33"></ellipse><ellipse cx="11" cy="-3" rx="11" ry="5.5" fill="#2b2b33"></ellipse><rect x="-25" y="-126" width="50" height="58" rx="16" fill="#2e86de"></rect><path d="M8 -124 Q25 -122 25 -106 L25 -86 Q25 -68 10 -68Z" fill="#000" opacity=".09"></path><path d="M-22 -114 Q-34 -94 -31 -74" fill="none" stroke="#a8714a" stroke-width="11" stroke-linecap="round"></path><circle cx="-31" cy="-74" r="6.5" fill="#a8714a"></circle><path d="M22 -114 Q42 -134 50 -158" fill="none" stroke="#a8714a" stroke-width="11" stroke-linecap="round"></path><circle cx="50" cy="-158" r="6.5" fill="#a8714a"></circle><rect x="-6" y="-134" width="12" height="12" fill="#a8714a"></rect><circle cx="-30" cy="-156" r="7" fill="#a8714a"></circle><circle cx="30" cy="-156" r="7" fill="#a8714a"></circle><circle cx="0" cy="-158" r="31" fill="#a8714a"></circle><path d="M14 -184 Q31 -172 31 -158 Q31 -136 12 -128 Q24 -150 14 -184Z" fill="#000" opacity=".07"></path><path d="M-32 -160 Q-34 -197 0 -197 Q34 -197 32 -160 Q26 -177 8 -177 Q-2 -169 -14 -177 Q-27 -175 -32 -160Z" fill="#1d1714"></path><circle cx="-11" cy="-158" r="3.8" fill="#2b2220"></circle><circle cx="11" cy="-158" r="3.8" fill="#2b2220"></circle><path d="M-11 -147 Q0 -131 11 -147Z" fill="#7a2a2a"></path><circle cx="-19" cy="-146" r="5" fill="#ff6f6f" opacity=".3"></circle><circle cx="19" cy="-146" r="5" fill="#ff6f6f" opacity=".3"></circle></g></g><g transform="translate(600 190)"><g class="drift slow"><path d="M0 0q7-7 14 0q7-7 14 0M42-18q5-5 10 0q5-5 10 0" fill="none" stroke="#3b3b4f" stroke-width="2.5" stroke-linecap="round"></path></g></g></svg></template>
+
+<script>
+{
+/* ---------- To add a book: add one entry here and one <template data-cover="id"> above. ---------- */
+const BOOKS=[
+ {id:'giliran-kiki',title:'Giliran Kiki',level:'A',url:'cerita/giliran-kiki.html',
+  blurb:'Anak besar menyerobot ayunan Kiki. Marah boleh, lalu apa?',pages:14,words:74,strand:'Adil dan tidak adil'},
+ {id:'layangan-miring',title:'Layangan Miring',level:'B2',url:'cerita/layangan-miring.html',
+  blurb:'Layangan buatan Raka kalah oleh layangan naga buatan ayah Dimas.',pages:15,words:214,strand:'Adil dan tidak adil'}
+];
+const LEVELS=[
+ {id:'A',name:'Pembaca Dini',note:'Satu kalimat pendek per halaman, gambar yang bercerita, banyak bunyi dan pengulangan.',c:'#e63946'},
+ {id:'B1',name:'Pembaca Awal',note:'Dua sampai tiga kalimat sederhana per halaman, kata sehari-hari.',c:'#f08a24'},
+ {id:'B2',name:'Pembaca Awal',note:'Paragraf pendek, cerita dengan sebab dan akibat yang jelas.',c:'#d9a400'},
+ {id:'B3',name:'Pembaca Awal',note:'Cerita lebih panjang dengan dialog dan beberapa tokoh.',c:'#5aa94f'},
+ {id:'C',name:'Pembaca Semenjana',note:'Mulai menimbang siapa saja yang terdampak oleh sebuah pilihan.',c:'#1f9e89'},
+ {id:'D',name:'Pembaca Madya',note:'Bab-bab pendek, dilema nyata dan untung-ruginya.',c:'#3a7bd5'},
+ {id:'E',name:'Pembaca Mahir',note:'Cerita utuh dengan sudut pandang yang beragam.',c:'#7b4fc9'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cover=id=>document.querySelector(`template[data-cover="${id}"]`)?.innerHTML||'';
+const byLvl=Object.fromEntries(LEVELS.map(l=>[l.id,BOOKS.filter(b=>b.level===l.id)]));
+let pick='all';
+try{const s=localStorage.getItem('rak-jenjang');if(s&&(s==='all'||byLvl[s]?.length))pick=s}catch(e){}
+
+const card=(b,l)=>`<a class="book" href="${esc(b.url)}" style="--c:${l.c}" aria-label="${esc(b.title)}, jenjang ${l.id}. Buka buku">
+ <div class="cov">${cover(b.id)}<span class="lv">${l.id}</span></div>
+ <div class="meta"><b>${esc(b.title)}</b><span>${esc(b.blurb)}</span>
+ <div class="tags"><i>${esc(b.strand)}</i><i>${b.pages} halaman</i><i>${b.words} kata</i></div></div></a>`;
+
+function draw(){
+ const chips=document.getElementById('chips');
+ chips.innerHTML=`<button type="button" aria-pressed="${pick==='all'}">Semua <small>${BOOKS.length}</small></button>`+
+  LEVELS.map(l=>`<button type="button" data-l="${l.id}" style="--c:${l.c}" aria-pressed="${pick===l.id}" ${byLvl[l.id].length?'':'disabled'} aria-label="Jenjang ${l.id}, ${byLvl[l.id].length} buku">${l.id} <small>${byLvl[l.id].length}</small></button>`).join('');
+ const show=LEVELS.filter(l=>byLvl[l.id].length&&(pick==='all'||pick===l.id));
+ const none=LEVELS.filter(l=>!byLvl[l.id].length).map(l=>l.id);
+ document.getElementById('shelves').innerHTML=show.map(l=>`<section class="lvl" id="jenjang-${l.id}" style="--c:${l.c}">
+  <h2><span class="badge">${l.id}</span>${l.name}</h2>
+  <p>${l.note}</p><div class="row">${byLvl[l.id].map(b=>card(b,l)).join('')}</div></section>`).join('')+
+  (pick==='all'&&none.length?`<p class="empty">Belum ada buku untuk jenjang ${none.join(', ')}. Rak ini akan terisi pelan-pelan.</p>`:'');
+}
+document.getElementById('chips').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ pick=b.dataset.l||'all';try{localStorage.setItem('rak-jenjang',pick)}catch(e){}
+ draw();
+});
+addEventListener('claude:export',e=>e.detail.setRows('#shelves',BOOKS.map(b=>({Judul:b.title,Jenjang:b.level,Tema:b.strand,Ringkasan:b.blurb,Halaman:b.pages,Kata:b.words,Tautan:b.url}))));
+draw();
+}
+</script>
+</body>
+</html>

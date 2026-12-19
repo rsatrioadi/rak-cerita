@@ -1,0 +1,11 @@
+{
+  "name": "rak-cerita-tools",
+  "private": true,
+  "description": "Helper scripts for building book covers for the Rak cerita shelf",
+  "scripts": {
+    "thumb": "node thumb.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

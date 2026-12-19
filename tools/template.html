@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rak cerita</title>
+<meta name="claude:search" content="The home screen of an Indonesian children's story app: a bookshelf of interactive picture books grouped by reading level, from the youngest readers (jenjang A) up to fluent readers (jenjang E). Each book shows an illustrated cover, its level, theme and length; tapping a cover opens the book. Like the library screen of a storybook or e-reader app for kids.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e63946">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1b1922);--ink:light-dark(#2a2320,#f6efe4);--soft:light-dark(#76665a,#b9ad9f);--card:light-dark(#ffffff,#25222e);--shelf:light-dark(#c98b55,#6b4a33);--acc:#e63946}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--acc);color:#fff;padding:28px 16px 0;overflow:hidden}
+.in{max-width:1240px;margin:0 auto}
+.top{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.top div{flex:1 1 300px;padding-bottom:26px}
+h1{font:700 clamp(40px,6vw,60px)/1.05 "Patrick Hand",Andika,sans-serif;margin:0 0 8px}
+.lead{margin:0;max-width:34em;font-size:18px}
+.hero{flex:0 1 420px;display:block;align-self:flex-end}
+.hero svg{display:block;width:100%;height:auto}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid light-dark(#f1dfc4,#2f2b38)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:700 16px Andika,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--c,var(--ink));background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff;border-color:var(--c,var(--ink))}
+.chips button:not([data-l]):is([aria-pressed=true]){color:var(--bg)}
+.chips button[disabled]{opacity:.4;cursor:default}
+.chips small{font-weight:400;font-size:14px;opacity:.8}
+button:focus-visible,a:focus-visible{outline:3px solid #3a7bd5;outline-offset:3px}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 48px}
+.lvl{margin-top:34px}
+.lvl h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 4px;font:700 clamp(26px,3vw,34px)/1.1 "Patrick Hand",Andika,sans-serif}
+.badge{display:inline-grid;place-items:center;min-width:52px;height:52px;padding:0 10px;border-radius:16px;background:var(--c);color:#fff;font:700 26px Andika,sans-serif}
+.lvl>p{margin:0 0 16px;color:var(--soft);max-width:44em}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px 20px;padding-bottom:18px;border-bottom:12px solid var(--shelf);border-radius:0 0 4px 4px}
+.book{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 light-dark(#ecd7b8,#14121a),0 8px 20px -10px #0005;transition:transform .15s}
+.book:hover{transform:translateY(-4px) rotate(-.4deg)}
+.cov{aspect-ratio:8/5;background:#cfe9f7;position:relative}
+.cov svg{display:block;width:100%;height:100%}
+.cov .lv{position:absolute;left:10px;bottom:10px;background:var(--c);color:#fff;font:700 15px Andika,sans-serif;border-radius:9px;padding:2px 10px}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.meta b{font:700 24px/1.15 "Patrick Hand",Andika,sans-serif}
+.meta span{font-size:15px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags i{font-style:normal;font-size:14px;padding:2px 10px;border-radius:999px;background:light-dark(#fff1d6,#33303d)}
+.empty{color:var(--soft);font-size:16px;margin:30px 0 0;padding-top:16px;border-top:2px dashed light-dark(#e8d3b2,#3a3545)}
+@media(max-width:600px){.hero{flex-basis:100%;max-width:300px;margin:0 auto}.top div{padding-bottom:8px}}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-size:15px}
+.drift{animation:drift 7s ease-in-out infinite alternate}.drift.slow{animation-duration:11s}
+.sway{animation:sway 3.2s ease-in-out infinite;transform-origin:50% 15%}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes drift{to{transform:translateX(18px)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="in top">
+  <div>
+   <h1>Rak cerita</h1>
+   <p class="lead">Buku bergambar yang bisa dibacakan, disentuh, dan dicetak. Pilih jenjang yang pas, lalu ketuk sampulnya untuk mulai membaca.</p>
+  </div>
+  <span class="hero" aria-hidden="true"><svg viewBox="0 0 420 170">
+   <rect x="0" y="150" width="420" height="20" rx="4" fill="#9c2a33"/>
+   <g><rect x="30" y="40" width="44" height="110" rx="5" fill="#ffd166"/><rect x="38" y="58" width="28" height="6" rx="3" fill="#fff8"/></g>
+   <g><rect x="78" y="62" width="34" height="88" rx="5" fill="#3a7bd5"/><rect x="84" y="78" width="22" height="5" rx="2" fill="#fff8"/></g>
+   <g transform="rotate(-9 140 150)"><rect x="118" y="30" width="46" height="120" rx="5" fill="#6fbf62"/><rect x="126" y="50" width="30" height="6" rx="3" fill="#fff8"/></g>
+   <g><rect x="178" y="52" width="38" height="98" rx="5" fill="#fff6e6"/><rect x="185" y="70" width="24" height="5" rx="2" fill="#e6394655"/></g>
+   <g><rect x="220" y="72" width="30" height="78" rx="5" fill="#f4a261"/></g>
+   <g class="bob"><path d="M300 34 L340 14 L380 34 L340 98Z" fill="#ffd166"/><path d="M300 34 L380 34 M340 14 L340 98" stroke="#9c2a33" stroke-width="3"/><path d="M340 98 q-10 18 4 30 q12 10 -2 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+   <g class="drift"><ellipse cx="270" cy="40" rx="30" ry="10" fill="#fff" opacity=".9"/><circle cx="258" cy="34" r="11" fill="#fff" opacity=".9"/><circle cx="276" cy="30" r="14" fill="#fff" opacity=".9"/></g>
+  </svg></span>
+ </div>
+</header>
+
+<nav aria-label="Pilih jenjang"><div class="chips" id="chips"></div></nav>
+
+<main id="shelves"><p>Memuat rak…</p></main>
+
+<footer><div>Jenjang mengikuti Perjenjangan Buku Kemendikbudristek (Perka BSKAP 030/P/2022). Buku dibuka di halamannya sendiri, lengkap dengan suara narasi dan versi cetak.</div></footer>
+
+<!-- Covers: one <template> per book, data-cover = the book's id in BOOKS. -->
+__COVERS__
+
+<script>
+{
+/* ---------- To add a book: add one entry here and one <template data-cover="id"> above. ---------- */
+const BOOKS=[
+ {id:'giliran-kiki',title:'Giliran Kiki',level:'A',url:'https://claude.ai/artifact/SboNgRGJVw6QyatE91PfCa',
+  blurb:'Anak besar menyerobot ayunan Kiki. Marah boleh, lalu apa?',pages:14,words:74,strand:'Adil dan tidak adil'},
+ {id:'layangan-miring',title:'Layangan Miring',level:'B2',url:'https://claude.ai/artifact/BW4QAztP8di6s3aLZX6h2g',
+  blurb:'Layangan buatan Raka kalah oleh layangan naga buatan ayah Dimas.',pages:15,words:214,strand:'Adil dan tidak adil'}
+];
+const LEVELS=[
+ {id:'A',name:'Pembaca Dini',note:'Satu kalimat pendek per halaman, gambar yang bercerita, banyak bunyi dan pengulangan.',c:'#e63946'},
+ {id:'B1',name:'Pembaca Awal',note:'Dua sampai tiga kalimat sederhana per halaman, kata sehari-hari.',c:'#f08a24'},
+ {id:'B2',name:'Pembaca Awal',note:'Paragraf pendek, cerita dengan sebab dan akibat yang jelas.',c:'#d9a400'},
+ {id:'B3',name:'Pembaca Awal',note:'Cerita lebih panjang dengan dialog dan beberapa tokoh.',c:'#5aa94f'},
+ {id:'C',name:'Pembaca Semenjana',note:'Mulai menimbang siapa saja yang terdampak oleh sebuah pilihan.',c:'#1f9e89'},
+ {id:'D',name:'Pembaca Madya',note:'Bab-bab pendek, dilema nyata dan untung-ruginya.',c:'#3a7bd5'},
+ {id:'E',name:'Pembaca Mahir',note:'Cerita utuh dengan sudut pandang yang beragam.',c:'#7b4fc9'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cover=id=>document.querySelector(`template[data-cover="${id}"]`)?.innerHTML||'';
+const byLvl=Object.fromEntries(LEVELS.map(l=>[l.id,BOOKS.filter(b=>b.level===l.id)]));
+let pick='all';
+try{const s=localStorage.getItem('rak-jenjang');if(s&&(s==='all'||byLvl[s]?.length))pick=s}catch(e){}
+
+const card=(b,l)=>`<a class="book" href="${esc(b.url)}" style="--c:${l.c}" aria-label="${esc(b.title)}, jenjang ${l.id}. Buka buku">
+ <div class="cov">${cover(b.id)}<span class="lv">${l.id}</span></div>
+ <div class="meta"><b>${esc(b.title)}</b><span>${esc(b.blurb)}</span>
+ <div class="tags"><i>${esc(b.strand)}</i><i>${b.pages} halaman</i><i>${b.words} kata</i></div></div></a>`;
+
+function draw(){
+ const chips=document.getElementById('chips');
+ chips.innerHTML=`<button type="button" aria-pressed="${pick==='all'}">Semua <small>${BOOKS.length}</small></button>`+
+  LEVELS.map(l=>`<button type="button" data-l="${l.id}" style="--c:${l.c}" aria-pressed="${pick===l.id}" ${byLvl[l.id].length?'':'disabled'} aria-label="Jenjang ${l.id}, ${byLvl[l.id].length} buku">${l.id} <small>${byLvl[l.id].length}</small></button>`).join('');
+ const show=LEVELS.filter(l=>byLvl[l.id].length&&(pick==='all'||pick===l.id));
+ const none=LEVELS.filter(l=>!byLvl[l.id].length).map(l=>l.id);
+ document.getElementById('shelves').innerHTML=show.map(l=>`<section class="lvl" id="jenjang-${l.id}" style="--c:${l.c}">
+  <h2><span class="badge">${l.id}</span>${l.name}</h2>
+  <p>${l.note}</p><div class="row">${byLvl[l.id].map(b=>card(b,l)).join('')}</div></section>`).join('')+
+  (pick==='all'&&none.length?`<p class="empty">Belum ada buku untuk jenjang ${none.join(', ')}. Rak ini akan terisi pelan-pelan.</p>`:'');
+}
+document.getElementById('chips').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ pick=b.dataset.l||'all';try{localStorage.setItem('rak-jenjang',pick)}catch(e){}
+ draw();
+});
+addEventListener('claude:export',e=>e.detail.setRows('#shelves',BOOKS.map(b=>({Judul:b.title,Jenjang:b.level,Tema:b.strand,Ringkasan:b.blurb,Halaman:b.pages,Kata:b.words,Tautan:b.url}))));
+draw();
+}
+</script>
+</body>
+</html>

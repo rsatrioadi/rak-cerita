@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Layangan Miring</title>
+<meta name="claude:search" content="An interactive Indonesian picture book for early readers about a boy whose homemade lopsided kite loses a contest to a fancy dragon kite. Pages swipe sideways like a book; each page has an animated illustration, read-aloud narration with words lighting up, and objects you tap to hear their names. Similar to a storybook app; also prints as a picture book.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff8a1f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1b1922);--ink:light-dark(#2a2320,#f6efe4);--soft:light-dark(#7a6a5c,#b9ad9f);--bar:light-dark(#ffffff,#25222e);--acc:#ff8a1f;--hl:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.book{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.book::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:start;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.pic{position:relative;aspect-ratio:8/5;max-height:62vh;width:100%;overflow:hidden;background:#cfe9f7;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pic svg{display:block;width:100%;height:100%}
+.txt{overflow-y:auto;padding:18px max(18px,5vw) 18px;display:flex;flex-direction:column;justify-content:center}
+.txt p{margin:0 auto;max-width:30em;font-size:clamp(21px,1.3vw + 14px,32px);line-height:1.55}
+.txt h1{font-size:clamp(40px,5vw,64px);line-height:1.05;margin:0 auto 10px;text-align:center;color:var(--acc)}
+.txt .sub{font-size:18px;text-align:center;color:var(--soft)}
+.txt h2{font-size:22px;margin:18px auto 6px;max-width:30em;width:100%}
+.txt ul{margin:0 auto;max-width:30em;width:100%;padding-left:1.2em;font-size:18px}
+.w{border-radius:8px;padding:0 2px;margin:0 -2px;cursor:pointer;transition:background .12s}
+.w.hl{background:var(--hl);color:#2a2320}
+.start{display:block;margin:14px auto 0;font:700 20px Andika,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:12px 28px;min-height:48px;cursor:pointer}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bar);border-top:1px solid light-dark(#f0e2c8,#34303d)}
+.bar button{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:999px;border:2px solid light-dark(#f0d9b5,#4a4456);background:transparent;color:var(--ink);font:700 17px Andika,sans-serif;cursor:pointer}
+.bar button svg{width:22px;height:22px}
+.bar #play{background:var(--acc);border-color:var(--acc);color:#fff;padding:0 20px}
+.bar button:focus-visible,.start:focus-visible,label:focus-within{outline:3px solid #3a7bd5;outline-offset:2px}
+#count{min-width:64px;text-align:center;font-weight:700;color:var(--soft)}
+label{display:inline-flex;align-items:center;gap:6px;font-size:16px;color:var(--soft);min-height:44px;padding:0 6px;border-radius:10px;cursor:pointer}
+label input{width:20px;height:20px;accent-color:var(--acc)}
+.bub{position:absolute;transform:translate(-50%,-120%);background:#fff;color:#2a2320;font:700 22px Andika,sans-serif;padding:6px 16px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;animation:bub 1.8s ease forwards;white-space:nowrap}
+.hint{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.9);color:#2a2320;font-size:15px;padding:6px 12px;border-radius:999px;pointer-events:none}
+@keyframes bub{0%{opacity:0;margin-top:8px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
+@media (min-aspect-ratio:5/4) and (min-width:820px){
+ .pg{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);align-items:center;padding:16px 0 16px 16px}
+ .pic{max-height:100%;border-radius:22px;align-self:center}
+ .txt{height:100%}
+ .txt p{font-size:clamp(22px,1.5vw + 8px,32px)}
+}
+/* illustration motion */
+svg g[class]{transform-box:fill-box;transform-origin:50% 50%}
+.on .sway{animation:sway 3.2s ease-in-out infinite;transform-origin:50% 15%}
+.on .sway.b{animation-duration:3.8s;animation-delay:-1.2s}
+.on .drift{animation:drift 7s ease-in-out infinite alternate}
+.on .drift.slow{animation-duration:11s}
+.on .flap{animation:flap 2.6s ease-in-out infinite;transform-origin:50% 0}
+.on .wob{animation:wob 2.2s ease-in-out infinite}
+.on .tw{animation:tw 1.8s ease-in-out infinite}
+.on .glint{animation:glint 2.6s ease-in-out infinite}
+.on .rise{animation:rise 2.6s ease-out infinite}
+.on .pulse{animation:pulse 3s ease-in-out infinite}
+.on .bob{animation:bob 1.6s ease-in-out infinite}
+.on .tear{animation:tear 2.4s ease-in infinite}
+.on .lift{animation:lift 3s ease-in 1.2s forwards}
+.on .ln{animation:ln .7s ease-out both}
+.on .flut{animation:wob 1.4s ease-in-out infinite;transform-origin:50% 0}
+.pop{animation:pop .45s ease !important}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes drift{to{transform:translateX(18px)}}
+@keyframes flap{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes glint{0%,60%,100%{opacity:0}75%{opacity:.85}}
+@keyframes rise{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-22px)}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes tear{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(34px)}}
+@keyframes lift{to{opacity:0;transform:translateY(-110px)}}
+@keyframes ln{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ html,body{height:auto;overflow:visible;display:block;background:#fff;color:#000}
+ .bar,.hint,.start,.bub{display:none!important}
+ .book{display:block;overflow:visible;height:auto}
+ .pg{display:block;height:auto;break-after:page;page-break-after:always;padding:0}
+ .pic{max-height:none;border-radius:0;width:100%;aspect-ratio:8/5;max-height:140mm}
+ .txt{height:auto;padding:10px 0}
+ .w.hl{background:none}
+ *{animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec2f2"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient>
+<linearGradient id="gAft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c3ef"/><stop offset="1" stop-color="#ffe2b3"/></linearGradient>
+<linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363c7a"/><stop offset="1" stop-color="#f2a57a"/></linearGradient>
+<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111737"/><stop offset="1" stop-color="#2d3876"/></linearGradient>
+<linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe4c0"/><stop offset="1" stop-color="#f0cd98"/></linearGradient>
+<linearGradient id="gEve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c28f"/><stop offset="1" stop-color="#d9ad74"/></linearGradient>
+<linearGradient id="gGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a1ae"/><stop offset="1" stop-color="#d3d9de"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#fff2a8" stop-opacity=".95"/><stop offset="1" stop-color="#fff2a8" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<main class="book" id="book" aria-label="Buku Layangan Miring"></main>
+
+<nav class="bar" aria-label="Kontrol buku">
+ <button id="prev" type="button" aria-label="Halaman sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <span id="count" aria-live="polite">1 / 17</span>
+ <button id="play" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Bacakan</span></button>
+ <button id="next" type="button" aria-label="Halaman berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+ <label for="auto"><input type="checkbox" id="auto">Baca otomatis</label>
+</nav>
+
+<script>
+{
+/* ---------- drawing helpers ---------- */
+const sky=g=>`<rect width="800" height="500" fill="url(#${g})"/>`;
+const sun=(x,y,r=34,c='#ffd23f')=>`<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="${c}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const cloud=(x,y,s=1,c='#fff',o=1,cls='drift')=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><g class="${cls}"><ellipse cx="0" cy="0" rx="48" ry="16" fill="${c}"/><circle cx="-20" cy="-8" r="18" fill="${c}"/><circle cx="12" cy="-14" r="23" fill="${c}"/></g></g>`;
+const field=(far='#a9d79a',near='#6fbf62')=>`<path d="M0 330 Q140 282 300 318 T600 300 T800 312 V500 H0Z" fill="${far}"/><path d="M0 382 Q260 352 520 374 T800 368 V500 H0Z" fill="${near}"/>`;
+const birds=(x,y)=>`<g transform="translate(${x} ${y})"><g class="drift slow"><path d="M0 0q7-7 14 0q7-7 14 0M42-18q5-5 10 0q5-5 10 0" fill="none" stroke="#3b3b4f" stroke-width="2.5" stroke-linecap="round"/></g></g>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-64" width="16" height="64" rx="4" fill="#8a5a3b"/><circle cx="0" cy="-92" r="40" fill="#4f9d52"/><circle cx="18" cy="-104" r="24" fill="#66b85f"/><path d="M8 -64 h8 v64 h-8z" fill="#000" opacity=".12"/></g>`;
+const str=(x1,y1,x2,y2,id='')=>`<path ${id?`id="${id}"`:''} d="M${x1} ${y1} Q${(x1+x2)/2+18} ${(y1+y2)/2+34} ${x2} ${y2}" fill="none" stroke="#fffdf6" stroke-width="1.8"/>`;
+const star=(x,y,s=1,d=0,c='#fff4b0')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="tw" style="animation-delay:${d}s"><path d="M0-10 L3-3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3-3Z" fill="${c}"/></g></g>`;
+const grass=(y=420,c='#5aa94f')=>{let d=`M0 ${y+30}`;for(let x=0;x<=800;x+=20)d+=` L${x+6} ${y+(x%40?6:-4)} L${x+12} ${y+28}`;return `<path d="${d} V500 H0Z" fill="${c}"/>`};
+
+const ARMS={
+ down:['M-22 -114 Q-34 -94 -31 -74','M22 -114 Q34 -94 31 -74'],
+ up:['M-22 -114 Q-34 -94 -31 -74','M22 -114 Q42 -134 50 -158'],
+ both:['M-22 -114 Q-46 -134 -48 -160','M22 -114 Q46 -134 48 -160'],
+ hold:['M-22 -114 Q-36 -96 -14 -88','M22 -114 Q36 -96 14 -88'],
+ clap:['M-22 -114 Q-36 -104 -6 -110','M22 -114 Q36 -104 6 -110'],
+ offer:['M-22 -114 Q-34 -94 -31 -74','M22 -114 Q46 -112 62 -104'],
+ write:['M-22 -114 Q-32 -96 -8 -86','M22 -114 Q38 -98 20 -86'],
+ shoulder:['M-22 -114 Q-34 -94 -31 -74','M22 -114 Q50 -112 70 -96'],
+ chain:['M-22 -114 Q-30 -136 -20 -158','M22 -114 Q34 -136 34 -158']
+};
+const end=d=>d.trim().split(/\s+/).slice(-2).map(Number);
+const MOUTH={mad:'M-9 -140 Q0 -145 9 -140',calm:'M-6 -144 Q0 -140 6 -144',happy:'M-10 -146 Q0 -137 10 -146',big:'M-11 -147 Q0 -131 11 -147Z',sad:'M-9 -139 Q0 -146 9 -139',neutral:'M-7 -143 L7 -143',think:'M-3 -143 Q4 -146 9 -142',shy:'M-6 -145 Q0 -140 6 -145',up:'M-7 -145 Q0 -140 7 -145'};
+function person(o){
+ const {x=0,y=0,s=1,skin='#a8714a',hair='#1d1714',shirt='#fff',pants='#c8102e',mood='happy',arms='down',flip=false,glasses=false,hijab='',dress='',mustache=false,batik=false,hold='',w='',hs='',sit=false}=o;
+ const ink='#2b2220';
+ let g=`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><g ${w?`data-w="${w}"`:''}>`;
+ if(!sit)g+=`<ellipse cx="0" cy="0" rx="38" ry="7" fill="#000" opacity=".14"/>`;
+ if(hs==='long')g+=`<path d="M-37 -160 Q-41 -202 0 -201 Q41 -202 37 -160 L42 -108 Q0 -98 -42 -108Z" fill="${hair}"/>`;
+ if(sit){g+=`<rect x="-14" y="-62" width="60" height="12" rx="6" fill="${skin}"/><rect x="-14" y="-50" width="56" height="12" rx="6" fill="${skin}"/><ellipse cx="50" cy="-58" rx="6" ry="10" fill="#2b2b33"/><ellipse cx="46" cy="-45" rx="6" ry="10" fill="#2b2b33"/>`+(dress?`<path d="M-25 -122 L25 -122 L40 -44 L-30 -44Z" fill="${dress}"/>`:`<rect x="-21" y="-78" width="42" height="32" rx="8" fill="${pants}"/><rect x="-8" y="-66" width="34" height="22" rx="8" fill="${pants}"/>`)}
+ else if(dress){const db=hijab?-4:-18;if(!hijab)g+=`<rect x="-16" y="-24" width="11" height="22" rx="5" fill="${skin}"/><rect x="5" y="-24" width="11" height="22" rx="5" fill="${skin}"/>`;g+=`<path d="M-25 -122 L25 -122 L38 ${db} Q0 ${db+8} -38 ${db}Z" fill="${dress}"/><path d="M8 -122 L25 -122 L36 -18 Q24 -15 14 -14Z" fill="#000" opacity=".1"/>`}
+ else{g+=`<rect x="-17" y="-54" width="12" height="52" rx="6" fill="${skin}"/><rect x="5" y="-54" width="12" height="52" rx="6" fill="${skin}"/><rect x="-21" y="-78" width="42" height="30" rx="8" fill="${pants}"/>`}
+ if(!sit)g+=`<ellipse cx="-11" cy="-3" rx="11" ry="5.5" fill="#2b2b33"/><ellipse cx="11" cy="-3" rx="11" ry="5.5" fill="#2b2b33"/>`;
+ if(!dress||sit&&!dress){g+=`<rect x="-25" y="-126" width="50" height="58" rx="16" fill="${shirt}"/><path d="M8 -124 Q25 -122 25 -106 L25 -86 Q25 -68 10 -68Z" fill="#000" opacity=".09"/>`;
+  if(shirt==='#fff')g+=`<path d="M-10 -126 L0 -113 L10 -126" fill="none" stroke="#c9ced6" stroke-width="2.5"/><rect x="-25" y="-126" width="50" height="58" rx="16" fill="none" stroke="#dde2e8" stroke-width="2"/>`;
+  if(batik)g+=`<g fill="#e3b65a" opacity=".9"><circle cx="-12" cy="-108" r="4"/><circle cx="8" cy="-100" r="4"/><circle cx="-6" cy="-86" r="4"/><circle cx="14" cy="-80" r="4"/><circle cx="-16" cy="-76" r="3"/></g>`}
+ const slv=hijab?(dress||shirt):skin;
+ for(const a of ARMS[arms]){const [ex,ey]=end(a);g+=`<path d="${a}" fill="none" stroke="${slv}" stroke-width="11" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="6.5" fill="${skin}"/>`}
+ g+=hold;
+ g+=`<rect x="-6" y="-134" width="12" height="12" fill="${skin}"/>`;
+ if(hijab){g+=`<path d="M-40 -150 Q-42 -200 0 -200 Q42 -200 40 -150 L44 -112 Q0 -98 -44 -112Z" fill="${hijab}"/><ellipse cx="0" cy="-154" rx="24" ry="28" fill="${skin}"/>`}
+ else{g+=`<circle cx="-30" cy="-156" r="7" fill="${skin}"/><circle cx="30" cy="-156" r="7" fill="${skin}"/><circle cx="0" cy="-158" r="31" fill="${skin}"/><path d="M14 -184 Q31 -172 31 -158 Q31 -136 12 -128 Q24 -150 14 -184Z" fill="#000" opacity=".07"/><path d="M-32 -160 Q-34 -197 0 -197 Q34 -197 32 -160 Q26 -177 8 -177 Q-2 -169 -14 -177 Q-27 -175 -32 -160Z" fill="${hair}"/>`;if(hs==='bob')g+=`<path d="M-34 -150 Q-38 -200 0 -199 Q38 -200 34 -150 L36 -132 Q30 -128 25 -134 L26 -168 Q8 -178 -12 -173 Q-24 -168 -26 -160 L-25 -134 Q-30 -128 -36 -132Z" fill="${hair}"/>`}
+ const ey=mood==='up'||mood==='think'?-162:-158;
+ g+=mood==='calm'?`<path d="M-16 -157 q5 4 10 0 M6 -157 q5 4 10 0" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`:`<circle cx="-11" cy="${ey}" r="3.8" fill="${ink}"/><circle cx="11" cy="${ey}" r="3.8" fill="${ink}"/>`;
+ if(mood==='mad')g+=`<path d="M-18 -172 L-5 -166 M18 -172 L5 -166" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><circle cx="-19" cy="-146" r="7" fill="#ff3b3b" opacity=".45"/><circle cx="19" cy="-146" r="7" fill="#ff3b3b" opacity=".45"/>`;
+ if(mood==='sad')g+=`<path d="M-18 -166 L-6 -171 M18 -166 L6 -171" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`;
+ const m=MOUTH[mood]||MOUTH.happy;
+ g+=mood==='o'?`<ellipse cx="0" cy="-142" rx="5" ry="6.5" fill="#7a2a2a"/>`:mood==='big'?`<path d="${m}" fill="#7a2a2a"/>`:`<path d="${m}" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
+ g+=`<circle cx="-19" cy="-146" r="5" fill="#ff6f6f" opacity=".3"/><circle cx="19" cy="-146" r="5" fill="#ff6f6f" opacity=".3"/>`;
+ if(glasses)g+=`<circle cx="-11" cy="-158" r="9" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="11" cy="-158" r="9" fill="none" stroke="#333" stroke-width="2.5"/><path d="M-2 -158h4" stroke="#333" stroke-width="2.5"/>`;
+ if(mustache)g+=`<path d="M-13 -148 Q0 -155 13 -148 Q0 -144 -13 -148Z" fill="${hair}"/>`;
+ return g+`</g></g>`;
+}
+const RAKA={skin:'#a8714a',hair:'#1d1714',w:'Raka'};
+const RAKA_HOME={...RAKA,shirt:'#2e86de',pants:'#34495e'};
+const DIMAS={skin:'#c98e63',hair:'#2a1d16',shirt:'#f7c948',pants:'#34495e',glasses:true,w:'Dimas'};
+const AYAH={skin:'#9c6644',hair:'#1d1714',shirt:'#8b4a2b',pants:'#3a3a48',mustache:true,batik:true,s:1.3,w:'Ayah'};
+const GURU={skin:'#c48a5e',hijab:'#e05d8b',dress:'#2d6a8f',s:1.2,w:'Bu Guru'};
+
+function kite(o){
+ const {x=0,y=0,s=1,c='#ff8a1f',c2='#ffd166',r=0,cls='sway',w='layangan',id=''}=o;
+ return `<g ${id?`id="${id}"`:''} transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g data-w="${w}"><g class="${cls}">
+ <path d="M-2 50 q-12 20 4 36 t-3 40 t6 36" fill="none" stroke="${c}" stroke-width="3"/>
+ <path d="M-8 82 l8 4 -8 4z M-6 120 l8 4 -8 4z M-4 156 l8 4 -8 4z" fill="${c2}"/>
+ <path d="M3 -46 L38 -3 L-2 50 L-30 3Z" fill="${c}"/>
+ <path d="M3 -46 L38 -3 L-2 50Z" fill="${c2}" opacity=".6"/>
+ <path d="M3 -46 L-2 50 M-30 3 L38 -3" stroke="#7a5230" stroke-width="2.6"/>
+ </g></g></g>`;
+}
+function dragon(x,y,s=1){
+ let tail='';for(let i=10;i>=1;i--)tail+=`<circle cx="${(Math.sin(i*.8)*16).toFixed(1)}" cy="${50+i*15}" r="${(12-i*.8).toFixed(1)}" fill="${i%2?'#ffb703':'#e63946'}"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><g data-w="layangan naga"><g class="sway b">${tail}
+ <path d="M-18 -40 L-32 -76 L-6 -48Z M18 -40 L32 -76 L6 -48Z" fill="#ffb703"/>
+ <path d="M0 -60 L52 0 L0 60 L-52 0Z" fill="#e63946" stroke="#ffb703" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M0 -60 L52 0 L0 60Z" fill="#000" opacity=".1"/>
+ <circle cx="-15" cy="-8" r="9" fill="#fff"/><circle cx="15" cy="-8" r="9" fill="#fff"/><circle cx="-13" cy="-7" r="4.5" fill="#1d1714"/><circle cx="17" cy="-7" r="4.5" fill="#1d1714"/>
+ <path d="M-16 18 Q0 30 16 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+ <path d="M-20 12 L-48 22 M20 12 L48 22" stroke="#ffb703" stroke-width="3" stroke-linecap="round"/>
+ <g class="glint"><path d="M-6 -50 L6 -54 L-34 -4 L-42 -4Z" fill="#fff"/></g>
+ </g></g></g>`;
+}
+const glue=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g data-w="lem"><rect x="-16" y="-34" width="32" height="34" rx="5" fill="#fff" stroke="#c9ced6" stroke-width="2"/><rect x="-18" y="-42" width="36" height="10" rx="3" fill="#e63946"/><text x="0" y="-12" text-anchor="middle" font-size="11" font-family="Andika,sans-serif" font-weight="700" fill="#e63946">LEM</text></g></g>`;
+const bamboo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g data-w="bambu" class="wob"><rect x="-90" y="-8" width="180" height="8" rx="4" fill="#d9b36b" transform="rotate(-6)"/><rect x="-80" y="6" width="160" height="8" rx="4" fill="#c9a259" transform="rotate(4)"/><path d="M-40 -6 v8 M30 -12 v8 M-20 8 v8 M44 10 v8" stroke="#9c7a3c" stroke-width="2"/></g></g>`;
+const paper=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g data-w="kertas"><rect x="-40" y="-30" width="80" height="56" fill="#ff8a1f" transform="rotate(-7)"/><rect x="-28" y="-22" width="80" height="56" fill="#ffd166" transform="rotate(8)"/></g></g>`;
+const spool=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g data-w="benang"><path d="M14 -20 q30 12 54 2 t36 14" fill="none" stroke="#fffdf6" stroke-width="2"/><rect x="-18" y="-42" width="36" height="42" rx="4" fill="#8a5a3b"/><rect x="-14" y="-36" width="28" height="30" fill="#f8f6ee"/><path d="M-14 -28h28M-14 -20h28M-14 -12h28" stroke="#ddd8c8" stroke-width="1.5"/></g></g>`;
+const trophy=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g data-w="piala"><path d="M-18 -60 h36 v14 a18 18 0 0 1 -36 0z" fill="#ffc83d"/><path d="M-18 -56 q-13 0 -11 11 q2 8 11 6 M18 -56 q13 0 11 11 q-2 8 -11 6" fill="none" stroke="#ffc83d" stroke-width="4"/><rect x="-4" y="-30" width="8" height="16" fill="#e0a800"/><rect x="-15" y="-14" width="30" height="9" rx="2" fill="#b07f00"/><path d="M6 -58 h8 v12 a12 12 0 0 1 -8 10z" fill="#fff" opacity=".35"/></g></g>`;
+const room=(g='gRoom')=>`${sky(g)}<rect y="392" width="800" height="108" fill="#c98b55"/><path d="M0 420H800M0 456H800" stroke="#b07440" stroke-width="2"/>`;
+const win=(x,y,w,h,g,extra='')=>`<rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="6" fill="#fff8ec"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${g})"/>${extra}<path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#fff8ec" stroke-width="6"/>`;
+const bunting=y=>{let s=`<path d="M0 ${y} Q400 ${y+40} 800 ${y}" fill="none" stroke="#6b5a4a" stroke-width="2"/>`;const C=['#e63946','#ffb703','#3a7bd5','#ff8a1f','#ffffff'];for(let i=0;i<16;i++){const x=25+i*50,yy=y+40*(1-((x-400)/400)**2)*0.5+ (y?0:0);s+=`<g transform="translate(${x} ${yy+2})"><g class="flut" style="animation-delay:${-i*.2}s"><path d="M-14 0 L14 0 L0 24Z" fill="${C[i%5]}"/></g></g>`}return s};
+const sofaBack=`<rect x="170" y="280" width="460" height="120" rx="34" fill="#4f7cac"/>`;
+const sofaSeat=`<rect x="160" y="372" width="480" height="34" rx="14" fill="#6b9bd0"/>`;
+const sofaFront=`<rect x="150" y="398" width="500" height="62" rx="22" fill="#5d8fc4"/><rect x="130" y="330" width="56" height="130" rx="24" fill="#4a77a6"/><rect x="614" y="330" width="56" height="130" rx="24" fill="#4a77a6"/><path d="M160 452 H640" stroke="#3f6894" stroke-width="4"/>`;
+const living0=()=>`${room()}<rect x="560" y="80" width="120" height="90" rx="4" fill="#fff8ec"/><rect x="570" y="90" width="100" height="70" fill="#8fc6e8"/><path d="M570 160 L610 118 L640 146 L655 132 L670 160Z" fill="#6fbf62"/><circle cx="600" cy="108" r="9" fill="#ffd23f"/>
+ <rect x="716" y="160" width="6" height="232" fill="#6b5a4a"/><path d="M690 120 H748 L736 168 H702Z" fill="#ffe7a8"/><g class="pulse"><circle cx="719" cy="160" r="80" fill="url(#gGlow)"/></g>${sofaBack}${sofaSeat}`;
+const living=living0;
+
+/* ---------- scenes ---------- */
+const S=[];
+S[0]=()=>`${sky('gDay')}${sun(660,80)}${cloud(160,90,1.1)}${cloud(470,60,.8)}${field()}${tree(110,350,1)}${tree(720,330,.8)}
+ ${str(350,302,520,152)}${kite({x:520,y:150,s:1.05})}${person({...RAKA_HOME,x:300,y:462,arms:'up',mood:'big'})}${birds(600,190)}`;
+S[1]=()=>`${sky('gDay')}${cloud(120,60,.9)}${cloud(640,50,.7)}
+ <rect y="128" width="800" height="28" fill="#c8553d"/><rect y="156" width="800" height="270" fill="#f3dcb4"/><rect y="156" width="800" height="14" fill="#000" opacity=".06"/>
+ ${[40,130].map(x=>`<rect x="${x}" y="200" width="70" height="86" rx="4" fill="#fff8ec"/><rect x="${x+6}" y="206" width="58" height="74" fill="#9fd3f2"/><path d="M${x+35} 206v74" stroke="#fff8ec" stroke-width="4"/>`).join('')}
+ <rect x="680" y="230" width="90" height="196" rx="4" fill="#8a5a3b"/><circle cx="756" cy="330" r="5" fill="#ffd23f"/>
+ <rect y="424" width="800" height="76" fill="#d9c29a"/><path d="M0 430H800" stroke="#c4ab80" stroke-width="3"/>
+ <g transform="translate(470 196)"><g data-w="poster" class="flap"><rect x="-112" y="0" width="224" height="178" rx="4" fill="#fffdf6" stroke="#e5d9c0" stroke-width="2"/>
+ <rect x="-96" y="-8" width="40" height="16" fill="#ffe08a" opacity=".85" transform="rotate(-8 -76 0)"/><rect x="56" y="-8" width="40" height="16" fill="#ffe08a" opacity=".85" transform="rotate(8 76 0)"/>
+ <text x="0" y="40" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="30" fill="#e63946">LOMBA</text>
+ <text x="0" y="72" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="28" fill="#3a7bd5">LAYANGAN</text>
+ <g transform="translate(-60 118) scale(.45)"><path d="M3 -46 L38 -3 L-2 50 L-30 3Z" fill="#ff8a1f"/><path d="M-2 50 q-12 20 4 36" fill="none" stroke="#ff8a1f" stroke-width="5"/></g>
+ <text x="22" y="122" text-anchor="middle" font-family="Andika,sans-serif" font-size="16" fill="#4a3f36">Sabtu,</text>
+ <text x="22" y="144" text-anchor="middle" font-family="Andika,sans-serif" font-size="16" fill="#4a3f36">di lapangan</text></g></g>
+ ${person({...RAKA,x:260,y:466,arms:'up',mood:'big'})}`;
+S[2]=()=>`${room()}${win(500,70,220,160,'gAft',sun(660,190,22))}
+ ${glue(160,452)}${person({...RAKA_HOME,x:310,y:452,arms:'hold',mood:'happy',hold:'<rect x="-48" y="-94" width="96" height="7" rx="3" fill="#d9b36b"/>'})}
+ ${bamboo(480,440,.8)}${paper(600,446,.8)}${spool(712,458,.9)}
+ <g transform="translate(520 250)"><g data-w="layangan" id="b2">
+ <path d="M3 -66 L54 -4 L-2 72 L-44 4Z" fill="none" stroke="#b07440" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>
+ <path class="st1" d="M3 -66 L-2 72 M-44 4 L54 -4" stroke="#c9a259" stroke-width="5" stroke-linecap="round" opacity="0"/><path class="st1" d="M3 -66 L54 -4 L-2 72 L-44 4Z" fill="none" stroke="#fffdf6" stroke-width="1.6" opacity="0"/>
+ <path class="st2" d="M3 -66 L54 -4 L-2 72 L-44 4Z" fill="#ff8a1f" opacity="0"/><path class="st2" d="M3 -66 L54 -4 L-2 72Z" fill="#ffd166" opacity="0"/>
+ <path class="st2" d="M3 -66 L-2 72 M-44 4 L54 -4" stroke="#7a5230" stroke-width="3" opacity="0"/>
+ <path class="st3" d="M-2 72 q-14 22 5 44 t-4 46" fill="none" stroke="#ff8a1f" stroke-width="3" opacity="0"/><path class="st3" d="M-9 112 l9 5 -9 5z M-8 150 l9 5 -9 5z" fill="#ffd166" opacity="0"/>
+ </g></g>`;
+S[3]=()=>`${room()}${win(520,70,200,150,'gAft',sun(670,180,20))}
+ ${person({...RAKA_HOME,x:330,y:458,arms:'both',mood:'big'})}${kite({x:330,y:230,s:.9,r:-10,cls:'wob'})}
+ <g fill="#fffdf6"><circle cx="282" cy="298" r="5"/><circle cx="378" cy="298" r="5"/><circle cx="286" cy="306" r="3"/></g>
+ ${star(230,170,1.2,0)}${star(440,150,1,.6)}${star(420,250,.8,1.1)}${star(250,260,.7,.3)}${glue(130,456)}${bamboo(600,450,.6)}`;
+S[4]=()=>`${sky('gDay')}${bunting(28)}${cloud(650,110,.8)}${field()}
+ ${[90,150,630,700,740].map((x,i)=>person({x,y:376,s:.5,skin:'#c49a7a',hair:'#5a4a40',shirt:['#e9b8b8','#b8cfe9','#e9dcb8','#c3e0c0','#d8c4e6'][i],pants:'#9aa3ad',mood:'happy'})).join('').replace(/<g transform/g,'<g opacity=".7" transform')}
+ ${dragon(500,206,.78)}${person({...DIMAS,x:500,y:462,arms:'both',mood:'big'})}
+ ${person({...RAKA_HOME,x:260,y:462,arms:'hold',mood:'neutral'})}${kite({x:262,y:372,s:.55,r:-8,cls:''})}`;
+S[5]=()=>`${sky('gDay')}${cloud(200,80,.9)}${cloud(420,150,.6)}${field()}
+ ${str(612,333,590,112)}${dragon(590,110,.62)}
+ ${person({...DIMAS,x:570,y:466,s:.85,arms:'up',mood:'big'})}${person({...GURU,x:668,y:466,s:.95,flip:true,arms:'offer',mood:'happy'})}${trophy(612,372,.75)}
+ ${star(560,300,.9,0,'#ffd23f')}${star(670,250,.8,.5,'#ff8a1f')}${star(520,250,.7,1,'#3a7bd5')}
+ ${person({...RAKA_HOME,x:200,y:476,s:.75,arms:'clap',mood:'neutral'})}${kite({x:120,y:462,s:.4,r:70,cls:''})}`;
+S[6]=()=>`${sky('gGrey')}${field('#b9c4b0','#9fb096')}${cloud(400,70,1.7,'#8792a0',1)}${cloud(150,120,.9,'#a5afba',1)}
+ ${person({...RAKA_HOME,x:380,y:620,s:2,mood:'sad'})}
+ <g transform="translate(402 306)"><g class="tear"><path d="M0 0 Q5 8 0 12 Q-5 8 0 0Z" fill="#7fc4ff"/></g></g>
+ <g transform="translate(600 170)"><g data-w="berbisik"><rect x="-120" y="-34" width="240" height="64" rx="30" fill="#fff" opacity=".92"/><path d="M-80 26 L-110 56 L-56 28Z" fill="#fff" opacity=".92"/><text x="0" y="8" text-anchor="middle" font-family="Andika,sans-serif" font-size="24" font-style="italic" fill="#4a4f5a">Itu tidak adil…</text></g></g>`;
+S[7]=()=>`${room('gEve')}${win(560,60,180,140,'gDusk','<circle cx="700" cy="96" r="16" fill="#fff6d0"/>')}
+ <path d="M400 0V70" stroke="#6b5a4a" stroke-width="3"/><path d="M366 96 Q400 56 434 96Z" fill="#ff8a1f"/><g class="pulse"><circle cx="400" cy="110" r="110" fill="url(#gGlow)"/></g>
+ ${person({...RAKA_HOME,x:310,y:448,mood:'sad'})}${person({...AYAH,x:500,y:476,mood:'neutral'})}
+ <rect x="110" y="372" width="580" height="128" fill="#a86b3c"/><rect x="100" y="366" width="600" height="18" rx="4" fill="#f6efe0"/>
+ <g transform="translate(310 372)"><g data-w="nasi"><ellipse cx="0" cy="0" rx="50" ry="13" fill="#fff"/><path d="M-26 -2 Q-22 -26 0 -28 Q22 -26 26 -2Z" fill="#fffdf6" stroke="#e8e2d2"/><rect x="18" y="-10" width="22" height="10" rx="2" fill="#b07a3a"/></g></g>
+ ${[296,310,324].map((x,i)=>`<g transform="translate(${x+0} 356)"><g class="rise" style="animation-delay:${i*.7}s"><path d="M0 0 q-4 -6 0 -11 q4 -6 0 -11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></g></g>`).join('')}
+ <rect x="530" y="330" width="22" height="38" rx="4" fill="#cfe8f7" opacity=".85"/>`;
+S[8]=()=>`${living()}${person({...RAKA_HOME,x:340,y:440,flip:true,sit:true,mood:'neutral'})}${person({...AYAH,x:470,y:463,flip:true,sit:true,arms:'shoulder',mood:'happy'})}${sofaFront}`;
+S[9]=()=>`${living()}${person({...RAKA_HOME,x:340,y:440,flip:true,sit:true,mood:'think'})}${person({...AYAH,x:470,y:463,flip:true,sit:true,mood:'happy'})}${sofaFront}
+ <circle cx="320" cy="262" r="6" fill="#fff"/><circle cx="304" cy="238" r="10" fill="#fff"/>
+ <g transform="translate(260 168)"><g data-w="berpikir"><g class="bob"><ellipse cx="0" cy="0" rx="78" ry="48" fill="#fff"/><circle cx="-46" cy="-24" r="30" fill="#fff"/><circle cx="40" cy="-28" r="32" fill="#fff"/>
+ <text x="-22" y="16" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="48" fill="#ff8a1f">?</text><text x="24" y="10" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="38" fill="#3a7bd5">?</text></g></g></g>`;
+S[10]=()=>`${room()}<rect width="800" height="500" fill="#1d2340" opacity=".28"/>${win(50,50,170,130,'gNight','<circle cx="190" cy="80" r="14" fill="#fff6d0"/><circle cx="80" cy="74" r="2" fill="#fff"/><circle cx="120" cy="140" r="2" fill="#fff"/>')}
+ ${person({...RAKA_HOME,x:290,y:448,arms:'write',mood:'think',hold:'<rect x="17" y="-112" width="5" height="28" rx="2" fill="#ffc83d" transform="rotate(28 20 -92)"/>'})}
+ <rect x="100" y="368" width="420" height="20" rx="4" fill="#8a5a3b"/><rect x="120" y="388" width="380" height="112" fill="#73492f"/>
+ <rect x="150" y="300" width="8" height="68" fill="#555"/><path d="M128 300 L180 300 L166 268 L142 268Z" fill="#3a7bd5"/><g class="pulse"><circle cx="154" cy="320" r="90" fill="url(#gGlow)"/></g>
+ <g transform="translate(600 240) rotate(-4)"><g data-w="surat"><rect x="-150" y="-158" width="304" height="316" rx="6" fill="#000" opacity=".15" transform="translate(6 8)"/><rect x="-150" y="-158" width="300" height="312" rx="6" fill="#fffdf6"/>
+ ${[-102,-52,-12,28].map(y=>`<path d="M-128 ${y+8}H128" stroke="#d6e4f5" stroke-width="2"/>`).join('')}
+ ${[['Bu Guru yang baik,',-102,-128,'start'],['Tahun depan, bolehkah',-52,-128,'start'],['ada lomba layangan',-12,-128,'start'],['buatan sendiri?',28,-128,'start'],['Salam, Raka',104,128,'end']].map(([t,y,x,a],i)=>`<g class="ln" style="animation-delay:${.3+i*.7}s"><text x="${x}" y="${y}" text-anchor="${a}" font-family="'Patrick Hand',cursive" font-size="27" fill="#2a3d66">${t}</text></g>`).join('')}</g></g>`;
+S[11]=()=>`${sky('gRoom')}<rect y="420" width="800" height="80" fill="#d8b98a"/>
+ <rect x="70" y="50" width="400" height="180" rx="6" fill="#8a5a3b"/><rect x="80" y="60" width="380" height="160" fill="#2f4a43"/>
+ <text x="110" y="104" font-family="'Patrick Hand',cursive" font-size="30" fill="#e8efe9">Senin</text><path d="M330 90 L360 124 L332 170 L306 128Z M332 170 q-8 14 4 26" fill="none" stroke="#e8efe9" stroke-width="3"/>
+ ${win(590,70,150,130,'gDay')}
+ ${person({...RAKA,x:320,y:470,mood:'happy'})}
+ <g transform="translate(320 252)"><g class="lift"><ellipse cx="0" cy="0" rx="34" ry="14" fill="#8792a0"/><circle cx="-12" cy="-8" r="14" fill="#8792a0"/><circle cx="10" cy="-10" r="16" fill="#8792a0"/></g></g>
+ <rect x="230" y="408" width="180" height="16" rx="3" fill="#b07440"/><rect x="246" y="424" width="148" height="76" fill="#a0683a"/>
+ ${person({...GURU,x:540,y:470,arms:'hold',mood:'happy',hold:'<g data-w="surat"><rect x="-24" y="-106" width="48" height="36" rx="2" fill="#fff" stroke="#c9ced6"/><path d="M-16 -96h32M-16 -88h28M-16 -80h20" stroke="#7d8fb0" stroke-width="2"/></g>'})}`;
+S[12]=()=>`${sky('gSun')}${sun(640,330,46,'#fff0a0')}${cloud(200,90,1,'#fff',.75)}${cloud(560,70,.8,'#ffe6d6',.8)}${field('#c9a86a','#8fbf5a')}${tree(720,340,.7)}
+ ${str(270,304,520,262,'s12')}${kite({x:520,y:260,s:.9,id:'k12'})}${person({...RAKA_HOME,x:220,y:462,arms:'up',mood:'big'})}${birds(360,160)}`;
+S[13]=()=>`${sky('gAft')}${cloud(600,90,.9)}${field()}${str(380,342,240,112)}${kite({x:240,y:110,s:.6})}
+ ${person({...RAKA_HOME,x:330,y:500,arms:'up',mood:'happy'})}${person({...DIMAS,x:460,y:500,mood:'up'})}${grass(412)}`;
+S[14]=()=>`${sky('gAft')}${cloud(150,80,.9)}${cloud(620,60,.7)}${field()}
+ ${person({...RAKA_HOME,x:300,y:500,arms:'offer',mood:'happy',hold:'<g data-w="bambu"><rect x="57" y="-150" width="8" height="84" rx="3" fill="#d9b36b"/></g>'})}${person({...DIMAS,x:490,y:500,flip:true,arms:'offer',mood:'big'})}
+ ${grass(412)}${glue(380,486,.9)}${paper(450,484,.6)}${spool(540,492,.7)}${star(395,250,1,0)}${star(430,210,.8,.7)}`;
+S[15]=()=>`${sky('gSun')}${sun(400,370,56,'#fff0a0')}${cloud(150,120,1,'#ffe6d6',.85)}${cloud(660,90,.9,'#ffe6d6',.85)}${field('#d79a7c','#7fae5a')}
+ ${str(355,391,320,142)}${str(495,391,480,122)}${kite({x:320,y:140,s:.85})}${kite({x:480,y:120,s:.8,r:10,c:'#3a7bd5',c2:'#9cc9ff',cls:'sway b'})}
+ ${person({...RAKA_HOME,x:330,y:470,s:.5,arms:'up',mood:'big'})}${person({...DIMAS,x:470,y:470,s:.5,arms:'up',mood:'big'})}${birds(560,200)}${birds(170,230)}`;
+S[16]=()=>`<rect width="800" height="500" fill="#3a3566"/>${win(300,60,200,150,'gNight','<circle cx="460" cy="96" r="18" fill="#fff6d0"/>'+star(340,90,.6,0)+star(380,170,.5,.8)+star(430,140,.4,1.4))}
+ <rect y="410" width="800" height="90" fill="#2a2648"/>${kite({x:180,y:220,s:.95,r:-12,cls:''})}${kite({x:620,y:220,s:.9,r:12,c:'#3a7bd5',c2:'#9cc9ff',cls:''})}
+ <circle cx="183" cy="172" r="4" fill="#d8d0b8"/><circle cx="623" cy="172" r="4" fill="#d8d0b8"/>`;
+
+/* ---------- story ---------- */
+const T=[null,
+'Sekolah Raka mengadakan lomba layangan. Raka ingin sekali ikut.',
+'Setiap sore, Raka mengerjakan layangannya. Ia meraut bambu, mengikat rangkanya dengan benang, lalu menempel kertas.',
+'Jari Raka lengket kena lem. Layangannya agak miring. Tapi semuanya buatan Raka sendiri.',
+'Hari lomba tiba. Dimas membawa layangan naga yang besar dan berkilau. “Ayahku yang buat,” katanya.',
+'Layangan naga terbang paling tinggi. Juri memberi Dimas piala.',
+'Dada Raka terasa sesak. “Itu tidak adil,” bisiknya. “Bukan Dimas yang buat.”',
+'Di rumah, Raka tidak mau makan. Ayah duduk di sebelahnya. “Ada apa, Nak?”',
+'Raka bercerita. Ayah mendengarkan sampai selesai. “Iya, itu memang tidak adil.”',
+'“Kadang memang ada hal yang tidak adil. Tidak semuanya bisa kita ubah.” Ayah diam sebentar. “Menurutmu, apa yang masih bisa kamu ubah?”',
+'Raka berpikir lama. Lalu ia menulis surat untuk Bu Guru. “Tahun depan, bolehkah ada lomba layangan buatan sendiri?”',
+'Bu Guru membaca surat itu. “Ide bagus. Ibu tanyakan ke kepala sekolah, ya.” Belum pasti. Tapi hati Raka terasa lebih ringan.',
+'Sore itu, Raka menerbangkan layangan miringnya. Layangan itu bergoyang… lalu naik, naik, naik!',
+'Dimas datang dan duduk di sebelah Raka. “Kamu buat sendiri, ya? Aku tidak boleh pegang lem.”',
+'Raka menatap Dimas. Ternyata Dimas juga ingin membuat layangan sendiri. “Mau kuajari?”',
+'Besok sorenya, ada dua layangan miring di langit. Satu milik Raka. Satu milik Dimas.',
+'Tamat.'];
+const ALT=['Raka menerbangkan layangan oranye di lapangan','Raka melihat poster lomba layangan di dinding sekolah','Raka membuat layangan di teras dengan bambu, kertas, benang, dan lem','Raka mengangkat layangan miringnya dengan bangga','Dimas membawa layangan naga besar, Raka memegang layangan kecil','Layangan naga terbang tinggi, Dimas menerima piala, Raka bertepuk tangan','Raka sedih di bawah awan kelabu','Raka tidak makan, Ayah duduk di sebelahnya','Ayah merangkul Raka di sofa','Raka berpikir, ada gelembung tanda tanya','Raka menulis surat di meja belajar','Bu Guru membaca surat Raka sambil tersenyum','Raka menerbangkan layangan saat matahari terbenam','Dimas duduk di sebelah Raka di rumput','Raka memberikan sebatang bambu kepada Dimas','Dua layangan miring terbang berdampingan','Dua layangan tergantung di dinding kamar pada malam hari'];
+
+const N=T.length, book=document.getElementById('book');
+const words=t=>t.split(' ').map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(' ');
+book.innerHTML=T.map((t,i)=>{
+ let txt;
+ if(i===0)txt=`<h1>Layangan Miring</h1><p class="sub">Cerita untuk pembaca awal (jenjang B2). Geser atau ketuk panah untuk membuka halaman. Ketuk benda di gambar untuk mendengar namanya.</p><button class="start" type="button" id="start">Mulai membaca</button>`;
+ else if(i===N-1)txt=`<p style="text-align:center;font-size:40px;font-weight:700">${words(t)}</p><h2>Untuk dibicarakan bersama</h2><ul><li>Pernahkah kamu mengalami hal yang tidak adil? Apa yang kamu rasakan?</li><li>Apa yang bisa kamu ubah? Apa yang tidak bisa?</li><li>Menurutmu, apakah Dimas salah? Kenapa?</li><li>Kenapa Raka menulis surat untuk Bu Guru?</li><li>Kenapa Raka mau mengajari Dimas? Apa yang kamu lakukan kalau jadi Raka?</li></ul>`;
+ else txt=`<p>${words(t)}</p>`;
+ return `<section class="pg" id="p${i}" aria-label="Halaman ${i}"><div class="pic"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${ALT[i]}">${S[i]()}</svg>${i===12?'<span class="hint">Ketuk untuk menarik benang</span>':i===2?'<span class="hint" id="h2">Ketuk untuk membuat layangan</span>':''}</div><div class="txt">${txt}</div></section>`;
+}).join('');
+
+/* ---------- navigation ---------- */
+const $=id=>document.getElementById(id);
+const pgs=[...book.children];
+let cur=-1;
+const hot=window.claude?.hot;
+function setOn(i){
+ if(i===cur)return;
+ stop();
+ pgs.forEach((p,k)=>p.classList.toggle('on',k===i));
+ cur=i;$('count').textContent=`${i+1} / ${N}`;
+ $('prev').disabled=i===0;$('next').disabled=i===N-1;
+ hot?.snapshot?.(()=>({p:cur,auto:$('auto').checked}));
+ if($('auto').checked&&i>0)setTimeout(()=>{if(cur===i)read()},700);
+}
+function go(i,smooth=true){i=Math.max(0,Math.min(N-1,i));pgs[i].scrollIntoView({behavior:smooth?'smooth':'auto',inline:'start',block:'nearest'});setOn(i)}
+let st;
+book.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>setOn(Math.round(book.scrollLeft/book.clientWidth)),90)});
+$('prev').addEventListener('click',()=>go(cur-1));
+$('next').addEventListener('click',()=>go(cur+1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+$('start').addEventListener('click',()=>go(1));
+$('auto').addEventListener('change',()=>{hot?.snapshot?.(()=>({p:cur,auto:$('auto').checked}));if($('auto').checked&&cur>0)read()});
+
+/* ---------- narration ---------- */
+const syn=window.speechSynthesis;
+let voices=[],timer=null,token=0;
+const loadV=()=>{try{voices=syn.getVoices()}catch(e){voices=[]}};
+if(syn){loadV();syn.onvoiceschanged=loadV}
+const idV=()=>voices.find(v=>/^id/i.test(v.lang))||voices.find(v=>/indones/i.test(v.name));
+function say(text,rate=.85){if(!syn)return null;const u=new SpeechSynthesisUtterance(text);u.lang='id-ID';const v=idV();if(v)u.voice=v;u.rate=rate;try{syn.speak(u)}catch(e){return null}return u}
+function clearHL(){document.querySelectorAll('.w.hl').forEach(w=>w.classList.remove('hl'))}
+function stop(){token++;clearTimeout(timer);try{syn&&syn.cancel()}catch(e){}clearHL();setPlay(false)}
+function setPlay(on){$('play').querySelector('span').textContent=on?'Berhenti':'Bacakan';$('play').dataset.on=on?'1':''}
+function read(){
+ if(cur<1)return go(1);
+ stop();
+ const my=++token, sp=[...pgs[cur].querySelectorAll('.w')];
+ if(!sp.length)return;
+ setPlay(true);
+ const txt=sp.map(s=>s.textContent).join(' ');
+ const starts=[];let o=0;sp.forEach(s=>{starts.push(o);o+=s.textContent.length+1});
+ const mark=k=>{clearHL();sp[k]?.classList.add('hl')};
+ let gotB=false,fallback=false;
+ const finish=()=>{if(my!==token)return;clearHL();setPlay(false);if($('auto').checked&&cur<N-1){const c=cur;timer=setTimeout(()=>{if(cur===c)go(cur+1)},1200)}};
+ const runTimer=(k=0)=>{if(my!==token)return;if(k>=sp.length)return finish();mark(k);timer=setTimeout(()=>runTimer(k+1),330+sp[k].textContent.length*55)};
+ const u=say(txt);
+ if(!u){runTimer();return}
+ u.onboundary=e=>{if(my!==token||fallback)return;gotB=true;let k=0;while(k+1<starts.length&&starts[k+1]<=e.charIndex)k++;mark(k)};
+ u.onend=()=>{if(!fallback)finish()};
+ u.onerror=()=>{if(my===token&&!gotB&&!fallback){fallback=true;runTimer()}};
+ setTimeout(()=>{if(my===token&&!gotB&&!fallback){fallback=true;runTimer()}},900);
+}
+$('play').addEventListener('click',()=>{$('play').dataset.on?stop():read()});
+
+/* ---------- taps ---------- */
+const kiteState={lift:0};let buildStep=0;
+book.addEventListener('click',e=>{
+ const w=e.target.closest('.w');
+ if(w){stop();w.classList.add('hl');say(w.textContent.replace(/[“”"?,.!:…]/g,''),.8);setTimeout(()=>w.classList.remove('hl'),900);return}
+ const pic=e.target.closest('.pic');if(!pic)return;
+ const t=e.target.closest('[data-w]');
+ const r=pic.getBoundingClientRect();
+ if(t){
+  const b=document.createElement('div');b.className='bub';b.textContent=t.dataset.w;
+  b.style.left=Math.min(Math.max(e.clientX-r.left,90),pic.clientWidth-90)+'px';b.style.top=Math.max(e.clientY-r.top,70)+'px';
+  pic.appendChild(b);setTimeout(()=>b.remove(),1900);
+  t.classList.remove('pop');void t.getBoundingClientRect();t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),500);
+  if(!$('play').dataset.on)say(t.dataset.w,.8);
+ }
+ if(pic.parentElement.id==='p2'){
+  buildStep=(buildStep+1)%4;
+  for(const k of [1,2,3])$('b2').querySelectorAll('.st'+k).forEach(el=>el.setAttribute('opacity',buildStep>=k?'1':'0'));
+  $('h2').textContent=['Ketuk untuk membuat layangan','Rangkanya diikat benang. Ketuk lagi!','Kertasnya ditempel. Ketuk lagi!','Layangannya jadi!'][buildStep];
+ }
+ if(pic.parentElement.id==='p12'){
+  kiteState.lift=(kiteState.lift+1)%6;
+  const x=520+kiteState.lift*28,y=260-kiteState.lift*40;
+  $('k12').setAttribute('transform',`translate(${x} ${y}) scale(.9)`);
+  $('s12').setAttribute('d',`M270 304 Q${(270+x)/2+18} ${(304+y)/2+34} ${x} ${y+2}`);
+ }
+});
+
+/* ---------- boot ---------- */
+const start=d=>{if(d&&d.auto)$('auto').checked=true;const p=d&&Number.isInteger(d.p)?d.p:0;requestAnimationFrame(()=>go(p,false))};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>

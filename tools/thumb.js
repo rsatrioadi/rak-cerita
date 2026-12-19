@@ -1,0 +1,10 @@
+const {JSDOM}=require('jsdom');const fs=require('fs');
+const [,,src,out]=process.argv;
+const html=fs.readFileSync(src,'utf8');
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){w.matchMedia=()=>({matches:true,addEventListener(){}});w.speechSynthesis=undefined;w.IntersectionObserver=class{observe(){}};w.SVGElement.prototype.pauseAnimations=function(){};w.SVGElement.prototype.unpauseAnimations=function(){};w.Element.prototype.scrollIntoView=function(){}}});
+const d=dom.window.document;
+const defs=d.querySelector('body > svg defs').innerHTML;
+const svg=d.querySelector('#p0 .pic svg');
+let inner=svg.innerHTML;
+fs.writeFileSync(out,`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${inner}</svg>`);
+console.log(out,fs.statSync(out).size);
