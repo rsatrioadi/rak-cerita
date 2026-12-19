@@ -6,6 +6,8 @@
     "thumb": "node thumb.js"
   },
   "devDependencies": {
-    "jsdom": "^24.0.0"
+    "jsdom": "^24.0.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.63.0"
   }
 }

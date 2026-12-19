@@ -21,7 +21,7 @@ site/            Everything that is published to GitHub Pages
   index.html     The shelf (home screen)
   cerita/        One self-contained HTML file per book
 naskah/          Manuscripts and design notes for stories
-tools/           Helper scripts (cover thumbnails, empty shelf template)
+tools/           Helper scripts (cover thumbnails, PDF export, empty shelf template)
 .github/         GitHub Actions workflow that deploys site/ to Pages
 ```
 
@@ -40,3 +40,4 @@ cd site && python3 -m http.server 8000
 - Work on a branch (`git switch -c cerita/<id>` or `fix/<topic>`), commit, and open a pull request to `main`.
 - Every push to `main` deploys `site/` to GitHub Pages through `.github/workflows/pages.yml`.
 - To add a book, see [tools/README.md](tools/README.md).
+- To make a printable PDF of a book: `cd tools && npm install && node pdf.js <id>` (details in [tools/README.md](tools/README.md)).
