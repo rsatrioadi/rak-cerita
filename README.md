@@ -12,6 +12,8 @@ with small animated illustrations, read-along narration and printable pages.
 | Book | Level | Strand |
 |---|---|---|
 | [Giliran Kiki](https://satrio.rukmono.id/rak-cerita/cerita/giliran-kiki.html) | A (Pembaca Dini) | Adil dan tidak adil |
+| [Biru Langit](https://satrio.rukmono.id/rak-cerita/cerita/biru-langit.html) | B1 (Pembaca Awal) | Jujur |
+| [Batu Bersinar](https://satrio.rukmono.id/rak-cerita/cerita/batu-bersinar.html) | A (Pembaca Dini) | Jujur |
 | [Layangan Miring](https://satrio.rukmono.id/rak-cerita/cerita/layangan-miring.html) | B2 (Pembaca Awal) | Adil dan tidak adil |
 
 ## Repository layout
