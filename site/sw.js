@@ -1,13 +1,14 @@
 /* Rak cerita service worker: makes the app installable and readable offline.
    When you add a book, add its page to PAGES and bump VERSION. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'rak-cerita-' + VERSION;
 const FONTS = 'rak-cerita-fonts';
 const PAGES = [
   './',
   'cerita/giliran-kiki.html',
   'cerita/layangan-miring.html',
-  'cerita/biru-langit.html'
+  'cerita/biru-langit.html',
+  'cerita/ke-mana-bulan-pergi.html'
 ];
 const ASSETS = [
   'manifest.webmanifest',
