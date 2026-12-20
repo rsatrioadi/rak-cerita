@@ -20,6 +20,9 @@ Status: built as site/cerita/batu-bersinar.html (2026-12-20). Waiting for Satrio
 
 ## 2. Jenjang A rules used
 
+Checked against Perka BSKAP 030/P/2022, Tabel 2: at most 5 words per sentence, at most 3 sentences per page, single sentences only, 8 to 24 pages, pictures dominate, no speech or thought balloons. Every sentence here is 5 words or fewer. The rule of 5 to 20 frequent words is not met (about 60 different words), as in Giliran Kiki.
+
+
 - Pictures carry the story. One or two very short sentences per page (2 to 7 words each).
 - Familiar words, repetition (*Cil… Cil…*, *batu*), sound words (*Hu, hu*, *Dag, dig, dug*).
 - Short direct speech is allowed, as in *Giliran Kiki*: books at this level are read aloud with an adult.
@@ -68,7 +71,7 @@ Characters (upright, storybook style):
 | 7 | Cil, hands behind his back, shakes his head. The glow leaks out behind him so the reader sees it. | Head shakes. No tap: we don't mirror hiding. |
 | 8 | Cil close-up, heart on his chest. | **Tap: the heart thumps "Dag! Dig! Dug!"** |
 | 9 | Lala searching under a dark bush, shivering lines. Cil behind, watching, glow behind his back. | Shiver lines. |
-| 10 | Cil looks at the stone in his hands. A thought bubble: Lala alone in the dark. | The bubble bobs. |
+| 10 | Cil looks down at the stone in his hands. Behind him, across the dark, Lala still shivers by the bush. No thought bubble (Perka: none at A). | Shiver lines. |
 | 11 | Cil holds the stone out to Lala. | **Tap to give the stone** (mirrors Cil). The stone moves to Lala. |
 | 12 | Lala holds the stone, arms crossed around it, frowning. Cil, head down. | none (let it sit) |
 | 13 | Both standing in the stone's light. Cil stays next to Lala. Fireflies come closer. | A firefly counts time, circling. |
