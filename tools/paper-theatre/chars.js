@@ -1,0 +1,359 @@
+/* ---------- shared gradients, registered once ---------- */
+const REG=new Map();
+const reg=(key,def)=>{if(!REG.has(key))REG.set(key,def);return key};
+/* A hard two-tone split, like a second sheet of darker paper laid over one side. */
+function split(a,b,at=.66,side=1,vertical=false){
+ const id=`sp${a.slice(1)}${b.slice(1)}${Math.round(at*100)}${side>0?'r':'l'}${vertical?'v':''}`;
+ const [x1,x2]=side>0?[0,1]:[1,0];
+ reg(id,`<linearGradient id="${id}" x1="${vertical?0:x1}" y1="${vertical?x1:0}" x2="${vertical?0:x2}" y2="${vertical?x2:0}"><stop offset="0" stop-color="${a}"/><stop offset="${at}" stop-color="${a}"/><stop offset="${at}" stop-color="${b}"/><stop offset="1" stop-color="${b}"/></linearGradient>`);
+ return `url(#${id})`;
+}
+
+/* ---------- Tika: girl in a yellow raincoat, a jointed paper puppet ---------- */
+const TK={coat:'#f4c232',coatD:'#d99a1e',coatL:'#ffdf72',tog:'#6a3b20',boot:'#d2442e',bootD:'#a3301f',sole:'#3b2420',skin:'#b07650',skinD:'#8e5a3a',hair:'#231713',hairL:'#4d3428',ink:'#231512',cheek:'#ff7f6e'};
+/* Arms: [upper, fore] angles in degrees (0 down, 90 outwards, 180 up, negative = across the body). */
+const ARMSET={down:[[8,4],[8,4]],up:[[8,4],[158,172]],both:[[150,168],[150,168]],wide:[[105,120],[105,120]],chin:[[8,4],[18,-152]],
+ reach:[[8,4],[62,48]],wave:[[8,4],[128,172]],hold:[[14,-96],[14,-96]],write:[[14,-96],[22,-118]],fall:[[140,175],[118,160]],
+ hug:[[30,-70],[30,-70]],point:[[8,4],[96,104]],pointUp:[[14,-60],[148,150]],clasp:[[16,-70],[16,-70]],sit:[[22,-40],[22,-40]],swing:[[40,20],[-24,-10]],cheer:[[108,142],[108,142]]};
+function tika(o={}){
+ const {x=0,y=0,s=1,flip=false,rot=0,turn=0,look=[0,0],mood='happy',arms='down',legs='stand',w='Tika',lt=1,front=null,hold='',cls='',fx='chr',hairUp=0}=o;
+ const K=TK,A=typeof arms==='string'?ARMSET[arms]:arms;
+ const shade=(a,b)=>split(a,b,.64,flip?-lt:lt);
+ const by=legs==='sila'?44:legs==='squat'?50:legs==='jump'?-6:0; /* how far the body drops */
+ let g='';
+ /* legs and boots */
+ const boot=(bx,byy,ang=0,sc=1)=>`<g transform="translate(${f1(bx)} ${f1(byy)}) rotate(${ang}) scale(${sc})">${piece('M-8.5 -27 L8.5 -27 L9.5 -6 Q10 0 5 0 L-7 0 Q-10.5 0 -10 -5Z',K.boot)}${path('M-8.5 -27 L8.5 -27 L8.7 -22.5 L-8.7 -22.5Z','#ef6a4f')}${path('M-10.4 -3 L10 -3 Q10 0.6 5 0.6 L-7 0.6 Q-10.6 0.6 -10.4 -3Z',K.sole)}${path('M3 -26 L8.5 -26 L9.4 -6 Q9.6 -2 6 -2 L4 -2Z',K.bootD,' opacity=".55"')}</g>`;
+ if(legs==='stand'||legs==='walk'){
+  const lift=legs==='walk'?9:0;
+  g+=piece(capsule(-9,-54,-9,-24,5.4,5),K.skin)+piece(capsule(9,-54,9,-24-lift,5.4,5),K.skin);
+  g+=boot(-9.5,0)+boot(9.5,-lift,legs==='walk'?-8:0);
+ }else if(legs==='jump'){
+  g+=piece(capsule(-9,-54,-16,-30,5.4,5),K.skin)+piece(capsule(9,-54,17,-32,5.4,5),K.skin);
+  g+=boot(-18,-6,18)+boot(19,-8,-20);
+ }else if(legs==='sila'){
+  /* sitting cross-legged on the ground: knees out to the sides, boots crossed in front */
+  g+=piece('M-40 -8 Q-44 -26 -22 -30 L22 -30 Q44 -26 40 -8 Q30 2 0 -2 Q-30 2 -40 -8Z',K.skin);
+  g+=`<g transform="translate(-13 0) rotate(-74) scale(.92)">${boot(0,0).replace(/^<g transform="[^"]*"/,'<g')}</g>`;
+  g+=`<g transform="translate(13 0) rotate(74) scale(.92)">${boot(0,0).replace(/^<g transform="[^"]*"/,'<g')}</g>`;
+ }else if(legs==='squat'){
+  g+=piece(capsule(-12,-8,-20,-34,6,5.6),K.skin)+piece(capsule(12,-8,20,-34,6,5.6),K.skin);
+  g+=boot(-13,0)+boot(13,0);
+ }
+ /* coat */
+ const coat=`M-9 -121 Q-17 -121 -19 -114 Q-25 -90 -31 -50 Q-15 -43 0 -44 Q15 -43 31 -50 Q25 -90 19 -114 Q17 -121 9 -121Z`;
+ let up='';
+ up+=piece(coat,shade(K.coat,K.coatD),.22,1.6,2);
+ up+=path('M-31 -50 Q-15 -43 0 -44 Q15 -43 31 -50 L31.6 -46 Q15 -39 0 -40 Q-15 -39 -31.6 -46Z',K.coatD,' opacity=".9"');
+ up+=path('M-12 -121 L-2 -110 L-6 -103 L-17 -114Z M12 -121 L2 -110 L6 -103 L17 -114Z',K.coatD);
+ up+=path('M-1 -110 L1 -110 L1 -47 L-1 -47Z',K.coatD,' opacity=".5"');
+ for(const ty of [-98,-82,-66])up+=`<rect x="-3.4" y="${ty}" width="6.8" height="3" rx="1.5" fill="${K.tog}"/>`;
+ up+=path('M-24 -70 L-11 -70 L-11 -64 L-24 -64Z M11 -70 L24 -70 L24 -64 L11 -64Z',K.coatD,' opacity=".8"');
+ /* arms */
+ const arm=(side,[a1,a2],hand=true)=>{const sx=side*16,sy=-112;
+  const e=[sx+side*Math.sin(rad(a1))*23,sy+Math.cos(rad(a1))*23];const wv=[e[0]+side*Math.sin(rad(a2))*21,e[1]+Math.cos(rad(a2))*21];
+  const h=[wv[0]+side*Math.sin(rad(a2))*4,wv[1]+Math.cos(rad(a2))*4];
+  let a=piece(capsule(sx,sy,e[0],e[1],6.4,5.8),K.coat,.2)+piece(capsule(e[0],e[1],wv[0],wv[1],5.8,5.6),K.coat,.2);
+  a+=path(capsule(lerp(e[0],wv[0],.78),lerp(e[1],wv[1],.78),wv[0],wv[1],5.9,5.9),K.coatD);
+  if(hand)a+=piece(`M${pt(h[0]-6.2,h[1])}a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0Z`,K.skin,.18);
+  return a};
+ const head=()=>{let h=`<g transform="translate(0 -152) rotate(${o.tilt||0})">`;
+  const tx=turn*7,ty=(look[1]||0)*5;
+  /* hair (back), lifting when falling */
+  h+=piece(`M-37 24 Q-40 ${-4-hairUp*10} -33 -24 Q-20 -40 0 -41 Q20 -40 33 -24 Q40 ${-4-hairUp*10} 37 24 Q30 ${28-hairUp*14} 22 ${24-hairUp*10} L-22 ${24-hairUp*10} Q-30 ${28-hairUp*14} -37 24Z`,K.hair,.25,1.4,2);
+  h+=piece(`M${-28+tx*.2} -8 Q${-31+tx*.2} 14 ${-16+tx*.3} 27 Q${tx*.4} 33 ${16+tx*.3} 27 Q${31+tx*.2} 14 ${28+tx*.2} -8 Q${30+tx*.2} -27 ${tx*.2} -30 Q${-30+tx*.2} -27 ${-28+tx*.2} -8Z`,K.skin,.15);
+  /* fringe: a blunt cut with two little notches */
+  h+=path(`M-34 -2 Q-36 -24 -22 -35 Q0 -45 22 -35 Q36 -24 34 -2 Q31 -9 26 -10 Q${18+tx} -13 ${12+tx} -12 L${9+tx} -16 L${6+tx} -12 Q${-2+tx} -13 ${-8+tx} -12 L${-11+tx} -16 L${-14+tx} -11 Q${-24+tx*.5} -11 -29 -8 Q-32 -6 -34 -2Z`,K.hair);
+  h+=line(`M${-20+tx*.4} -33 Q${-4+tx*.4} -40 ${14+tx*.4} -36`,K.hairL,2.2,' opacity=".9"');
+  /* star clip */
+  h+=`<g transform="translate(${-23+tx*.3} -21) rotate(12)">${path('M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8Z','#ffd84a')}${circ(0,0,1.4,'#e59a1c')}</g>`;
+  /* face */
+  const ex=tx+(look[0]||0)*1.6,ey=2+ty+(look[1]||0)*1.4;
+  h+=ell(-19+tx*.7,13+ty*.5,5.2,3.3,K.cheek,' opacity=".38"')+ell(19+tx*.7,13+ty*.5,5.2,3.3,K.cheek,' opacity=".38"');
+  const eye=(cx)=>{if(mood==='calm'||mood==='joy')return line(`M${f1(cx-4)} ${f1(ey+1)} Q${f1(cx)} ${f1(ey-3.5)} ${f1(cx+4)} ${f1(ey+1)}`,K.ink,2.4);
+   if(mood==='sleep')return line(`M${f1(cx-4)} ${f1(ey)} Q${f1(cx)} ${f1(ey+3.5)} ${f1(cx+4)} ${f1(ey)}`,K.ink,2.2);
+   const big=mood==='o'||mood==='scared'?1.2:1;
+   return ell(cx,ey,3.4*big,4.5*big,K.ink)+circ(cx+1.2,ey-1.7,1.25,'#fff')};
+  h+=eye(-11+tx)+eye(11+tx);
+  const bw={worried:[3,-1.5],think:[-1,2],o:[-2,-2],scared:[3,-3],sad:[3,0],determined:[-2.5,1]}[mood]||[0,0];
+  h+=line(`M${f1(-15+tx)} ${f1(-7+ty+bw[1])} Q${f1(-11+tx)} ${f1(-9+ty+bw[1])} ${f1(-7+tx)} ${f1(-7+ty+bw[1]-bw[0])}`,K.hair,1.8);
+  h+=line(`M${f1(15+tx)} ${f1(-7+ty+bw[1])} Q${f1(11+tx)} ${f1(-9+ty+bw[1])} ${f1(7+tx)} ${f1(-7+ty+bw[1]-bw[0])}`,K.hair,1.8);
+  h+=line(`M${f1(-1.6+tx*1.1)} ${f1(9+ty)} q1.8 1.6 3.6 0`,K.skinD,1.6);
+  const mx=tx*1.05,my=17+ty;
+  const M={happy:`M${f1(mx-6)} ${f1(my-1)} Q${f1(mx)} ${f1(my+5)} ${f1(mx+6)} ${f1(my-1)}`,calm:`M${f1(mx-4.5)} ${f1(my)} Q${f1(mx)} ${f1(my+3)} ${f1(mx+4.5)} ${f1(my)}`,
+   think:`M${f1(mx-5)} ${f1(my+1)} Q${f1(mx+1)} ${f1(my-1)} ${f1(mx+6)} ${f1(my)}`,neutral:`M${f1(mx-4)} ${f1(my+.5)} L${f1(mx+4)} ${f1(my+.5)}`,
+   worried:`M${f1(mx-5)} ${f1(my+1.5)} Q${f1(mx-2.5)} ${f1(my-1)} ${f1(mx)} ${f1(my+1)} Q${f1(mx+2.5)} ${f1(my+3)} ${f1(mx+5)} ${f1(my+.5)}`,sad:`M${f1(mx-5)} ${f1(my+2)} Q${f1(mx)} ${f1(my-2)} ${f1(mx+5)} ${f1(my+2)}`,
+   determined:`M${f1(mx-5)} ${f1(my)} Q${f1(mx)} ${f1(my+2.5)} ${f1(mx+5)} ${f1(my-.5)}`,sleep:`M${f1(mx-3)} ${f1(my+.5)} Q${f1(mx)} ${f1(my+2)} ${f1(mx+3)} ${f1(my+.5)}`};
+  if(mood==='o'||mood==='scared')h+=ell(mx,my+1,3.4,4.4,'#6b231f');
+  else if(mood==='big'||mood==='joy')h+=path(`M${f1(mx-8)} ${f1(my-2)} Q${f1(mx)} ${f1(my+11)} ${f1(mx+8)} ${f1(my-2)} Q${f1(mx)} ${f1(my+1)} ${f1(mx-8)} ${f1(my-2)}Z`,'#6b231f')+path(`M${f1(mx-4)} ${f1(my+4.6)} Q${f1(mx)} ${f1(my+2.4)} ${f1(mx+4)} ${f1(my+4.6)} Q${f1(mx)} ${f1(my+7.6)} ${f1(mx-4)} ${f1(my+4.6)}Z`,'#e8776b');
+  else h+=line(M[mood]||M.happy,K.ink,2.2);
+  return h+'</g>'};
+ const AL=arm(-1,A[0]),AR=arm(1,A[1]);
+ up+=path('M-6 -126 L6 -126 L6 -118 L-6 -118Z',K.skinD);
+ if(front==='r')up+=AL+head()+AR;else if(front==='l')up+=AR+head()+AL;else up+=head()+AL+AR;
+ up+=hold;
+ g+=`<g transform="translate(0 ${by})">${up}</g>`;
+ return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
+}
+
+/* ---------- Kancil: lesser mouse-deer in a red vest ---------- */
+const KC={fur:'#a9592c',furD:'#713617',furL:'#c9773f',cream:'#f3dcb6',white:'#fbf4e6',vest:'#c9332a',vestD:'#962119',btn:'#f2c043',hoof:'#3a2420',ink:'#1f1310',nose:'#2a1a16'};
+const KARMS={pointUp:[[10,4],[128,134]],clasp:[[22,-84],[22,-84]],down:[[10,4],[10,4]],up:[[10,4],[150,170]],both:[[140,160],[140,160]],head:[[10,4],[150,-150]],point:[[10,4],[95,100]],
+ hold:[[20,-80],[20,-80]],bow:[[-10,-30],[-10,-30]],wave:[[130,176],[10,4]],run:[[60,110],[-50,-10]],scared:[[40,150],[40,150]],cover:[[30,-150],[30,-150]],cheer:[[118,150],[118,150]]};
+function kancil(o={}){
+ const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='down',legs='stand',w='Kancil',cls='',hold='',fx='chr',look=[0,0],ears=0,lt=1}=o;
+ const K=KC,A=typeof arms==='string'?KARMS[arms]:arms;
+ const bow=arms==='bow'?28:0;
+ let g='';
+ /* tiny tail */
+ g+=piece('M-14 -66 Q-28 -70 -25 -60 Q-22 -55 -13 -58Z',K.fur)+path('M-24 -62 Q-23 -57 -15 -58 L-15 -61Z',K.white);
+ /* legs: slim, with a backward knee and little hooves */
+ const leg=(lx,run=0)=>{const k=[lx-3+run*8,-30-run*6],a=[lx+2+run*14,-10-run*10];
+  return piece(`M${pt(lx-5,-56)}Q${pt(k[0]-6,k[1])} ${pt(a[0]-3,a[1])}L${pt(a[0]-2,1-run*10)}L${pt(a[0]+3.5,1-run*10)}L${pt(a[0]+3,a[1])}Q${pt(k[0]+5,k[1])} ${pt(lx+5,-56)}Z`,K.fur)+path(`M${pt(a[0]-3,-5-run*10)}L${pt(a[0]+4,-5-run*10)}L${pt(a[0]+4.5,1-run*10)}L${pt(a[0]-3.4,1-run*10)}Z`,K.hoof)};
+ if(legs==='run'){g+=leg(-6,-0.6)+leg(7,0.7)}
+ else if(legs==='sit'){g+=piece('M-22 -4 Q-28 -26 -8 -30 Q14 -32 22 -20 Q28 -10 20 -2 Q0 2 -22 -4Z',split(K.fur,K.furD,.7,flip?-lt:lt))+piece('M10 -8 L34 -8 Q38 -6 36 -2 L10 -2Z',K.fur)+path('M30 -8 L37 -8 L38 -2 L30 -2Z',K.hoof)+piece('M-18 -2 L-2 -2 L-2 3 L-18 3Z',K.furD)+path('M-22 -2 L-15 -2 L-15 3 L-22 3Z',K.hoof)}
+ else g+=leg(-7)+leg(7);
+ const body=()=>{let b='';
+  b+=piece('M-20 -98 Q-28 -78 -22 -56 Q-12 -42 4 -44 Q22 -46 22 -66 Q24 -92 10 -106 Q-10 -114 -20 -98Z',split(K.fur,K.furD,.7,flip?-lt:lt),.22);
+  b+=path('M2 -104 Q16 -96 16 -74 Q15 -54 2 -50 Q8 -74 2 -104Z',K.cream);
+  /* vest */
+  b+=piece('M-21 -96 Q-26 -76 -21 -58 Q-14 -50 -6 -52 L-4 -100 Q-14 -106 -21 -96Z',K.vest,.2)+piece('M8 -104 Q19 -94 19 -72 Q19 -60 13 -54 L8 -55 Q12 -80 8 -104Z',K.vest,.2);
+  b+=path('M-21 -60 Q-14 -52 -6 -53 L-6 -57 Q-14 -56 -21 -63Z',K.vestD);
+  b+=circ(-8,-88,2.4,K.btn)+circ(-8,-74,2.4,K.btn);
+  return b};
+ const arm=(side,[a1,a2],front)=>{const sx=side*9,sy=-96;const e=[sx+side*Math.sin(rad(a1))*20,sy+Math.cos(rad(a1))*20];const h=[e[0]+side*Math.sin(rad(a2))*19,e[1]+Math.cos(rad(a2))*19];
+  return piece(capsule(sx,sy,e[0],e[1],4.4,3.8),front?K.furL:K.furD,.28)+piece(capsule(e[0],e[1],h[0],h[1],3.8,3.2),front?K.furL:K.furD,.28)+circ(h[0],h[1],3.6,K.hoof)};
+ const head=()=>{let h='';
+  const ea=ears||({scared:-34,shy:-22,up:10}[mood]||0);
+  /* small, rounded ears set far back */
+  const ear=(cx,cy,r0,fill)=>`<g transform="rotate(${-ea} ${cx} ${cy+8})">${piece(`M${cx-4.6} ${cy+7}Q${cx-7} ${cy-8} ${cx} ${cy-10}Q${cx+7} ${cy-8} ${cx+4.6} ${cy+7}Z`,fill)}${path(`M${cx-2.4} ${cy+5}Q${cx-4} ${cy-4} ${cx} ${cy-6}Q${cx+4} ${cy-4} ${cx+2.4} ${cy+5}Z`,'#d99a7f')}</g>`;
+  h+=ear(-6,-144,0,K.furD);
+  /* round head, short tapering muzzle, dark nose */
+  h+=piece('M-8 -118 Q-12 -138 2 -143 Q15 -146 22 -136 Q28 -128 35 -124 Q39 -121 36 -117 Q28 -113 16 -112 Q4 -110 -4 -112 Q-8 -114 -8 -118Z',K.fur,.22);
+  h+=path('M-8 -118 Q-12 -138 2 -143 Q-4 -132 -2 -118Z',K.furD,' opacity=".55"');
+  h+=path('M18 -116 Q28 -116 36 -118 Q36 -114 30 -113 Q22 -112 16 -113Z',K.cream);
+  h+=ell(36,-121,3.4,3,K.nose);
+  h+=ear(5,-146,0,K.fur);
+  /* throat chevrons: the mouse-deer's white bib */
+  h+=path('M-2 -112 Q6 -107 14 -112 L12 -104 Q6 -100 0 -104Z',K.white)+path('M0 -104 Q6 -99.5 12 -104 L10.5 -97 Q6 -94.5 1.5 -97Z',K.furD)+path('M1.5 -97 Q6 -94.5 10.5 -97 L8.6 -91 Q6 -89.6 3.4 -91Z',K.white);
+  /* big dark eye */
+  const ex=13+(look[0]||0)*1.6,ey=-130+(look[1]||0)*1.6;
+  if(mood==='shy'||mood==='calm')h+=line(`M${ex-4.6} ${ey+1} Q${ex} ${ey+(mood==='calm'?-3.6:3.6)} ${ex+4.6} ${ey+1}`,K.ink,2.3);
+  else if(mood==='scared')h+=ell(ex,ey,6,6.6,'#fff')+ell(ex+.8,ey+.6,2.8,3.2,K.ink)+line(`M${ex-6} ${ey-9.5} L${ex+6} ${ey-7}`,K.furD,2.2);
+  else h+=ell(ex,ey,4.8,5.6,K.ink)+circ(ex+1.6,ey-2,1.7,'#fff')+circ(ex-1.6,ey+2.2,.8,'#fff',' opacity=".6"');
+  if(mood==='happy'||mood==='up')h+=line(`M${ex-6} ${ey-9} Q${ex} ${ey-11} ${ex+5} ${ey-9}`,K.furD,1.8);
+  /* mouth */
+  h+=mood==='scared'?ell(30,-115.5,2,2.6,'#6b231f'):mood==='happy'||mood==='up'?line('M25 -116 Q29.5 -112.5 34 -116.5',K.ink,1.7):line('M26 -115.5 L33 -115.5',K.ink,1.5);
+  h+=ell(8,-122,4.4,2.8,'#ff7f6e',` opacity="${mood==='shy'?.6:.3}"`);
+  return `<g transform="rotate(${bow?18:0} 0 -112)">${h}</g>`};
+ let up='';
+ up+=arm(-1,A[0],false)+body()+head()+arm(1,A[1],true)+hold;
+ g+=`<g transform="translate(0 ${legs==='sit'?32:0}) rotate(${bow} 0 -50)">${up}</g>`;
+ return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
+}
+
+/* ---------- Burung Hantu: a buffy fish owl (beluk ketupa) who keeps a notebook ---------- */
+const OW={body:'#b07f4b',dark:'#6d4626',light:'#d9b583',face:'#ecd5a8',brow:'#f6ead0',eye:'#f6c21c',ink:'#1d140f',bill:'#3b3a40',leg:'#c8b689',bar:'#e2c58a'};
+function owl(o={}){
+ const {x=0,y=0,s=1,flip=false,rot=0,wings='fold',mood='calm',w='Burung Hantu',cls='',hold='',fx='chr',look=[0,0]}=o;
+ const K=OW;let g='';
+ const wing=side=>{if(wings==='fold')return '';
+  const up=wings==='open'?1:wings==='point'?0:0;
+  if(wings==='point'&&side<0)return piece('M-24 -30 Q-46 -14 -40 18 Q-30 6 -22 2Z',K.dark);
+  /* an open, rounded wing with yellowish and dark bands */
+  const sx=side;let d=`M${24*sx} -38 Q${70*sx} ${-86+up*8} ${112*sx} -58 Q${104*sx} -48 ${100*sx} -40 Q${92*sx} -34 ${86*sx} -28 Q${76*sx} -24 ${70*sx} -16 Q${56*sx} -12 ${44*sx} -2 Q${34*sx} -4 ${24*sx} -6Z`;
+  if(wings==='point'&&side>0)d=`M24 -36 Q66 -76 118 -94 Q108 -80 104 -74 Q94 -66 88 -58 Q76 -50 68 -40 Q52 -30 40 -16 Q30 -16 24 -12Z`;
+  let wg=piece(d,K.body,.25);
+  for(let i=1;i<=4;i++){const t=i/5;wg+=line(wings==='point'&&side>0?`M${f1(24+t*20)} ${f1(-36+t*24)} Q${f1(50+t*30)} ${f1(-58+t*36)} ${f1(80+t*30)} ${f1(-80+t*34)}`:`M${f1((24+t*14)*sx)} ${f1(-36+t*30)} Q${f1((54+t*18)*sx)} ${f1(-64+t*38)} ${f1((92+t*12)*sx)} ${f1(-56+t*34)}`,K.dark,3.2,' opacity=".75"')}
+  return wg};
+ g+=wing(-1)+wing(1);
+ /* legs: long and bare */
+ g+=line('M-9 24 L-11 44 M9 24 L11 44',K.leg,4.4)+line('M-17 46 L-11 44 L-12 49 M-11 44 L-5 47 M17 46 L11 44 L12 49 M11 44 L5 47',K.leg,2.6);
+ /* body */
+ g+=piece('M0 -52 Q30 -50 34 -14 Q36 18 18 30 Q0 38 -18 30 Q-36 18 -34 -14 Q-30 -50 0 -52Z',split(K.body,K.dark,.74,flip?-1:1),.24);
+ g+=path('M0 -26 Q20 -24 22 2 Q22 24 0 30 Q-22 24 -22 2 Q-20 -24 0 -26Z',K.light);
+ const R=rng(9);let st='';for(let i=0;i<9;i++){const sx=-14+R()*28,sy=-16+R()*38;st+=`M${f1(sx)} ${f1(sy)} q${f1(R()*1.6-.8)} 5 0 ${f1(6+R()*4)}`}
+ g+=line(st,K.dark,2.4,' opacity=".8"');
+ if(wings==='fold')g+=piece('M-30 -24 Q-40 0 -30 24 Q-22 20 -20 -6Z',K.dark)+piece('M30 -24 Q40 0 30 24 Q22 20 20 -6Z',K.dark);
+ /* head */
+ let h='';
+ h+=piece('M-40 -78 Q-30 -70 -24 -66 L-20 -74Z M40 -78 Q30 -70 24 -66 L20 -74Z',K.dark);
+ h+=piece('M-30 -64 Q-32 -84 0 -86 Q32 -84 30 -64 Q30 -46 0 -42 Q-30 -46 -30 -64Z',K.body,.2);
+ h+=path('M-24 -62 Q-24 -76 0 -76 Q24 -76 24 -62 Q22 -48 0 -46 Q-22 -48 -24 -62Z',K.face);
+ const ex=(look[0]||0)*2,ey=(look[1]||0)*2;
+ for(const sx of [-1,1]){const cx=sx*11.5;
+  h+=circ(cx,-62,8.6,K.eye)+circ(cx+ex,-62+ey,4.4,K.ink)+circ(cx+ex+1.6,-63.8+ey,1.4,'#fff');
+  if(mood==='calm')h+=path(`M${cx-9.4} -64 Q${cx} -73 ${cx+9.4} -64 Q${cx} -67 ${cx-9.4} -64Z`,K.body);
+  h+=line(`M${f1(cx-sx*1)} -71 Q${f1(cx+sx*6)} -76 ${f1(cx+sx*13)} -73`,K.brow,2.6)}
+ h+=path('M-3.6 -60 Q0 -63 3.6 -60 L0 -50Z',K.bill);
+ g+=`<g>${h}</g>`+hold;
+ return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
+}
+
+/* ---------- Naga: a long, timid Javanese naga with a little gold crown ---------- */
+const NG={body:'#2f9483',dark:'#1d6c60',dark2:'#267a6c',light:'#5fc0aa',belly:'#f2dfac',bellyD:'#d9bf84',fin:'#ef7d47',finD:'#c95a2c',crown:'#eab33b',crownD:'#b97a1c',ink:'#132322',white:'#fffaf0'};
+/* body: the centre line from tail tip to neck; width grows towards the neck.
+   segs = list of {a,b,side,fins,belly} (a,b in 0..1 along the body), drawn in that order, so a later
+   part lies over an earlier one like jointed paper; a gold band hides each joint.
+   side +1/-1 picks which edge carries the fins (the belly band goes on the other edge). */
+function nagaBody(P,o={}){const {wmax=30,wtail=3,segs=[{a:0,b:1}],side=1,pat=true,dense=false}=o;const K=NG;const F=Object.assign({body:K.body,dark2:K.dark2,belly:K.belly,light:K.light,fin:K.fin},o.fills||{});
+ const C=dense?P.map(p=>p.slice()):spline(P,16),n=C.length;
+ const W=t=>wtail+(wmax-wtail)*Math.pow(Math.sin(Math.min(1,t*1.3)*Math.PI/2),1.2);
+ const Wa=C.map((p,i)=>W(i/(n-1)));
+ const nrm=i=>{const a=C[Math.max(0,i-1)],b=C[Math.min(n-1,i+1)];let tx=b[0]-a[0],ty=b[1]-a[1];const m=Math.hypot(tx,ty)||1;return [tx/m,ty/m]};
+ let s='';
+ const band=i=>{i=Math.max(1,Math.min(n-2,i));const [tx,ty]=nrm(i),[cx,cy]=C[i],r=Wa[i]+1.6;
+  return piece(`M${pt(cx-ty*r-tx*3.6,cy+tx*r-ty*3.6)}L${pt(cx+ty*r-tx*3.6,cy-tx*r-ty*3.6)}L${pt(cx+ty*r+tx*3.6,cy-tx*r+ty*3.6)}L${pt(cx-ty*r+tx*3.6,cy+tx*r+ty*3.6)}Z`,K.crown,.25)+line(`M${pt(cx-ty*r*.8,cy+tx*r*.8)}L${pt(cx+ty*r*.8,cy-tx*r*.8)}`,K.crownD,1.4)};
+ for(const sg of segs){const sd=sg.side||side,fins=sg.fins!==false,belly=sg.belly!==false;
+  const a=Math.round(sg.a*(n-1)),b=Math.round(sg.b*(n-1));const Cs=C.slice(a,b+1),Ws=Wa.slice(a,b+1);
+  if(Cs.length<3)continue;
+  /* fins along the back, like a little flame crest */
+  if(fins){let fd='';for(let i=a+4;i<b-2;i+=6){const [tx,ty]=nrm(i),[cx,cy]=C[i],r=Wa[i]*sd,bx=cx-ty*r*.8,by=cy+tx*r*.8,h=(Wa[i]*.7+5)*sd,ww=Wa[i]*.5+2;
+    fd+=`M${pt(bx-tx*ww,by-ty*ww)}Q${pt(bx-ty*h*1.15-tx*ww*.2,by+tx*h*1.15-ty*ww*.2)} ${pt(bx-ty*h+tx*ww*.9,by+tx*h+ty*ww*.9)}Q${pt(bx-ty*h*.3+tx*ww*.4,by+tx*h*.3+ty*ww*.4)} ${pt(bx+tx*ww,by+ty*ww)}Z`}
+   if(fd)s+=piece(fd,F.fin,.25)}
+  const T=tube(Cs,Ws,a===0,b===n-1);
+  const tone=sg.tone==='dark2'?F.dark2:sg.tone||F.body;
+  s+=sg.shadow===false?path(T.d,tone):piece(T.d,tone,.3,2.2,2.8);
+  /* a lighter stripe where the light catches the back */
+  s+=path(tube(Cs.map((p,i)=>{const [tx,ty]=nrm(a+i);const r=Ws[i]*.6*sd;return [p[0]-ty*r,p[1]+tx*r]}),Ws.map(r=>r*.2),a===0,b===n-1).d,F.light,' opacity=".5"');
+  /* belly band on the other edge, with scale lines */
+  if(belly){const bw=sg.bw||.4;s+=path(tube(Cs.map((p,i)=>{const [tx,ty]=nrm(a+i);const r=Ws[i]*(1-bw*1.1)*sd;return [p[0]+ty*r,p[1]-tx*r]}),Ws.map(r=>r*bw),a===0,b===n-1).d,F.belly);
+   let sc='';for(let i=a+3;i<b-1;i+=4){const [tx,ty]=nrm(i),[cx,cy]=C[i],r=Wa[i]*sd;
+    sc+=`M${pt(cx+ty*r*.14,cy-tx*r*.14)}Q${pt(cx+ty*r*.5+tx*Wa[i]*.25,cy-tx*r*.5+ty*Wa[i]*.25)} ${pt(cx+ty*r*.92,cy-tx*r*.92)}`}
+   if(sc)s+=line(sc,K.bellyD,1.8)}
+  /* wayang-style cut pattern down the back: little kawung ovals */
+  if(pat&&sg.pat!==false){let pd='';for(let i=a+3;i<b-2;i+=5){const [tx,ty]=nrm(i),[cx,cy]=C[i],r=Wa[i],px=cx-ty*r*.36*sd,py=cy+tx*r*.36*sd,q=r*.15+1;
+    pd+=`M${pt(px-tx*q*1.5,py-ty*q*1.5)}Q${pt(px-ty*q,py+tx*q)} ${pt(px+tx*q*1.5,py+ty*q*1.5)}Q${pt(px+ty*q,py-tx*q)} ${pt(px-tx*q*1.5,py-ty*q*1.5)}Z`}
+   if(pd)s+=path(pd,K.dark,' opacity=".7"')}
+  if(a>0&&sg.joint!==false)s+=band(a+1);
+ }
+ return s}
+/* A coiled body: rings stacked like a coiled rope, then a neck rising to the head.
+   rings: [[rx,ry,cy],...] bottom to top around centre x cx; a0 = start angle of the tail (degrees,
+   0 = right, 90 = front, 180 = left, 270 = back); turns = how far it winds; neck = points to the head.
+   Returns the dense centre line and the drawing order (back arcs, then front arcs top-down, then neck). */
+function coil(cx,rings,a0,turns,neck,dir=1,neckSide=1){
+ const C=[],tag=[],cyA=[];const nR=rings.length;const step=6;
+ for(let d=0;d<=turns*360;d+=step){const th=a0+d*dir,f=d/(turns*360)*(nR-1);const k=Math.min(nR-2,Math.floor(f)),u=f-k;
+  const [rx,ry,cy]=[0,1,2].map(j=>lerp(rings[k][j],rings[k+1][j],u));
+  C.push([cx+Math.cos(rad(th))*rx,cy+Math.sin(rad(th))*ry]);cyA.push(cy);tag.push(Math.sin(rad(th))>0?'f':'b')}
+ const nC=spline([C[C.length-1],...neck],8).slice(1);
+ const all=C.concat(nC),N=all.length;
+ const runs=[];let st=0;for(let i=1;i<=C.length;i++){if(i===C.length||tag[i]!==tag[st]){runs.push({a:st,b:Math.min(i,C.length-1),t:tag[st]});st=i}}
+ /* +1 when the tube's left normal points away from the ring's own centre */
+ const outer=r=>{const i=Math.floor((r.a+r.b)/2),p=all[i],q=all[Math.min(N-1,i+1)];const tx=q[0]-p[0],ty=q[1]-p[1];return Math.sign(-ty*(p[0]-cx)+tx*(p[1]-cyA[i]))||1};
+ const segs=[];
+ for(const r of runs)if(r.t==='b')segs.push({a:r.a/(N-1),b:Math.min(1,(r.b+1)/(N-1)),side:outer(r),fins:true,belly:false,joint:false,tone:'dark2',pat:false});
+ for(const r of runs.slice().reverse())if(r.t==='f')segs.push({a:Math.max(0,(r.a-1)/(N-1)),b:Math.min(1,(r.b+1)/(N-1)),side:-outer(r),fins:false,belly:true,joint:false,shadow:false});
+ segs.push({a:(C.length-3)/(N-1),b:1,side:neckSide,fins:true,belly:true,joint:false,shadow:false,bw:.3});
+ return {P:all,segs};
+}
+/* head: faces right (flip for left); mood changes eyes, brows and mouth */
+function nagaHead(o={}){const {mood='happy',look=[0,0],blink=false}=o;const K=NG;let h='';
+ /* little whisker-tendrils and beard */
+ h+=line('M50 -6 Q66 -12 70 -2 Q72 6 64 6 M46 2 Q58 6 58 16 Q57 22 51 20',K.fin,2.2);
+ h+=piece('M-6 18 Q2 34 -4 44 Q8 36 10 22Z',K.belly);
+ /* head shape: rounded skull and soft snout */
+ h+=piece('M-30 8 Q-34 -22 -10 -32 Q14 -40 30 -26 Q40 -20 52 -18 Q66 -14 64 0 Q62 12 46 14 Q30 22 10 22 Q-22 24 -30 8Z',K.body,.25);
+ h+=path('M20 10 Q40 16 58 6 Q60 10 50 14 Q32 22 16 18Z',K.belly);
+ h+=ell(58,-12,3,2.2,K.dark)+ell(48,-14,1.8,1.4,K.dark,' opacity=".7"');
+ /* crown (makutha): a tall gold crown in tiers, a red jewel, and a wing ornament (sumping) behind */
+ h+=piece('M-26 -24 Q-50 -40 -58 -20 Q-50 -26 -44 -16 Q-52 -14 -54 -4 Q-42 -12 -30 -12Z',K.crown,.25)+path('M-30 -20 Q-44 -30 -50 -20 Q-44 -22 -38 -15Z',K.crownD);
+ h+=piece('M-22 -28 Q-20 -40 -10 -42 L-8 -54 Q-2 -48 2 -52 L6 -70 Q12 -54 16 -52 Q20 -56 24 -50 L26 -40 Q30 -36 28 -28 Q4 -32 -22 -28Z',K.crown,.25);
+ h+=path('M-20 -31 Q4 -36 27 -31 L27.5 -27 Q4 -31 -21 -27Z',K.crownD)+path('M-10 -42 Q6 -46 24 -42 L24 -39 Q6 -43 -10 -39Z',K.crownD,' opacity=".8"');
+ h+=circ(6,-38,3.2,'#e5403a')+circ(6,-38,1.2,'#ffb3a8')+circ(-6,-34.5,1.7,K.crownD)+circ(18,-35,1.7,K.crownD)+circ(6,-58,1.8,K.crownD);
+ /* eye */
+ const ex=14+(look[0]||0)*2,ey=-12+(look[1]||0)*2;
+ if(mood==='calm'||blink)h+=line(`M${ex-8} ${ey+1} Q${ex} ${ey-6} ${ex+8} ${ey+1}`,K.ink,2.8);
+ else if(mood==='sleep')h+=line(`M${ex-8} ${ey} Q${ex} ${ey+5} ${ex+8} ${ey}`,K.ink,2.6);
+ else{const sc=mood==='scared'?1.15:1;h+=ell(ex,ey,9*sc,10.5*sc,K.white)+ell(ex+2+(look[0]||0)*1.5,ey+1+(look[1]||0)*1.5,mood==='scared'?3.6:5.4,mood==='scared'?4.2:6.2,K.ink)+circ(ex+4,ey-2.6,1.8,'#fff')}
+ const br={scared:'M2 -27 Q12 -32 24 -24',happy:'M2 -28 Q14 -33 26 -27',up:'M2 -30 Q14 -36 26 -30',worried:'M2 -26 Q12 -31 24 -30'}[mood]||'M2 -28 Q14 -32 26 -28';
+ h+=line(br,K.dark,2.8);
+ /* mouth */
+ const M={happy:'M34 6 Q44 12 54 6',joy:'M32 4 Q44 18 56 4 Q44 9 32 4Z',scared:'M36 8 q4 -3 7 0 t7 0 t7 0',calm:'M36 6 Q45 10 54 6',up:'M38 6 Q45 9 52 6',worried:'M36 8 Q44 4 52 8',sleep:'M38 7 Q45 9 52 7'};
+ h+=mood==='joy'?path(M.joy,'#6b231f'):line(M[mood]||M.happy,K.ink,2.6);
+ h+=ell(0,4,7,4.4,'#ff8f8f',' opacity=".35"');
+ return h}
+function naga(o={}){
+ /* P = body centre line (tail tip first), head at (hx,hy) facing right unless hflip */
+ const {x=0,y=0,s=1,flip=false,P,hx,hy,hrot=0,hs=1,hflip=false,mood='happy',look=[0,0],w='Naga',cls='',hcls='',fx='chr',wmax=30,segs,side=1,tailTip=true,front='',dense=false,id='',fills,noHead=false}=o;
+ const K=NG;let g='';
+ const body=nagaBody(P,{wmax,segs,side,dense,fills});
+ /* the tail ends in a leafy flourish */
+ let tip='';if(tailTip){const [tx,ty]=P[0],[nx,ny]=P[1];const a=Math.atan2(ty-ny,tx-nx)*180/Math.PI;
+  tip=`<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(a)})">${piece('M-3 -1 Q6 -16 24 -14 Q15 -7 22 1 Q12 0 8 6 Q2 3 -3 3Z',K.fin)}${line('M0 0 Q8 -6 16 -9',K.finD,1.4)}</g>`}
+ const head=`<g transform="translate(${f1(hx)} ${f1(hy)}) rotate(${hrot}) scale(${hflip?-hs:hs} ${hs})"><g${hcls?` class="${hcls}"`:''}>${nagaHead({mood,look})}</g></g>`;
+ g+=tip+body+(noHead?'':head)+front;
+ return `<g ${at(x,y,s,flip)}><g${id?` id="${id}"`:''} data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
+}
+
+/* ---------- the crowd: Indonesian night animals ---------- */
+/* Kukang (slow loris): round, woolly, with big eyes in dark patches. */
+function kukang(o={}){const {x=0,y=0,s=1,flip=false,mood='happy',w='kukang',cls='',fx='chr',arms='down',look=[0,0]}=o;
+ const c='#a98d72',d='#6e5442',m='#3e2c22',wt='#f0e6d6',ink='#160e0b';let g='';
+ g+=piece('M-12 -4 Q-14 4 -4 2 L-2 -8Z M12 -4 Q14 4 4 2 L2 -8Z',d);
+ g+=piece('M0 -60 Q26 -58 27 -30 Q28 -4 0 -2 Q-28 -4 -27 -30 Q-26 -58 0 -60Z',split(c,d,.72,flip?-1:1),.24);
+ g+=path('M0 -40 Q14 -38 14 -22 Q12 -8 0 -8 Q-12 -8 -14 -22 Q-14 -38 0 -40Z','#cdb79c');
+ const armP=arms==='up'?['M-20 -38 Q-34 -54 -30 -66','M20 -38 Q34 -54 30 -66']:arms==='hug'?['M-20 -38 Q-18 -22 -4 -22','M20 -38 Q18 -22 4 -22']:['M-20 -38 Q-28 -24 -22 -12','M20 -38 Q28 -24 22 -12'];
+ g+=line(armP[0],d,8)+line(armP[1],d,8);
+ /* head */
+ g+=piece('M0 -96 Q24 -94 24 -74 Q24 -54 0 -54 Q-24 -54 -24 -74 Q-24 -94 0 -96Z',c,.22);
+ g+=circ(-17,-92,5.4,d)+circ(17,-92,5.4,d);
+ g+=path('M-20 -78 Q-20 -92 -8 -90 Q-3 -80 -6 -68 Q-16 -64 -20 -78Z M20 -78 Q20 -92 8 -90 Q3 -80 6 -68 Q16 -64 20 -78Z',m);
+ g+=path('M-2.6 -96 L2.6 -96 L3.4 -66 L-3.4 -66Z',wt);
+ const ex=(look[0]||0)*1.5,ey=(look[1]||0)*1.5;
+ if(mood==='calm'||mood==='sleep')g+=line(`M-17 -78 Q-12 ${mood==='sleep'?-75:-82} -7 -78 M7 -78 Q12 ${mood==='sleep'?-75:-82} 17 -78`,'#e9d9c0',2.2);
+ else g+=circ(-12,-78,mood==='scared'?6.2:5.6,'#f3e7cf')+circ(12,-78,mood==='scared'?6.2:5.6,'#f3e7cf')+circ(-12+ex,-78+ey,mood==='scared'?2.6:4.2,ink)+circ(12+ex,-78+ey,mood==='scared'?2.6:4.2,ink)+circ(-10.6+ex,-79.8+ey,1.3,'#fff')+circ(13.4+ex,-79.8+ey,1.3,'#fff');
+ g+=ell(0,-64,3.2,2.4,ink)+(mood==='scared'?ell(0,-58.5,2,2.4,'#6b231f'):line('M-4 -59 Q0 -56 4 -59',ink,1.6));
+ return `<g ${at(x,y,s,flip)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
+/* Katak (tree frog): bright green, gold eyes, orange toes. */
+function katak(o={}){const {x=0,y=0,s=1,flip=false,mood='happy',w='katak',cls='',fx='chr',arms='down'}=o;
+ const c='#62b84a',d='#3f8a33',b='#dcefae',toe='#f39a3a',ink='#14100c';let g='';
+ g+=piece('M-30 -4 Q-34 -22 -18 -26 L-10 -8Z M30 -4 Q34 -22 18 -26 L10 -8Z',d);
+ g+=piece('M0 -44 Q26 -42 28 -18 Q28 -2 0 -1 Q-28 -2 -28 -18 Q-26 -42 0 -44Z',split(c,d,.74,flip?-1:1),.24);
+ g+=path('M0 -26 Q16 -24 16 -12 Q14 -3 0 -3 Q-14 -3 -16 -12 Q-16 -24 0 -26Z',b);
+ g+=circ(-26,-2,3,toe)+circ(-20,0,3,toe)+circ(26,-2,3,toe)+circ(20,0,3,toe);
+ const ar=arms==='up'?['M-16 -26 Q-30 -40 -30 -52','M16 -26 Q30 -40 30 -52']:['M-16 -26 Q-22 -14 -16 -4','M16 -26 Q22 -14 16 -4'];
+ g+=line(ar[0],c,6.4)+line(ar[1],c,6.4);
+ if(arms==='up')g+=circ(-30,-53,3,toe)+circ(30,-53,3,toe);else g+=circ(-15,-2,2.8,toe)+circ(15,-2,2.8,toe);
+ for(const sx of [-1,1]){g+=piece(`M${sx*14-9} -42 Q${sx*14} -56 ${sx*14+9} -42Z`,c,.2);
+  g+=circ(sx*14,-44,6.2,'#f4cb3a')+(mood==='calm'||mood==='sleep'?line(`M${sx*14-5} -44 Q${sx*14} ${mood==='sleep'?-41:-48} ${sx*14+5} -44`,ink,2):ell(sx*14,-44,mood==='scared'?1.6:3.2,mood==='scared'?3.2:4.6,ink)+circ(sx*14+1.4,-46,1,'#fff'))}
+ g+=mood==='scared'?ell(0,-30,3,3.4,'#6b231f'):line(mood==='happy'||mood==='joy'?'M-10 -32 Q0 -25 10 -32':'M-8 -30 L8 -30',ink,2);
+ g+=ell(-17,-32,3.4,2.2,'#ff8f8f',' opacity=".35"')+ell(17,-32,3.4,2.2,'#ff8f8f',' opacity=".35"');
+ return `<g ${at(x,y,s,flip)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
+/* Landak (porcupine): a round little brush of quills, soft face. */
+function landak(o={}){const {x=0,y=0,s=1,flip=false,mood='happy',w='landak',cls='',fx='chr',raised=0}=o;
+ const c='#5a4436',d='#3a2a22',q='#2b201a',tip='#eee4d2',face='#9a7862',ink='#140d0a';let g='';
+ const R=rng(31);let qd='',td='';
+ for(let i=0;i<26;i++){const a=-170+i*(150/25)+(R()-.5)*6,L=(30+R()*14)*(1+raised*.35),bx=-6+Math.cos(rad(a))*18,by=-26+Math.sin(rad(a))*16;
+  const ex=bx+Math.cos(rad(a))*L,ey=by+Math.sin(rad(a))*L;const nx=-Math.sin(rad(a))*3,ny=Math.cos(rad(a))*3;
+  qd+=`M${pt(bx+nx,by+ny)}L${pt(ex,ey)}L${pt(bx-nx,by-ny)}Z`;
+  const tx=lerp(bx,ex,.72),ty=lerp(by,ey,.72);td+=`M${pt(tx+nx*.32,ty+ny*.32)}L${pt(ex,ey)}L${pt(tx-nx*.32,ty-ny*.32)}Z`}
+ g+=piece(qd,q,.2)+path(td,tip);
+ g+=piece('M-30 -4 Q-40 -30 -10 -40 Q20 -44 28 -22 Q32 -2 14 0 L-24 0Z',c,.22);
+ g+=piece('M-12 -2 L-14 4 L-6 4 L-6 -2Z M10 -2 L8 4 L16 4 L16 -2Z',d);
+ g+=piece('M10 -30 Q30 -34 38 -18 Q40 -8 28 -6 Q16 -6 10 -14Z',face,.2);
+ g+=ell(39,-16,3,2.4,ink)+circ(20,-30,4.4,'#c49a82');
+ g+=mood==='calm'||mood==='sleep'?line(`M22 -22 Q26 ${mood==='sleep'?-19:-25} 30 -22`,ink,2):ell(26,-21,mood==='scared'?3.6:2.8,mood==='scared'?3.8:3.2,ink)+circ(27,-22.4,.9,'#fff');
+ g+=mood==='scared'?ell(33,-10,1.6,2,'#6b231f'):line('M29 -10 Q32 -8 35 -10',ink,1.6);
+ return `<g ${at(x,y,s,flip)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
+
+/* The naga as a shadow (or as the scary story about it): head, crown, whiskers and a finned neck over a
+   hump of coils, all in one flat colour. Head faces left. Local origin = the head. */
+function nagaShadow(o={}){const {x=0,y=0,s=1,neck=[[96,104],[70,62],[44,32],[22,12]],hump=[14,104,100,52],wmax=30,op=.62,fx='cast',cls='',style=''}=o;
+ let g=ell(hump[0],hump[1],hump[2],hump[3],'#000');
+ g+=nagaBody(neck,{wmax,wtail:wmax*.7,segs:[{a:0,b:1,side:-1,fins:true,belly:false,pat:false,joint:false,shadow:false}]});
+ g+=`<g transform="scale(-1 1)">${nagaHead({mood:'happy'})}</g>`;
+ return `<g opacity="${op}" pointer-events="none"><g${cls?` class="${cls}"`:''}${style?` style="transform-box:view-box;${style}"`:''}><g ${fx?`filter="url(#${fx})"`:''}><g ${at(x,y,s)}>${g}</g></g></g></g>`}
+
+/* ---------- cheap colouring for things that move ----------
+   A filter on a moving group is drawn again every frame, which is slow on tablets. So a character that
+   moves gets its night or firelight tint baked into its colours (tinted), or is cut as one flat colour
+   (flat, for silhouettes), and no filter. */
+const tintHex=(h,m)=>{if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];return '#'+[1,3,5].map((k,i)=>Math.min(255,Math.round(parseInt(h.slice(k,k+2),16)*m[i])).toString(16).padStart(2,'0')).join('')};
+function tinted(svg,m){
+ return svg.replace(/url\(#sp([0-9a-f]{6})([0-9a-f]{6})(\d+)([rl])(v?)\)/g,(_,a,b,at,sd,v)=>split(tintHex('#'+a,m),tintHex('#'+b,m),at/100,sd==='r'?1:-1,!!v))
+  .replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g,h=>tintHex(h,m))}
+const flat=(svg,c)=>svg.replace(/url\(#sp[0-9a-f]{12}\d+[rl]v?\)/g,c).replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g,c);
+/* A soft shadow on the ground under someone (drawn once, does not move). */
+const groundShadow=(x,y,rx,ry=rx*.22,o=.45)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="url(#gShade)" opacity="${o}" pointer-events="none"/>`;
+const TINT={night:[.84,.88,1],cave:[.95,.8,.62]};
