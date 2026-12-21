@@ -17,6 +17,12 @@
 
 `template.html` is an empty copy of the shelf page (no books), for starting a new shelf.
 
+## Paper-theatre art
+
+Books drawn in the layered cut-paper style keep their art's source in `paper-theatre/` (kit, characters, scenery,
+one file of pages per book) and are built into the book with `paper-theatre/build.py`. Their shelf cover is a WebP
+picture instead of an inline SVG. See `paper-theatre/README.md`.
+
 ## Making print PDFs of a book
 
 `pdf.js` lays each book out again as fixed-size print pages with headless Chromium and writes two files:
