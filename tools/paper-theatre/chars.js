@@ -458,7 +458,7 @@ const tintHex=(h,m)=>{if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];return
 const MURID={
  nara:{skin:'#9a6142',skinD:'#7a4630',hair:'#1c1311',hairL:'#3d2a22',brow:'#1c1311',shirt:'#f7f5ef',shirtD:'#d8d4c8',red:'#c7362b',redD:'#982519',shoe:'#26201d',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e'},
  sari:{skin:'#b47a52',skinD:'#8e5a3a',jil:'#fbfaf5',jilD:'#d9d5ca',brow:'#3a2620',shirt:'#f7f5ef',shirtD:'#d8d4c8',red:'#c7362b',redD:'#982519',shoe:'#26201d',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e'}};
-const MARMS={...ARMSET,offer:[[20,-84],[20,-84]],give:[[8,4],[64,74]],show:[[30,-110],[120,160]],draw:[[10,-60],[16,-104]],cross:[[30,-74],[30,-74]],lap:[[18,-40],[18,-40]],table:[[20,-40],[20,-40]]};
+const MARMS={...ARMSET,down:[[10,6],[10,6]],offer:[[20,-84],[20,-84]],give:[[8,4],[64,74]],show:[[30,-110],[120,160]],draw:[[10,-60],[16,-104]],cross:[[30,-74],[30,-74]],lap:[[18,-40],[18,-40]],table:[[20,-40],[20,-40]]};
 /* the face, shared by both pupils: eyes, brows, nose, mouth and cheeks (tx turns the face, ty tilts it) */
 function kidFace(K,mood,look,tx,ty){let h='';
  const ex=tx+(look[0]||0)*1.6,ey=2+ty+(look[1]||0)*1.4;
@@ -516,15 +516,23 @@ function murid(o={}){const who=o.who||'nara';o=sized(who,o);
   up+=piece('M-9 -121 Q-17 -121 -19 -114 Q-24 -96 -26 -68 Q0 -62 26 -68 Q24 -96 19 -114 Q17 -121 9 -121Z',shade(K.shirt,K.shirtD),.18,1.4,2);
  }
  /* arms: one tube from inside the shoulder to the wrist. Sari's sleeves are long; Nara's are short over bare arms. */
- const arm=(side,[a1,a2])=>{const sx=side*15,sy=-112;
-  const e=[sx+side*Math.sin(rad(a1))*22,sy+Math.cos(rad(a1))*22];const wv=[e[0]+side*Math.sin(rad(a2))*20,e[1]+Math.cos(rad(a2))*20];
+ const arm=(side,[a1,a2])=>{const sx=side*16,sy=-112,L1=20,L2=18;
+  const e=[sx+side*Math.sin(rad(a1))*L1,sy+Math.cos(rad(a1))*L1];const wv=[e[0]+side*Math.sin(rad(a2))*L2,e[1]+Math.cos(rad(a2))*L2];
+  const P=[[side*9,-114],[sx,sy],e,wv];
   let a='';
-  if(girl){a+=limb([[side*8,-115],[sx,sy],e,wv],7,6,K.shirt,{sh:.18,shFrom:.5});
-   a+=line(`M${pt(lerp(sx,e[0],.35),lerp(sy,e[1],.35)+2)}Q${pt(e[0],e[1]+1)} ${pt(lerp(e[0],wv[0],.7),lerp(e[1],wv[1],.7))}`,K.shirtD,1.3,' opacity=".7"');}
-  else{a+=limb([[side*8,-115],[sx,sy],e,wv],7.2,6.4,K.skin,{sh:.16,shFrom:.5});
-   const sl=[lerp(sx,e[0],.72),lerp(sy,e[1],.72)];
-   a+=limb([[side*7,-117],[sx,sy],sl],8.6,8.2,K.shirt,{sh:0})+line(`M${pt(lerp(sx,sl[0],.2),lerp(sy,sl[1],.2)+3)}L${pt(sl[0],sl[1])}`,K.shirtD,1.2,' opacity=".7"');}
-  a+=mitten(wv[0],wv[1],aimDown(e,wv),side,K.skin,K.skinD);
+  if(girl){
+   /* a long white sleeve with a soft grey edge, so it reads against the white top */
+   a+=limb(P,8.6,7.6,K.shirtD,{sh:.14,shFrom:.5})+limb(P,7.2,6.2,K.shirt,{sh:0});
+   a+=line(`M${pt(lerp(sx,e[0],.4),lerp(sy,e[1],.4))}Q${pt(e[0],e[1])} ${pt(lerp(e[0],wv[0],.55),lerp(e[1],wv[1],.55))}`,K.shirtD,1.1,' opacity=".8"');
+   a+=path(capsule(lerp(e[0],wv[0],.82),lerp(e[1],wv[1],.82),lerp(e[0],wv[0],.97),lerp(e[1],wv[1],.97),7,7),K.shirtD);
+  }else{
+   /* a bare arm, then a short white sleeve over the shoulder with a visible hem */
+   a+=limb(P,7,6.2,K.skin,{sh:.14,shFrom:.5});
+   const sl=[lerp(sx,e[0],.5),lerp(sy,e[1],.5)];
+   a+=limb([[side*9,-115],[sx,sy],sl],10.6,10.2,K.shirtD,{sh:0})+limb([[side*9,-115],[sx,sy],sl],9.4,9,K.shirt,{sh:0});
+  }
+  /* a round little hand */
+  a+=circ(wv[0],wv[1],6,K.skin)+path(`M${pt(wv[0]-4,wv[1]+2.6)}Q${pt(wv[0],wv[1]+6.4)} ${pt(wv[0]+4,wv[1]+2.6)}`,'none',` stroke="${K.skinD}" stroke-width="1.3" stroke-linecap="round" opacity=".7"`);
   return a};
  const head=()=>{let h=`<g transform="translate(0 -152) rotate(${tilt})">`;
   const tx=turn*7,ty=(look[1]||0)*4;

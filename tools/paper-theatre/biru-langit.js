@@ -92,7 +92,7 @@ const skyArt=(w,h,cls)=>{const c=n=>cls?` class="k${n}" opacity="0"`:'';
   `<circle${c(3)} cx="${w*.86}" cy="${h*.3}" r="${h*.17}" fill="#ffd23f"/>`+
   `<path${c(4)} d="M${w*.45} ${h*.26} q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#2b2b33" stroke-width="2.4" stroke-linecap="round"/>`};
 const seaArt=(w=150)=>waves(3,w);
-const inHand=(top=true,l=15)=>crayon(10,-70,28,l,SKY,top?'tip':'break');
+const inHand=(top=true,l=15)=>crayon(12,-74,28,l,SKY,top?'tip':'break');
 const SHELF_SARI=o=>sari(Object.assign({x:706,y:404,s:1.12,turn:1,look:[1,-.6],mood:'happy',arms:'reach'},o));
 
 /* 0. Cover: Nara and Sari draw one big sky together with the two short blue crayons. */
@@ -118,7 +118,7 @@ S[2]=()=>{let s=`<rect width="800" height="500" fill="url(#gWood)"/>`+path('M0 0
 /* 3. Nara draws the sea with the blue crayon; Sari is at the bookshelf. Tap: waves (#sea .sw1-3). */
 S[3]=()=>{let s=room();
  s+=SHELF_SARI();
- s+=atTable('nara',290,{arms:'table',mood:'happy',look:[.6,1.2],turn:.3,hold:crayon(10,-70,28,26,SKY,'tip')});
+ s+=atTable('nara',290,{arms:'table',mood:'happy',look:[.6,1.2],turn:.3,hold:crayon(12,-74,28,26,SKY,'tip')});
  s+=table(40,600);
  s+=paper(250,376,180,46,waves(3,150,'sw'),'sea');
  return s+grain(.7)};
@@ -164,12 +164,12 @@ S[7]=()=>{let s=room();
 S[8]=()=>{let s=room();
  s+=`<g data-w="meja">${piece('M-60 380 L190 380 L220 436 L-80 436Z','url(#gWood)',.25)}${path('M-80 436 L220 436 L220 500 L-80 500Z','#a8703f')}</g>`;
  s+=sari({x:700,y:420,s:1.2,mood:'neutral',turn:-.6,look:[-1,0],arms:'down'});
- s+=nara({x:430,y:480,s:1.5,legs:'walk',arms:'offer',mood:'worried',turn:.6,look:[1,0],chest:heart(-10,-108,1.3),hold:half(-6,-84,-24,true)+half(8,-84,24,false)});
+ s+=nara({x:430,y:480,s:1.5,legs:'walk',arms:'offer',mood:'worried',turn:.6,look:[1,0],chest:heart(-9,-104,1),hold:half(-5,-86,-24,true)+half(7,-86,24,false)});
  return s+grain(.7)};
 
 /* 9. Nara holds the two halves out to Sari, head down. */
 S[9]=()=>{let s=room();
- s+=nara({x:330,y:480,s:1.55,arms:'offer',mood:'down',look:[0,1.2],turn:.6,tilt:8,hold:half(-6,-84,-24,true)+half(8,-84,24,false)});
+ s+=nara({x:330,y:480,s:1.55,arms:'offer',mood:'down',look:[0,1.2],turn:.6,tilt:8,hold:half(-5,-86,-24,true)+half(7,-86,24,false)});
  s+=sari({x:530,y:480,s:1.55,mood:'o',turn:-.5,look:[-1,.6]});
  return s+grain(.7)};
 
