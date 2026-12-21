@@ -116,4 +116,5 @@ Satrio asked for publication-grade pictures instead of the first, simple SVG dra
 - Decorative glows and shadows ignore taps, so tapping a character always names it.
 - The shelf uses a WebP picture of the cover (`site/sampul/ke-mana-bulan-pergi.webp`), because the inline cover SVG would be ~100 KB.
 - The print PDF is about 60 MB: the soft shadows are printed as 300 ppi images. Fine for a printer; heavy to e-mail.
+- December 2026 revision (Satrio: "nice-ish but far from perfect", body parts look disconnected, too heavy to load): the cast was rebuilt with connected limbs and one size lineup (`CAST` in `chars.js`), and the site now uses baked WebP pictures that load page by page (`plates.js`). Print from a vector build (see `tools/paper-theatre/README.md`).
 

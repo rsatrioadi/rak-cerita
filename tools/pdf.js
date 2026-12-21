@@ -296,6 +296,8 @@ async function renderPdf(browser, file, out, cfg) {
   await page.addInitScript(() => { try { window.speechSynthesis.speak = () => {}; } catch {} });
   await page.goto(pathToFileURL(file).href, { waitUntil: 'networkidle' });
   await page.waitForSelector('.pg');
+  // Books with baked pictures load them page by page; load them all before printing.
+  if (await page.evaluate(() => { if (window.rkLoadAll) { window.rkLoadAll(); return true; } return false; })) await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
   const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family));
   if (!fonts.some(f => /Andika/.test(f))) throw new Error('The Andika font did not load (no internet?). Refusing to make a PDF with a fallback font.');
