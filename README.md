@@ -15,6 +15,7 @@ with small animated illustrations, read-along narration and printable pages.
 | [Biru Langit](https://satrio.rukmono.id/rak-cerita/cerita/biru-langit.html) | B1 (Pembaca Awal) | Jujur |
 | [Batu Bersinar](https://satrio.rukmono.id/rak-cerita/cerita/batu-bersinar.html) | A (Pembaca Dini) | Jujur |
 | [Layangan Miring](https://satrio.rukmono.id/rak-cerita/cerita/layangan-miring.html) | B2 (Pembaca Awal) | Adil dan tidak adil |
+| [Ke Mana Bulan Pergi?](https://satrio.rukmono.id/rak-cerita/cerita/ke-mana-bulan-pergi.html) | B2 (Pembaca Awal) | Rasa ingin tahu |
 
 ## Repository layout
 
