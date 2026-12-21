@@ -74,9 +74,46 @@ const dedupe = x => x.replace(/<([a-zA-Z][\w:-]*)((?:\s+[\w:-]+="[^"]*")*)\s*(\/
 const svgDoc = (defs, body) => dedupe(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 500" width="800" height="500"><defs>${SHARED}</defs>${defs}${body}</svg>`);
 
 const K = WIDTH / 800;
+
+// Tap areas. A browser hit-tests an <image> by its whole box, transparent corners and all, so pictures get
+// pointer-events="none" and each tappable thing gets an invisible outline of its solid pixels instead: per band
+// of `band` units, the runs of pixels with alpha above SOLID (soft glows and paper shadows don't count), with
+// gaps under `gap` units closed, bands of nearly the same runs merged, and `pad` units added all round.
+// Characters and scenery get a LOOSE outline, generous for small fingers; a thing a character holds gets a
+// TIGHT one, close to the drawing, so the hand holding it still names the character.
+const SOLID = 64, LOOSE = { band: 8, gap: 6, pad: 3, tol: 4 }, TIGHT = { band: 4, gap: 2, pad: 1, tol: 2 };
+function solidRuns(px, w, h) {
+  const rows = new Array(h);
+  for (let y = 0; y < h; y++) {
+    const row = y * w * 4, runs = []; let s = -1;
+    for (let x = 0; x <= w; x++) { const on = x < w && px[row + x * 4 + 3] > SOLID; if (on && s < 0) s = x; else if (!on && s >= 0) { runs.push([s, x]); s = -1; } }
+    rows[y] = runs;
+  }
+  return rows;
+}
+function outline(rows, k, { band: BAND, gap: GAP, pad: PAD, tol: TOL } = LOOSE) {
+  const step = Math.max(1, Math.round(BAND * k)), gap = GAP * k, done = []; let open = [];
+  for (let y0 = 0; y0 < rows.length; y0 += step) {
+    const y1 = Math.min(rows.length, y0 + step);
+    const all = []; for (let y = y0; y < y1; y++) all.push(...rows[y]);
+    all.sort((a, b) => a[0] - b[0]);
+    const band = [];
+    for (const [s, e] of all) { const last = band[band.length - 1]; if (last && s - last[1] < gap) last[1] = Math.max(last[1], e); else band.push([s, e]); }
+    const next = [];
+    for (const [s, e] of band) {
+      const l = s / k, r = e / k, i = open.findIndex(o => Math.abs(o.l - l) < TOL && Math.abs(o.r - r) < TOL);
+      if (i >= 0) { const o = open.splice(i, 1)[0]; o.b = y1 / k; o.l = Math.min(o.l, l); o.r = Math.max(o.r, r); next.push(o); }
+      else next.push({ t: y0 / k, b: y1 / k, l, r });
+    }
+    done.push(...open); open = next;
+  }
+  done.push(...open);
+  return done.map(o => `M${Math.round(o.l - PAD)} ${Math.round(o.t - PAD)}H${Math.round(o.r + PAD)}V${Math.round(o.b + PAD)}H${Math.round(o.l - PAD)}Z`).join('');
+}
+
 async function bake(defs, body, file, full) {
   const r = new Resvg(svgDoc(defs, body), { fitTo: { mode: 'width', value: WIDTH }, font: { loadSystemFonts: false } });
-  let box = { x: 0, y: 0, w: 800, h: 500 };
+  let box = { x: 0, y: 0, w: 800, h: 500 }, hit = '';
   const png = r.render().asPng();
   let img = sharp(png);
   if (!full) {
@@ -88,6 +125,7 @@ async function bake(defs, body, file, full) {
       for (let x = 0; x < info.width; x++) if (data[row + x * 4 + 3] > 1) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     }
     if (x1 < 0) return null;
+    hit = outline(solidRuns(data, info.width, info.height), K);
     const bx0 = Math.max(0, Math.floor(x0 / K) - 1), by0 = Math.max(0, Math.floor(y0 / K) - 1);
     const bx1 = Math.min(800, Math.ceil((x1 + 1) / K) + 1), by1 = Math.min(500, Math.ceil((y1 + 1) / K) + 1);
     box = { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 };
@@ -98,7 +136,7 @@ async function bake(defs, body, file, full) {
   const name = file.replace(/\.webp$/, `-${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8)}.webp`);
   fs.writeFileSync(path.join(outImg, name), buf);
   const sb = full ? null : r.getBBox();
-  return { box, bytes: buf.length, name, shape: sb && { x: sb.x, y: sb.y, w: sb.width, h: sb.height } };
+  return { box, bytes: buf.length, name, hit, shape: sb && { x: sb.x, y: sb.y, w: sb.width, h: sb.height } };
 }
 const imageTag = (file, b) => `<image data-src="${urlOf(file)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none"/>`;
 
@@ -109,37 +147,51 @@ async function page(i) {
   const items = [], hoisted = []; let pending = [];
   const flush = () => { if (pending.length) { items.push({ t: 'still', body: pending.join('') }); pending = []; } };
   const ancestors = (t, top) => { const a = []; for (let p = t.parentElement; p && p !== top; p = p.parentElement) a.unshift(p); return [top, ...a]; };
+  // The invisible outline of one labelled thing, drawn alone where it stands.
+  const hitOf = (t, body, o = LOOSE) => {
+    const im = new Resvg(svgDoc(defs, body), { fitTo: { mode: 'width', value: o === TIGHT ? 800 : 400 }, font: { loadSystemFonts: false } }).render();
+    const d = outline(solidRuns(im.pixels, im.width, im.height), im.width / 800, o);
+    return d ? `<path data-w="${t.getAttribute('data-w')}" d="${d}" fill="#000" opacity="0"/>` : '';
+  };
+  // Labelled things inside a character (the notebook the owl holds): their outlines go on top of the
+  // character's, inside its group, so a tap there names the thing, as in the vector book.
+  const inner = (el, chain) => [...el.querySelectorAll('[data-w]')].map(t => hitOf(t, wrap(chain.concat(ancestors(t, el)), t.outerHTML), TIGHT)).join('');
   const walk = (node, chain) => {
     for (const el of [...node.children]) {
       if (isHoist(el)) { hoisted.push(wrap(chain, el.outerHTML, true)); continue; }
       if (isLive(el)) { flush(); items.push({ t: 'live', body: wrap(chain, el.outerHTML, true) }); continue; }
-      if (isSprite(el) && !hasInside(el, isLive)) { flush(); items.push({ t: 'sprite', w: el.getAttribute('data-w'), body: wrap(chain, el.outerHTML) }); continue; }
+      if (isSprite(el) && !hasInside(el, isLive)) { flush(); items.push({ t: 'sprite', w: el.getAttribute('data-w'), body: wrap(chain, el.outerHTML), inner: inner(el, chain) }); continue; }
       if (isSprite(el)) {
         // A character with a moving part inside (a beating heart): bake the character whole without it, so its
         // filter sees one shape, and put the moving part on top. Draw such parts last in the character.
         const copy = el.cloneNode(true); copy.querySelectorAll('*').forEach(x => { if (isLive(x) && !hasLiveAncestor(x, copy)) x.remove(); });
-        flush(); items.push({ t: 'sprite', w: el.getAttribute('data-w'), body: wrap(chain, copy.outerHTML) });
+        flush(); items.push({ t: 'sprite', w: el.getAttribute('data-w'), body: wrap(chain, copy.outerHTML), inner: inner(copy, chain) });
         for (const x of [...el.querySelectorAll('*')].filter(x => isLive(x) && !hasLiveAncestor(x, el))) items.push({ t: 'live', body: wrap(chain.concat(ancestors(x, el)), x.outerHTML, true) });
         continue;
       }
-      if (hasInside(el, x => isLive(x) || isSprite(x) || isHoist(x))) { walk(el, chain.concat(el)); continue; }
+      if (hasInside(el, x => isLive(x) || isSprite(x) || isHoist(x))) {
+        // A labelled thing with a moving part (the notebook with its tap drawing): one outline for all of it,
+        // under the parts that stay SVG.
+        if (el.hasAttribute('data-w')) { const h = hitOf(el, wrap(chain, el.outerHTML)); if (h) items.push({ t: 'hit', body: h }); }
+        walk(el, chain.concat(el)); continue;
+      }
       pending.push(wrap(chain, el.outerHTML));
-      // a still thing with a tap label gets an invisible box on top, so a tap still names it
+      // A still thing with a tap label gets an invisible outline, so a tap still names it.
       for (const t of [el, ...el.querySelectorAll('[data-w]')].filter(x => x.hasAttribute('data-w'))) {
-        const r = new Resvg(svgDoc(defs, wrap(chain.concat(t === el ? [] : ancestors(t, el)), t.outerHTML)), { fitTo: { mode: 'width', value: 200 } });
-        const b = r.getBBox(); if (!b || b.width * b.height > 800 * 500 * .6) continue;   // skip big scenery
-        items.push({ t: 'hit', body: `<rect data-w="${t.getAttribute('data-w')}" x="${f1(b.x)}" y="${f1(b.y)}" width="${f1(b.width)}" height="${f1(b.height)}" fill="#000" opacity="0"/>` });
+        const h = hitOf(t, wrap(chain.concat(t === el ? [] : ancestors(t, el)), t.outerHTML)); if (h) items.push({ t: 'hit', body: h });
       }
     }
   };
   walk(root, []);
   flush();
-  // Hit shapes were pushed before the plate they belong to was flushed: move each after its plate.
-  const ordered = []; const hits = [];
+  // Outlines were pushed before the plate they belong to was flushed: move each after its plate, so taps
+  // follow the drawing order, as in the vector book.
+  const ordered = [], hits = [];
   for (const it of items) { if (it.t === 'hit') hits.push(it); else { ordered.push(it); if (it.t === 'still') { ordered.push(...hits); hits.length = 0; } } }
   ordered.push(...hits);
 
   let out = defs, n = 0, bytes = 0, first = true;
+  const pic = r => imageTag(r.name, r.box).replace('<image ', '<image pointer-events="none" ');
   for (const it of ordered) {
     if (it.t === 'still' || it.t === 'sprite') {
       const file = `p${i}-${n++}.webp`;
@@ -147,7 +199,9 @@ async function page(i) {
       first = false;
       if (!r) { n--; continue; }
       bytes += r.bytes;
-      out += it.t === 'sprite' ? `<g data-w="${it.w}">${imageTag(r.name, r.box).replace('<image ', '<image pointer-events="none" ')}${r.shape ? `<rect x="${f1(r.shape.x)}" y="${f1(r.shape.y)}" width="${f1(r.shape.w)}" height="${f1(r.shape.h)}" fill="#000" opacity="0"/>` : ''}</g>` : imageTag(r.name, r.box);
+      const shape = r.hit ? `<path d="${r.hit}" fill="#000" opacity="0"/>`
+        : r.shape ? `<rect x="${f1(r.shape.x)}" y="${f1(r.shape.y)}" width="${f1(r.shape.w)}" height="${f1(r.shape.h)}" fill="#000" opacity="0"/>` : '';
+      out += it.t === 'sprite' ? `<g data-w="${it.w}">${pic(r)}${shape}${it.inner}</g>` : pic(r);
     } else out += it.body;
   }
   if (hoisted.length) { const k = out.lastIndexOf('<image '), e = k < 0 ? out.length : out.indexOf('>', k) + 1; out = out.slice(0, e) + hoisted.join('') + out.slice(e); }
