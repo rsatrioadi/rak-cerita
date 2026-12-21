@@ -229,7 +229,8 @@ const GARMS={
  wave:['M-100 -50 Q-150 -10 -120 30','M100 -50 Q170 -90 170 -190'],
  point:['M-100 -50 Q-150 -10 -120 30','M100 -50 Q150 0 170 70'],
  napkin:['M-100 -50 Q-170 0 -160 80','M100 -50 Q170 0 160 80'],
- hold:['M-100 -50 Q-140 -10 -80 20','M100 -50 Q140 -10 80 20']
+ hold:['M-100 -50 Q-140 -10 -80 20','M100 -50 Q140 -10 80 20'],
+ scratch:['M-100 -50 Q-140 -10 -80 20','M100 -50 Q170 -110 96 -214']
 };
 function raksasa(x,y,s=1,o={}){const {arms='eat',mood='happy',blush=false,wink=false,lean=0,hold=''}=o;
  let g=`<g transform="translate(${x} ${y}) scale(${s}) rotate(${lean})"><g data-w="raksasa">`;
@@ -239,10 +240,11 @@ function raksasa(x,y,s=1,o={}){const {arms='eat',mood='happy',blush=false,wink=f
  g+=`<rect x="-24" y="-96" width="48" height="30" fill="${GS}"/><circle cx="-84" cy="-150" r="20" fill="${GS}"/><circle cx="84" cy="-150" r="20" fill="${GS}"/><circle cx="0" cy="-150" r="80" fill="${GS}"/>`;
  g+=[[-60,-214,34],[-20,-232,36],[24,-230,36],[62,-210,32],[-80,-180,24],[82,-180,24]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#3b2a20"/>`).join('');
  const ey=-160;
- g+=mood==='shut'?`<path d="M-40 ${ey} q12 10 24 0 M16 ${ey} q12 10 24 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<circle cx="-28" cy="${ey}" r="10" fill="${INK}"/><circle cx="-24" cy="${ey-4}" r="3" fill="#fff"/>`+(wink?`<path d="M18 ${ey} q10 -8 22 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<circle cx="28" cy="${ey}" r="10" fill="${INK}"/><circle cx="32" cy="${ey-4}" r="3" fill="#fff"/>`);
- if(mood==='sorry')g+=`<path d="M-44 -184 L-16 -178 M44 -184 L16 -178" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+ const sh=mood==='sorry'?6:0;
+ g+=mood==='shut'?`<path d="M-40 ${ey} q12 10 24 0 M16 ${ey} q12 10 24 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<circle cx="${-28-sh}" cy="${ey+sh}" r="10" fill="${INK}"/><circle cx="${-24-sh}" cy="${ey-4+sh}" r="3" fill="#fff"/>`+(wink?`<path d="M18 ${ey} q10 -8 22 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<circle cx="${28-sh}" cy="${ey+sh}" r="10" fill="${INK}"/><circle cx="${32-sh}" cy="${ey-4+sh}" r="3" fill="#fff"/>`);
+ if(mood==='sorry')g+=`<path d="M-48 -178 Q-34 -186 -18 -192 M48 -178 Q34 -186 18 -192" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M70 -186 q-8 12 0 16 q8 -4 0 -16Z" fill="#8fd3ff"/>`;
  g+=`<ellipse cx="0" cy="-134" rx="18" ry="14" fill="${GD2}"/>`;
- g+=mood==='o'?`<ellipse cx="0" cy="-100" rx="14" ry="16" fill="#7a2a2a"/>`:mood==='big'?`<path d="M-30 -110 Q0 -70 30 -110Z" fill="#7a2a2a"/>`:mood==='sorry'?`<path d="M-20 -104 Q0 -112 20 -104" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M-30 -110 Q0 -84 30 -110" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
+ g+=mood==='o'?`<ellipse cx="0" cy="-100" rx="14" ry="16" fill="#7a2a2a"/>`:mood==='big'?`<path d="M-30 -110 Q0 -70 30 -110Z" fill="#7a2a2a"/>`:mood==='sorry'?`<path d="M-24 -106 q8 6 16 0 t16 0 t16 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M-30 -110 Q0 -84 30 -110" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
  g+=`<circle cx="-50" cy="-124" r="${blush?20:13}" fill="#ff4d4d" opacity="${blush?.7:.3}"/><circle cx="50" cy="-124" r="${blush?20:13}" fill="#ff4d4d" opacity="${blush?.7:.3}"/>`;
  return g+`</g></g>`}
 const mejaR=(x,y,w=520)=>`<g transform="translate(${x} ${y})"><g data-w="meja raksasa"><rect x="${-w/2}" y="0" width="${w}" height="24" rx="8" fill="#a06a43"/><rect x="${-w/2}" y="0" width="${w}" height="8" rx="4" fill="#c08a5a"/><rect x="${-w/2+30}" y="24" width="26" height="60" fill="#8a5a3b"/><rect x="${w/2-56}" y="24" width="26" height="60" fill="#8a5a3b"/></g></g>`;
@@ -290,7 +292,7 @@ S[7]=()=>`${kampung('gGrey')}${roofDark()}${spill(470,100)}${puddle(480,440,120)
 S[8]=()=>`${kampung('gGrey')}${roofDark()}${puddle(480,440,120)}${piring(300,170,1,{rice:true})}${darto({x:520,y:476,s:1.15,mood:'o',arms:'down',hold:telur(0,-196,1)})}${bimo({x:220,y:476,s:1,mood:'big',arms:'point'})}`;
 S[9]=()=>`${kampung('gGrey',{dark:true})}${jambu(470,470,1.3)}${bimo({x:470,y:240,s:.8,mood:'big',arms:'both',id:'b9'})}<g class="flap">${word('Hoooi!',620,170,'#e63946',40,'bob')}</g>`;
 S[10]=()=>`${skyTop()}<g transform="rotate(-6 400 330)">${raksasa(400,370,1.05,{arms:'eat',mood:'o',lean:8})}${mejaR(400,370)}${cloudBank(440)}</g>${jambu(140,640,1)}${bimo({x:140,y:430,s:.7,mood:'big',arms:'point'})}`;
-S[11]=()=>`${skyTop('gDusk')}${raksasa(400,330,1,{arms:'hold',mood:'sorry',blush:true,hold:serbet(0,10,.8)})}${mejaR(400,330)}${cloudBank(420)}`;
+S[11]=()=>`${skyTop('gDusk')}${raksasa(400,330,1,{arms:'scratch',mood:'sorry',blush:true,hold:serbet(-80,20,.55,-8)})}${mejaR(400,330)}${cloudBank(420)}`;
 S[12]=()=>`${kampung('gSkyHi')}${serbet(400,130,1.6,-10)}${raksasa(400,-40,.6,{arms:'napkin',mood:'happy'})}${wind(80,220)}${wind(520,260)}${darto({x:640,y:476,s:1,mood:'big',arms:'up'})}${bimo({x:200,y:476,s:1,mood:'big',arms:'both'})}${kGround(14,8)}`;
 S[13]=()=>`${skyTop()}${mejaR(400,340)}${raksasa(400,340,1.05,{arms:'point',mood:'happy',wink:true})}${cloudBank(430)}${kerupuk(300,470,1.2)}${kerupuk(560,480,1.2,'#f6a07a')}`;
 S[14]=()=>`${sky('gNight2')}${lanterns()}${house(680,400,1,'#e3f0e0','#c8553d')}${road('#8a7a68')}<rect x="120" y="400" width="420" height="46" rx="8" fill="#e8d8b8"/>${piring(200,410,1,{rice:true})}${kerupuk(300,404,1.1)}${kerupuk(340,398,1,'#f6a07a')}${piring(450,410,1,{rice:true})}${siti({x:150,y:480,s:.9,mood:'happy',arms:'feast'})}${darto({x:520,y:480,s:.9,mood:'big',arms:'feast',hold:kerupuk(8,-140,.7)})}${bimo({x:330,y:486,s:.9,mood:'big',arms:'feast',hold:kerupuk(8,-140,.7,'#f7a8c8')})}${kucing(660,484,1,{fat:true})}`;
