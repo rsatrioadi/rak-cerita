@@ -1,6 +1,6 @@
 # Biru Langit (jenjang B1): manuscript and storyboard
 
-Status: built as site/cerita/biru-langit.html (storyboard approved by Satrio, 2026-12-19).
+Status: built as site/cerita/biru-langit.html (storyboard approved by Satrio, 2026-12-19). Art redrawn in the paper-theatre style on 2026-12-21 (see the art note at the end).
 
 ## 1. Strand and its nuance
 
@@ -85,3 +85,14 @@ Characters:
 - **Day change:** the board says *Senin* on p.1–14 and *Selasa* on p.15. The light is the same morning light, so the change shows through the board.
 - **Uniforms** stay the same throughout. Sari's sleeves and skirt are long in every pose.
 - **Text vs picture:** p.10 says Sari is sad, so her face is sad, not angry. p.11 "Nara tidak pergi": he's seated next to her, not walking away.
+
+## Art (paper-theatre redraw, 2026-12-21)
+
+The pictures use the same paper-theatre kit and cast rules as the other redrawn books (`tools/paper-theatre/`, pages in `biru-langit.js`).
+
+- **Nara and Sari** are `murid({who:'nara'|'sari'})` in `chars.js`: SD uniform (white shirt, red shorts or long red skirt), Sari in a white jilbab that frames her face and falls over her shoulders, long sleeves on every pose. Arms are one piece from the shoulder, like the rest of the cast. Both are the same size (the cast lineup).
+- **Seated at the table** the pupils sit behind it; when they draw, a forearm reaches over the table to the paper, so the hand holding the crayon belongs to the child.
+- **The classroom** is the same on every page: chalkboard with the day (*Senin*, then *Selasa* on p.15), window, bookshelf and clock. The clock's hand goes round on p.11.
+- **Continuity** follows section 5: the sea stays on Nara's paper, the halves move from Nara's hands to the table to Sari's hands, and on p.15 the two halves stand in the gap in the box.
+- The site uses baked WebP pictures (`site/gambar/biru-langit/`, about 0.8 MB, loaded page by page). Print from a vector build.
+

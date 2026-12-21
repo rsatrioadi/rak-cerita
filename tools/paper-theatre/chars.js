@@ -15,7 +15,7 @@ function split(a,b,at=.66,side=1,vertical=false){
    everyone standing at the same depth; each character's own size relative to Tika is set here, once, so
    Kancil can never end up taller than Tika by accident. Heights at s=1: Tika 194, Kancil 140, owl 97,
    slow loris 78, porcupine 42, frog 39 (in picture units, 500 = the picture's height). */
-const CAST={tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62};
+const CAST={tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62,nara:1,sari:1};
 const sized=(n,o)=>Object.assign({},o,{s:(o.s==null?1:o.s)*CAST[n]});
 
 /* ---------- connected limbs ----------
@@ -454,6 +454,112 @@ function nagaShadow(o={}){const {x=0,y=0,s=1,neck=[[96,104],[70,62],[44,32],[22,
    moves gets its night or firelight tint baked into its colours (tinted), or is cut as one flat colour
    (flat, for silhouettes), and no filter. */
 const tintHex=(h,m)=>{if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];return '#'+[1,3,5].map((k,i)=>Math.min(255,Math.round(parseInt(h.slice(k,k+2),16)*m[i])).toString(16).padStart(2,'0')).join('')};
+/* ---------- Nara and Sari: Grade 1 pupils in SD uniform (Biru Langit) ---------- */
+const MURID={
+ nara:{skin:'#9a6142',skinD:'#7a4630',hair:'#1c1311',hairL:'#3d2a22',brow:'#1c1311',shirt:'#f7f5ef',shirtD:'#d8d4c8',red:'#c7362b',redD:'#982519',shoe:'#26201d',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e'},
+ sari:{skin:'#b47a52',skinD:'#8e5a3a',jil:'#fbfaf5',jilD:'#d9d5ca',brow:'#3a2620',shirt:'#f7f5ef',shirtD:'#d8d4c8',red:'#c7362b',redD:'#982519',shoe:'#26201d',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e'}};
+const MARMS={...ARMSET,down:[[10,6],[10,6]],offer:[[20,-84],[20,-84]],give:[[8,4],[64,74]],show:[[30,-110],[120,160]],draw:[[10,-60],[16,-104]],cross:[[30,-74],[30,-74]],lap:[[18,-40],[18,-40]],table:[[20,-40],[20,-40]]};
+/* the face, shared by both pupils: eyes, brows, nose, mouth and cheeks (tx turns the face, ty tilts it) */
+function kidFace(K,mood,look,tx,ty){let h='';
+ const ex=tx+(look[0]||0)*1.6,ey=2+ty+(look[1]||0)*1.4;
+ h+=ell(-18+tx*.7,13+ty*.5,5,3.2,K.cheek,' opacity=".34"')+ell(18+tx*.7,13+ty*.5,5,3.2,K.cheek,' opacity=".34"');
+ const eye=(cx)=>{if(mood==='calm'||mood==='joy')return line(`M${f1(cx-4)} ${f1(ey+1)} Q${f1(cx)} ${f1(ey-3.5)} ${f1(cx+4)} ${f1(ey+1)}`,K.ink,2.4);
+  if(mood==='down')return line(`M${f1(cx-4)} ${f1(ey+1)} Q${f1(cx)} ${f1(ey+3.5)} ${f1(cx+4)} ${f1(ey+1)}`,K.ink,2.3);
+  const big=mood==='o'||mood==='scared'?1.2:1;
+  return ell(cx,ey,3.4*big,4.5*big,K.ink)+circ(cx+1.2,ey-1.7,1.25,'#fff')};
+ h+=eye(-11+tx)+eye(11+tx);
+ const bw={worried:[3,-1.5],think:[-1,2],o:[-2,-2],scared:[3,-3],sad:[3,0],down:[3,0],pout:[-2.5,2],determined:[-2.5,1]}[mood]||[0,0];
+ h+=line(`M${f1(-15+tx)} ${f1(-7+ty+bw[1])} Q${f1(-11+tx)} ${f1(-9+ty+bw[1])} ${f1(-7+tx)} ${f1(-7+ty+bw[1]-bw[0])}`,K.brow,1.9);
+ h+=line(`M${f1(15+tx)} ${f1(-7+ty+bw[1])} Q${f1(11+tx)} ${f1(-9+ty+bw[1])} ${f1(7+tx)} ${f1(-7+ty+bw[1]-bw[0])}`,K.brow,1.9);
+ h+=line(`M${f1(-1.6+tx*1.1)} ${f1(9+ty)} q1.8 1.6 3.6 0`,K.skinD,1.6);
+ const mx=tx*1.05,my=17+ty;
+ const M={happy:`M${f1(mx-6)} ${f1(my-1)} Q${f1(mx)} ${f1(my+5)} ${f1(mx+6)} ${f1(my-1)}`,calm:`M${f1(mx-4.5)} ${f1(my)} Q${f1(mx)} ${f1(my+3)} ${f1(mx+4.5)} ${f1(my)}`,
+  think:`M${f1(mx-5)} ${f1(my+1)} Q${f1(mx+1)} ${f1(my-1)} ${f1(mx+6)} ${f1(my)}`,neutral:`M${f1(mx-4)} ${f1(my+.5)} L${f1(mx+4)} ${f1(my+.5)}`,
+  worried:`M${f1(mx-5)} ${f1(my+1.5)} Q${f1(mx-2.5)} ${f1(my-1)} ${f1(mx)} ${f1(my+1)} Q${f1(mx+2.5)} ${f1(my+3)} ${f1(mx+5)} ${f1(my+.5)}`,sad:`M${f1(mx-5)} ${f1(my+2)} Q${f1(mx)} ${f1(my-2)} ${f1(mx+5)} ${f1(my+2)}`,
+  down:`M${f1(mx-4)} ${f1(my+2)} Q${f1(mx)} ${f1(my-.5)} ${f1(mx+4)} ${f1(my+2)}`,pout:`M${f1(mx-4.5)} ${f1(my+2.5)} Q${f1(mx)} ${f1(my-1.5)} ${f1(mx+4.5)} ${f1(my+2.5)}`,
+  determined:`M${f1(mx-5)} ${f1(my)} Q${f1(mx)} ${f1(my+2.5)} ${f1(mx+5)} ${f1(my-.5)}`};
+ if(mood==='o'||mood==='scared')h+=ell(mx,my+1,3.4,4.4,'#6b231f');
+ else if(mood==='big'||mood==='joy')h+=path(`M${f1(mx-8)} ${f1(my-2)} Q${f1(mx)} ${f1(my+11)} ${f1(mx+8)} ${f1(my-2)} Q${f1(mx)} ${f1(my+1)} ${f1(mx-8)} ${f1(my-2)}Z`,'#6b231f')+path(`M${f1(mx-4)} ${f1(my+4.6)} Q${f1(mx)} ${f1(my+2.4)} ${f1(mx+4)} ${f1(my+4.6)} Q${f1(mx)} ${f1(my+7.6)} ${f1(mx-4)} ${f1(my+4.6)}Z`,'#e8776b');
+ else h+=line(M[mood]||M.happy,K.ink,2.2);
+ return h}
+function murid(o={}){const who=o.who||'nara';o=sized(who,o);
+ const {x=0,y=0,s=1,flip=false,rot=0,turn=0,look=[0,0],mood='happy',arms='down',legs='stand',w=who==='sari'?'Sari':'Nara',lt=1,front=null,hold='',cls='',fx='chr',chest='',tilt=0}=o;
+ const K=MURID[who],A=typeof arms==='string'?MARMS[arms]:arms,girl=who==='sari';
+ const shade=(a,b)=>split(a,b,.64,flip?-lt:lt);
+ const by=legs==='sit'?40:0;
+ let g='';
+ /* legs: shoes, socks and (for Nara) bare legs under the shorts; Sari's long skirt covers hers */
+ const shoe=(bx,byy,ang=0)=>`<g transform="translate(${f1(bx)} ${f1(byy)}) rotate(${ang})">${piece('M-8 -7 Q-8 -10 -4 -10 L6 -10 Q11 -9 12 -3 Q12 1 8 1 L-7 1 Q-9 1 -8 -3Z',K.shoe,.25)}${path('M-3 -9 Q3 -10 7 -8',K.shoe)}${line('M-2 -8 Q3 -9 7 -7','#4a403b',1.2)}</g>`;
+ const leg=(hx,fx2,fy,knee=0)=>limb([[hx,-62],[lerp(hx,fx2,.5)+knee,lerp(-62,fy-12,.5)],[fx2,fy-10]],5.4,4.6,K.skin,{sh:0})+path(capsule(fx2,fy-20,fx2,fy-9,4.8,4.8),K.sock);
+ if(legs==='stand'||legs==='walk'){const wl=legs==='walk',lift=wl?8:0;
+  if(!girl)g+=leg(-8,-9,0)+leg(8,wl?12:9,-lift,wl?3:0);
+  else g+=path(capsule(-8,-24,-8,-9,4.6,4.6),K.sock)+path(capsule(wl?12:8,-24-lift,wl?12:8,-9-lift,4.6,4.6),K.sock);
+  g+=shoe(-9,0,0)+shoe(wl?12:9,-lift,wl?-10:0)}
+ let up='';
+ /* seated behind a table: the lap and seat go on down, out of sight behind the table */
+ if(legs==='sit')up+=path('M-24 -82 L24 -82 L27 2 L-27 2Z',K.red);
+ /* neck, then the shirt (the shirt grows from inside the neck, no seam) */
+ up+=path('M-6.5 -134 L6.5 -134 L7.5 -114 L-7.5 -114Z',K.skin);
+ if(!girl){
+  /* red shorts, then the shirt tucked in */
+  if(legs!=='sit')up+=piece('M-22 -80 L22 -80 L25 -50 Q14 -47 3 -50 L0 -58 L-3 -50 Q-14 -47 -25 -50Z',shade(K.red,K.redD),.22);
+  up+=piece('M-9 -121 Q-17 -121 -19 -114 Q-23 -98 -23 -78 Q0 -74 23 -78 Q23 -98 19 -114 Q17 -121 9 -121Z',shade(K.shirt,K.shirtD),.18,1.4,2);
+  up+=path('M-23 -80 Q0 -76 23 -80 L23 -76 Q0 -72 -23 -76Z',K.redD);
+  /* collar and buttons */
+  up+=path('M-10 -121 L0 -112 L-3 -104 L-14 -115Z M10 -121 L0 -112 L3 -104 L14 -115Z',K.shirt)+line('M-10 -121 L0 -112 L-3 -104 M10 -121 L0 -112 L3 -104',K.shirtD,1.2);
+  for(const ty of [-100,-90])up+=circ(0,ty,1.3,K.shirtD);
+  up+=path('M8 -104 L17 -104 L17 -96 Q12.5 -94 8 -96Z',K.shirtD,' opacity=".45"');
+ }else{
+  /* long red skirt, then a long white top over it */
+  if(legs!=='sit')up+=piece('M-21 -76 L21 -76 Q27 -40 31 -6 Q0 -2 -31 -6 Q-27 -40 -21 -76Z',shade(K.red,K.redD),.22);
+  if(legs!=='sit')up+=line('M-9 -66 Q-12 -36 -14 -8 M9 -66 Q12 -36 14 -8',K.redD,1.4,' opacity=".7"');
+  up+=piece('M-9 -121 Q-17 -121 -19 -114 Q-24 -96 -26 -68 Q0 -62 26 -68 Q24 -96 19 -114 Q17 -121 9 -121Z',shade(K.shirt,K.shirtD),.18,1.4,2);
+ }
+ /* arms: one tube from inside the shoulder to the wrist. Sari's sleeves are long; Nara's are short over bare arms. */
+ const arm=(side,[a1,a2])=>{const sx=side*16,sy=-112,L1=20,L2=18;
+  const e=[sx+side*Math.sin(rad(a1))*L1,sy+Math.cos(rad(a1))*L1];const wv=[e[0]+side*Math.sin(rad(a2))*L2,e[1]+Math.cos(rad(a2))*L2];
+  const P=[[side*9,-114],[sx,sy],e,wv];
+  let a='';
+  if(girl){
+   /* a long white sleeve with a soft grey edge, so it reads against the white top */
+   a+=limb(P,8.6,7.6,K.shirtD,{sh:.14,shFrom:.5})+limb(P,7.2,6.2,K.shirt,{sh:0});
+   a+=line(`M${pt(lerp(sx,e[0],.4),lerp(sy,e[1],.4))}Q${pt(e[0],e[1])} ${pt(lerp(e[0],wv[0],.55),lerp(e[1],wv[1],.55))}`,K.shirtD,1.1,' opacity=".8"');
+   a+=path(capsule(lerp(e[0],wv[0],.82),lerp(e[1],wv[1],.82),lerp(e[0],wv[0],.97),lerp(e[1],wv[1],.97),7,7),K.shirtD);
+  }else{
+   /* a bare arm, then a short white sleeve over the shoulder with a visible hem */
+   a+=limb(P,7,6.2,K.skin,{sh:.14,shFrom:.5});
+   const sl=[lerp(sx,e[0],.5),lerp(sy,e[1],.5)];
+   a+=limb([[side*9,-115],[sx,sy],sl],10.6,10.2,K.shirtD,{sh:0})+limb([[side*9,-115],[sx,sy],sl],9.4,9,K.shirt,{sh:0});
+  }
+  /* a round little hand */
+  a+=circ(wv[0],wv[1],6,K.skin)+path(`M${pt(wv[0]-4,wv[1]+2.6)}Q${pt(wv[0],wv[1]+6.4)} ${pt(wv[0]+4,wv[1]+2.6)}`,'none',` stroke="${K.skinD}" stroke-width="1.3" stroke-linecap="round" opacity=".7"`);
+  return a};
+ const head=()=>{let h=`<g transform="translate(0 -152) rotate(${tilt})">`;
+  const tx=turn*7,ty=(look[1]||0)*4;
+  if(girl){
+   /* jilbab: falls over the shoulders and frames the face */
+   h+=piece('M-37 8 Q-42 -34 0 -41 Q42 -34 37 8 Q40 30 34 44 Q0 54 -34 44 Q-40 30 -37 8Z',shade(K.jil,K.jilD),.22,1.4,2);
+   h+=path(`M${-24+tx*.3} -6 Q${-26+tx*.3} 16 ${-13+tx*.35} 26 Q${tx*.4} 32 ${13+tx*.35} 26 Q${26+tx*.3} 16 ${24+tx*.3} -6 Q${24+tx*.3} -24 ${tx*.3} -26 Q${-24+tx*.3} -24 ${-24+tx*.3} -6Z`,K.skin);
+   h+=line(`M${-24+tx*.3} -6 Q${-24+tx*.3} -24 ${tx*.3} -26 Q${24+tx*.3} -24 ${24+tx*.3} -6`,K.jilD,1.6,' opacity=".8"');
+   h+=line(`M${-25+tx*.3} -4 Q${-26+tx*.3} 18 ${-12+tx*.35} 28 Q${tx*.4} 34 ${12+tx*.35} 28 Q${26+tx*.3} 18 ${25+tx*.3} -4`,K.jil,3.4);
+  }else{
+   h+=circ(-27+tx*.2,3,5,K.skin)+circ(27+tx*.2,3,5,K.skin)+circ(-27+tx*.2,3,2.4,K.skinD,' opacity=".5"')+circ(27+tx*.2,3,2.4,K.skinD,' opacity=".5"');
+   h+=piece(`M${-27+tx*.2} -6 Q${-30+tx*.2} 14 ${-15+tx*.3} 27 Q${tx*.4} 33 ${15+tx*.3} 27 Q${30+tx*.2} 14 ${27+tx*.2} -6 Q${29+tx*.2} -27 ${tx*.2} -30 Q${-29+tx*.2} -27 ${-27+tx*.2} -6Z`,K.skin,.15);
+   /* short hair with a side parting */
+   h+=path(`M-29 -2 Q-33 -30 -12 -37 Q2 -41 16 -37 Q33 -30 29 -2 Q27 -12 22 -15 Q${12+tx} -19 ${2+tx} -17 L${-2+tx} -21 Q${-6+tx} -17 ${-14+tx} -17 Q-24 -15 -29 -2Z`,K.hair);
+   h+=line(`M${-16+tx*.4} -31 Q${-2+tx*.4} -37 ${12+tx*.4} -33`,K.hairL,2,' opacity=".9"');
+  }
+  h+=kidFace(K,mood,look,tx,ty);
+  return h+'</g>'};
+ const AL=arm(-1,A[0]),AR=arm(1,A[1]);
+ /* Sari's jilbab drapes over her shoulders and chest, in front of the top and behind the arms */
+ const cape=girl?piece('M-31 -128 Q-35 -112 -30 -96 Q0 -82 30 -96 Q35 -112 31 -128 Q0 -118 -31 -128Z',shade(K.jil,K.jilD),.16)+line('M-24 -104 Q0 -94 24 -104',K.jilD,1.2,' opacity=".7"'):'';
+ if(front==='r')up+=cape+AL+head()+AR;else if(front==='l')up+=cape+AR+head()+AL;else up+=cape+head()+AL+AR;
+ up+=hold+chest;   /* chest (a beating heart) on top, so a page can animate it */
+ g+=`<g transform="translate(0 ${by})">${up}</g>`;
+ return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
+}
+
 function tinted(svg,m){
  return svg.replace(/url\(#sp([0-9a-f]{6})([0-9a-f]{6})(\d+)([rl])(v?)\)/g,(_,a,b,at,sd,v)=>split(tintHex('#'+a,m),tintHex('#'+b,m),at/100,sd==='r'?1:-1,!!v))
   .replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g,h=>tintHex(h,m))}
