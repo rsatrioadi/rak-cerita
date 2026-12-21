@@ -1,6 +1,6 @@
 # Batu Bersinar (jenjang A): manuscript and storyboard
 
-Status: built as site/cerita/batu-bersinar.html (2026-12-20). Waiting for Satrio's visual review.
+Status: built as site/cerita/batu-bersinar.html (2026-12-20). Art redrawn in the paper-theatre style on 2026-12-21 (see section 5). Waiting for Satrio's visual review.
 
 ## 1. Strand, nuance and setting
 
@@ -86,3 +86,15 @@ Characters (upright, storybook style):
 - **Light**: the mushrooms only have faint spots, too weak to see by. Lala's side of the picture is dark on p.5–9.
 - **Text vs picture**: p.7 he shakes his head (a lie without words); p.12 Lala is cross, not crying; p.13 Cil is standing next to Lala, not walking away; p.15 "menjemput" = Lala at Cil's door.
 - Cil's leaf scarf and Lala's flower are on every page they appear.
+
+## 5. Art (paper-theatre redraw, 2026-12-21)
+
+The pictures use the same paper-theatre kit and cast rules as *Ke Mana Bulan Pergi?* (`tools/paper-theatre/`, pages in `batu-bersinar.js`).
+
+- **Cil** is the kit's `kancil` with `outfit:'scarf'` (the green leaf scarf). New poses: `back` (both hands behind him, with the stone's glow peeking out on p.6–9), `offer` (p.11), `lap` (sitting, p.14 and the end page).
+- **Lala** is a new character, `lala()`: round, dark spines, cream face, pink flower. Her arms are one piece from the shoulder, like the rest of the cast. Moods include `sad` with falling tears (p.5) and `pout` (p.12); `shiver` adds the shaking lines (p.9–10).
+- **Sizes** come from the cast lineup (`CAST` in `chars.js`): Lala is a little smaller than Cil, and both stay the same size on every two-shot page.
+- **Bulan** sleeps behind a *mega mendung* cloud with its face showing, and is awake and smiling on p.15 and the end page.
+- p.15 shows Lala alone at Cil's door, as the text says; Cil is behind the door.
+- The site uses baked WebP pictures (`site/gambar/batu-bersinar/`, about 1 MB for all pages, loaded page by page). Print from a vector build.
+

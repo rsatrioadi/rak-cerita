@@ -15,7 +15,7 @@ function split(a,b,at=.66,side=1,vertical=false){
    everyone standing at the same depth; each character's own size relative to Tika is set here, once, so
    Kancil can never end up taller than Tika by accident. Heights at s=1: Tika 194, Kancil 140, owl 97,
    slow loris 78, porcupine 42, frog 39 (in picture units, 500 = the picture's height). */
-const CAST={tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72};
+const CAST={tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62};
 const sized=(n,o)=>Object.assign({},o,{s:(o.s==null?1:o.s)*CAST[n]});
 
 /* ---------- connected limbs ----------
@@ -128,10 +128,10 @@ function tika(o={}){o=sized('tika',o);
 
 /* ---------- Kancil: lesser mouse-deer in a red vest ---------- */
 const KC={fur:'#a9592c',furD:'#713617',furL:'#c9773f',cream:'#f3dcb6',white:'#fbf4e6',vest:'#c9332a',vestD:'#962119',btn:'#f2c043',hoof:'#3a2420',ink:'#1f1310',nose:'#2a1a16'};
-const KARMS={pointUp:[[10,4],[128,134]],clasp:[[22,-84],[22,-84]],down:[[10,4],[10,4]],up:[[10,4],[150,170]],both:[[140,160],[140,160]],head:[[10,4],[150,-150]],point:[[10,4],[95,100]],
+const KARMS={back:[[24,60],[-30,-60]],offer:[[-40,-70],[64,80]],lap:[[18,-60],[18,-60]],pointUp:[[10,4],[128,134]],clasp:[[22,-84],[22,-84]],down:[[10,4],[10,4]],up:[[10,4],[150,170]],both:[[140,160],[140,160]],head:[[10,4],[150,-150]],point:[[10,4],[95,100]],
  hold:[[20,-80],[20,-80]],bow:[[-10,-30],[-10,-30]],wave:[[130,176],[10,4]],run:[[60,110],[-50,-10]],scared:[[40,150],[40,150]],cover:[[30,-150],[30,-150]],cheer:[[118,150],[118,150]]};
 function kancil(o={}){o=sized('kancil',o);
- const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='down',legs='stand',w='Kancil',cls='',hold='',fx='chr',look=[0,0],ears=0,lt=1}=o;
+ const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='down',legs='stand',w='Kancil',cls='',hold='',fx='chr',look=[0,0],ears=0,lt=1,outfit='vest',back='',chest=''}=o; /* chest (e.g. a beating heart) is drawn on top, so a page can animate it without splitting the baked picture */
  const K=KC,A=typeof arms==='string'?KARMS[arms]:arms;
  const bow=arms==='bow'?28:0;
  let g='';
@@ -147,9 +147,10 @@ function kancil(o={}){o=sized('kancil',o);
   b+=piece('M-20 -98 Q-28 -78 -22 -56 Q-12 -42 4 -44 Q22 -46 22 -66 Q24 -92 10 -106 Q-10 -114 -20 -98Z',split(K.fur,K.furD,.7,flip?-lt:lt),.22);
   b+=path('M2 -104 Q16 -96 16 -74 Q15 -54 2 -50 Q8 -74 2 -104Z',K.cream);
   /* vest */
+  if(outfit==='vest'){
   b+=piece('M-21 -96 Q-26 -76 -21 -58 Q-14 -50 -6 -52 L-4 -100 Q-14 -106 -21 -96Z',K.vest,.2)+piece('M8 -104 Q19 -94 19 -72 Q19 -60 13 -54 L8 -55 Q12 -80 8 -104Z',K.vest,.2);
   b+=path('M-21 -60 Q-14 -52 -6 -53 L-6 -57 Q-14 -56 -21 -63Z',K.vestD);
-  b+=circ(-8,-88,2.4,K.btn)+circ(-8,-74,2.4,K.btn);
+  b+=circ(-8,-88,2.4,K.btn)+circ(-8,-74,2.4,K.btn);}
   return b};
  const arm=(side,[a1,a2],front)=>{const sx=side*9,sy=-96;const e=[sx+side*Math.sin(rad(a1))*20,sy+Math.cos(rad(a1))*20];const h=[e[0]+side*Math.sin(rad(a2))*19,e[1]+Math.cos(rad(a2))*19];
   /* the foreleg grows out of the shoulder (starts inside the body) and ends in a little dark hoof */
@@ -180,10 +181,62 @@ function kancil(o={}){o=sized('kancil',o);
   h+=ell(8,-122,4.4,2.8,'#ff7f6e',` opacity="${mood==='shy'?.6:.3}"`);
   return `<g transform="rotate(${bow?18:0} 0 -112)">${h}</g>`};
  let up='';
- up+=arm(-1,A[0],false)+body()+neck()+head()+arm(1,A[1],true)+hold;
+ /* a leaf scarf: Cil's mark in Batu Bersinar */
+ const scarf=()=>outfit!=='scarf'?'':`<g transform="rotate(${bow?18:0} 0 -112)">${piece('M-12 -106 Q2 -100 16 -108 L17 -100 Q2 -92 -12 -98Z','#4f9a3e',.22)}${piece('M-8 -100 Q-20 -92 -18 -74 Q-10 -84 -4 -98Z','#3f8a33',.22)}${line('M-16 -78 Q-12 -88 -6 -98','#2f6a27',1.2,' opacity=".7"')}</g>`;
+ if(arms==='back')up+=arm(1,A[1],false)+back+arm(-1,A[0],false)+body()+neck()+head()+scarf()+chest+hold;
+ else up+=arm(-1,A[0],false)+body()+neck()+head()+scarf()+arm(1,A[1],true)+chest+hold;
  g+=`<g transform="translate(0 ${legs==='sit'?32:0}) rotate(${bow} 0 -50)">${up}</g>`;
  return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
 }
+
+
+/* ---------- Lala: a little hedgehog (landak) with a pink flower in her spines ---------- */
+const LL={sp:'#5a3d2e',spD:'#3d281e',tip:'#e9d6b8',fur:'#8a6046',face:'#f1d9b6',faceD:'#d9b98f',nose:'#3a2420',ink:'#1d130f',flower:'#ff8fb8',flowerD:'#e0628f',heart:'#ffd23f',foot:'#7a4f36'};
+const LARMS={down:[[14,6],[14,6]],hold:[[30,-70],[30,-70]],knock:[[30,-70],[120,150]],pat:[[30,-70],[70,40]],reach:[[60,80],[70,90]],wave:[[14,6],[140,170]],hug:[[40,-90],[40,-90]]};
+function lala(o={}){o=sized('lala',o);
+ const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='down',sit=false,w='Lala',cls='',hold='',fx='chr',look=[0,0],tears=false,shiver=false}=o;
+ const K=LL,A=typeof arms==='string'?LARMS[arms]:arms;let g='';
+ const R=rng(57);
+ /* feet */
+ if(sit)g+=path(capsule(4,-8,34,-6,7,6.5),K.foot)+path(capsule(-6,-6,24,-2,7,6.5),K.foot);
+ else g+=path(capsule(-10,-14,-8,-2,7,6.5),K.foot)+path(capsule(14,-14,18,-2,7,6.5),K.foot)+ell(-6,-1,9,4,K.foot)+ell(21,-1,9,4,K.foot);
+ const oy=sit?10:0;
+ let b='';
+ /* spines: a fan of cut paper quills over the back and head, pale tips */
+ let qd='',td='';for(let i=0;i<34;i++){const a=88+i*(170/33)+(R()-.5)*5,L=26+R()*12,bx=-2+Math.cos(rad(a))*40,by=-62-Math.sin(rad(a))*44;
+  const ex=bx+Math.cos(rad(a))*L,ey=by-Math.sin(rad(a))*L,nx=-Math.sin(rad(a))*5,ny=-Math.cos(rad(a))*5;
+  qd+=`M${pt(bx+nx,by+ny)}L${pt(ex,ey)}L${pt(bx-nx,by-ny)}Z`;const tx=lerp(bx,ex,.74),ty=lerp(by,ey,.74);td+=`M${pt(tx+nx*.3,ty+ny*.3)}L${pt(ex,ey)}L${pt(tx-nx*.3,ty-ny*.3)}Z`}
+ b+=piece(qd,K.spD,.22)+path(td,K.tip,' opacity=".85"');
+ /* body: one round shape, spiny coat over it, soft face and belly in front */
+ b+=path('M0 -114 Q38 -112 44 -70 Q48 -26 14 -14 Q-18 -8 -36 -30 Q-48 -54 -38 -86 Q-26 -114 0 -114Z',split(K.sp,K.spD,.7,flip?-1:1));
+ /* little arms grow out of the sides (behind the belly for the far arm) */
+ const arm=(side,[a1,a2],front)=>{const sx=8+side*14,sy=-62;const e=[sx+side*Math.sin(rad(a1))*17,sy+Math.cos(rad(a1))*17];const h=[e[0]+side*Math.sin(rad(a2))*16,e[1]+Math.cos(rad(a2))*16];
+  return limb([[sx-side*6,sy-2],[sx,sy],e,h],7.2,5.6,front?K.fur:'#6e4a35',{sh:front?.2:0,shFrom:.5})+circ(h[0],h[1],5.8,front?K.fur:'#6e4a35')};
+ b=arm(-1,A[0],false)+b;
+ b+=path('M8 -102 Q36 -100 40 -70 Q42 -40 20 -26 Q2 -18 -10 -30 Q-20 -50 -12 -80 Q-4 -100 8 -102Z',K.face);
+ b+=path('M8 -102 Q36 -100 40 -70 Q42 -40 20 -26 Q30 -50 28 -72 Q24 -94 8 -102Z',K.faceD,' opacity=".55"');
+ /* snout pointing right, nose, ear */
+ b+=path('M30 -88 Q46 -88 54 -80 Q56 -74 50 -72 Q40 -70 30 -74Z',K.face)+ell(54,-79,4.2,3.6,K.nose);
+ b+=circ(10,-104,6.4,K.faceD)+circ(10,-104,3.2,'#e9a6a0');
+ /* face */
+ const ex=30+(look[0]||0)*1.4,ey=-90+(look[1]||0)*1.4;
+ if(mood==='calm')b+=line(`M${ex-5} ${ey} Q${ex} ${ey-4} ${ex+5} ${ey}`,K.ink,2.4);
+ else b+=ell(ex,ey,4.4,5,K.ink)+circ(ex+1.4,ey-1.8,1.5,'#fff');
+ const br={sad:`M${ex-7} ${ey-8} L${ex+4} ${ey-11}`,pout:`M${ex-7} ${ey-12} L${ex+5} ${ey-8}`,worried:`M${ex-6} ${ey-9} L${ex+4} ${ey-11}`}[mood];
+ if(br)b+=line(br,K.ink,2.2);
+ const M={happy:'M36 -76 Q41 -71 46 -75',big:'M35 -77 Q41 -66 47 -76Z',sad:'M36 -72 Q41 -76 46 -72',pout:'M37 -73 Q41 -76 45 -73',neutral:'M37 -74 L45 -74',calm:'M37 -75 Q41 -72 45 -75',o:''};
+ b+=mood==='o'?ell(41,-73,2.6,3.4,'#6b231f'):mood==='big'?path(M.big,'#6b231f'):line(M[mood]||M.happy,K.ink,2);
+ b+=ell(26,-79,4.6,3,'#ff7f6e',' opacity=".35"');
+ /* the pink flower in her spines */
+ let fl='';for(let k=0;k<5;k++){const a=rad(k*72-90);fl+=ell(Math.cos(a)*6.5,Math.sin(a)*6.5,5.2,4,K.flower,` transform="rotate(${k*72} ${f1(Math.cos(a)*6.5)} ${f1(Math.sin(a)*6.5)})"`)}
+ b+=`<g transform="translate(-24 -110) rotate(-14)">${fl}${circ(0,0,4,K.heart)}</g>`;
+ b+=arm(1,A[1],true);
+ if(tears)b+=`<g class="tear"><path d="M${ex+2} ${ey+6} q-3 6 0 9 q3 -3 0 -9Z" fill="#8fd3ff"/></g><g class="tear" style="animation-delay:1.1s"><path d="M${ex+5} ${ey+5} q-3 6 0 9 q3 -3 0 -9Z" fill="#8fd3ff"/></g>`;
+ b+=hold;
+ g+=`<g transform="translate(0 ${oy})">${b}</g>`;
+ let out=`<g ${at(x,y,s,flip,rot)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
+ if(shiver)out+=`<g ${at(x,y,s,flip)} pointer-events="none"><g class="wob">${line('M-58 -96 q-6 6 0 12 q6 6 0 12 M-64 -56 q-6 6 0 12 q6 6 0 12 M64 -40 q6 6 0 12 q-6 6 0 12','#cfe3ff',2.6,' opacity=".8"')}</g></g>`;
+ return out}
 
 /* ---------- Burung Hantu: a buffy fish owl (beluk ketupa) who keeps a notebook ---------- */
 const OW={body:'#b07f4b',dark:'#6d4626',light:'#d9b583',face:'#ecd5a8',brow:'#f6ead0',eye:'#f6c21c',ink:'#1d140f',bill:'#3b3a40',leg:'#c8b689',bar:'#e2c58a'};

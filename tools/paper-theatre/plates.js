@@ -58,6 +58,7 @@ const isLive = el => cls(el).some(c => LIVE.has(c)) || (el.id && el.tagName !== 
   || el.tagName === 'text' || /url\(#grain\)/.test(el.getAttribute('fill') || '') || el.tagName === 'image';
 const f1 = n => Math.round(n * 10) / 10;
 const isSprite = el => el.hasAttribute('data-w') && /url\(#(chr|silh)/.test(el.getAttribute('filter') || '');
+const hasLiveAncestor = (x, top) => { for (let p = x.parentElement; p && p !== top; p = p.parentElement) if (isLive(p)) return true; return false; };
 const hasInside = (el, f) => [...el.querySelectorAll('*')].some(f);
 const shallow = el => { const c = el.cloneNode(false); return c; };
 const wrap = (chain, inner, stripFilter) => chain.reduceRight((acc, w) => {
@@ -76,22 +77,28 @@ const K = WIDTH / 800;
 async function bake(defs, body, file, full) {
   const r = new Resvg(svgDoc(defs, body), { fitTo: { mode: 'width', value: WIDTH }, font: { loadSystemFonts: false } });
   let box = { x: 0, y: 0, w: 800, h: 500 };
-  if (!full) {
-    const b = r.getBBox(); if (!b) return null;
-    const pad = 24;                                       // room for the paper shadow and glow round the edges
-    const x0 = Math.max(0, Math.floor(b.x - pad)), y0 = Math.max(0, Math.floor(b.y - pad));
-    const x1 = Math.min(800, Math.ceil(b.x + b.width + pad)), y1 = Math.min(500, Math.ceil(b.y + b.height + pad));
-    if (x1 <= x0 || y1 <= y0) return null;
-    box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  }
   const png = r.render().asPng();
   let img = sharp(png);
-  if (!full) img = img.extract({ left: Math.round(box.x * K), top: Math.round(box.y * K), width: Math.round(box.w * K), height: Math.round(box.h * K) });
+  if (!full) {
+    // Crop to what was actually drawn (alpha > 0), so soft glows that reach past the shapes' box are kept.
+    const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
+    for (let y = 0; y < info.height; y++) {
+      const row = y * info.width * 4;
+      for (let x = 0; x < info.width; x++) if (data[row + x * 4 + 3] > 1) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 < 0) return null;
+    const bx0 = Math.max(0, Math.floor(x0 / K) - 1), by0 = Math.max(0, Math.floor(y0 / K) - 1);
+    const bx1 = Math.min(800, Math.ceil((x1 + 1) / K) + 1), by1 = Math.min(500, Math.ceil((y1 + 1) / K) + 1);
+    box = { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 };
+    img = img.extract({ left: Math.round(box.x * K), top: Math.round(box.y * K), width: Math.min(info.width - Math.round(box.x * K), Math.round(box.w * K)), height: Math.min(info.height - Math.round(box.y * K), Math.round(box.h * K)) });
+  }
   const buf = await img.webp({ quality: QUALITY, alphaQuality: 90, effort: 6, smartSubsample: true }).toBuffer();
   // a short content hash in the name, so a changed picture never comes stale out of a cache
   const name = file.replace(/\.webp$/, `-${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8)}.webp`);
   fs.writeFileSync(path.join(outImg, name), buf);
-  return { box, bytes: buf.length, name };
+  const sb = full ? null : r.getBBox();
+  return { box, bytes: buf.length, name, shape: sb && { x: sb.x, y: sb.y, w: sb.width, h: sb.height } };
 }
 const imageTag = (file, b) => `<image data-src="${urlOf(file)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none"/>`;
 
@@ -107,6 +114,14 @@ async function page(i) {
       if (isHoist(el)) { hoisted.push(wrap(chain, el.outerHTML, true)); continue; }
       if (isLive(el)) { flush(); items.push({ t: 'live', body: wrap(chain, el.outerHTML, true) }); continue; }
       if (isSprite(el) && !hasInside(el, isLive)) { flush(); items.push({ t: 'sprite', w: el.getAttribute('data-w'), body: wrap(chain, el.outerHTML) }); continue; }
+      if (isSprite(el)) {
+        // A character with a moving part inside (a beating heart): bake the character whole without it, so its
+        // filter sees one shape, and put the moving part on top. Draw such parts last in the character.
+        const copy = el.cloneNode(true); copy.querySelectorAll('*').forEach(x => { if (isLive(x) && !hasLiveAncestor(x, copy)) x.remove(); });
+        flush(); items.push({ t: 'sprite', w: el.getAttribute('data-w'), body: wrap(chain, copy.outerHTML) });
+        for (const x of [...el.querySelectorAll('*')].filter(x => isLive(x) && !hasLiveAncestor(x, el))) items.push({ t: 'live', body: wrap(chain.concat(ancestors(x, el)), x.outerHTML, true) });
+        continue;
+      }
       if (hasInside(el, x => isLive(x) || isSprite(x) || isHoist(x))) { walk(el, chain.concat(el)); continue; }
       pending.push(wrap(chain, el.outerHTML));
       // a still thing with a tap label gets an invisible box on top, so a tap still names it
@@ -132,7 +147,7 @@ async function page(i) {
       first = false;
       if (!r) { n--; continue; }
       bytes += r.bytes;
-      out += it.t === 'sprite' ? `<g data-w="${it.w}">${imageTag(r.name, r.box)}</g>` : imageTag(r.name, r.box);
+      out += it.t === 'sprite' ? `<g data-w="${it.w}">${imageTag(r.name, r.box).replace('<image ', '<image pointer-events="none" ')}${r.shape ? `<rect x="${f1(r.shape.x)}" y="${f1(r.shape.y)}" width="${f1(r.shape.w)}" height="${f1(r.shape.h)}" fill="#000" opacity="0"/>` : ''}</g>` : imageTag(r.name, r.box);
     } else out += it.body;
   }
   if (hoisted.length) { const k = out.lastIndexOf('<image '), e = k < 0 ? out.length : out.indexOf('>', k) + 1; out = out.slice(0, e) + hoisted.join('') + out.slice(e); }
