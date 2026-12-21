@@ -9,7 +9,7 @@ The book stays one self-contained HTML file. These files are the editable source
 | File | What is in it |
 |---|---|
 | `kit.js` | Shared `<defs>`: layer shadows and back-glow (`lay1-3`, firelit `layF1-3`), character lighting (`chrNight`, `chrCaveL/R`, `chrFireL/R`, `chrDuskR`, `silh`), glows; paper grain (made on a canvas at start-up); shape helpers (`smooth`, `spline`, `tube`, `piece`); sky, stars, *truntum* stars, crescent moon with earthshine, ridges, grass. |
-| `chars.js` | The cast as jointed paper puppets: `tika`, `kancil`, `owl`, `naga` (body, coil, head, shadow), `kukang`, `katak`, `landak`, `lala` (the hedgehog of *Batu Bersinar*), `murid` (Nara and Sari of *Biru Langit*, in SD uniform). Options for pose, mood, gaze. Also `tinted()`/`flat()` for things that move (below). |
+| `chars.js` | The cast as jointed paper puppets: `tika`, `kancil`, `owl`, `naga` (body, coil, head, shadow), `kukang`, `katak`, `landak`, `lala` (the hedgehog of *Batu Bersinar*), `murid` (Nara and Sari of *Biru Langit*, in SD uniform), `anak` (Kiki, Ibu, the friend, the big kid and the little one of *Giliran Kiki*). Options for pose, mood, gaze. Also `tinted()`/`flat()` for things that move (below). |
 | `scene.js` | Scenery: night sky, *beringin*, cave hill, campfire, ferns, rocks, *mega mendung* clouds, kampung house, banana plant, puddle, the owl's notebook and moon-phase drawings. |
 | `<book-id>.js` | That book's pages: `S[0]` (cover) … `S[n]`, one function per page returning SVG for an 800×500 view box. |
 | `build.py` | Puts kit + pages into the book's HTML (between the `drawing helpers` and `story` markers). Safe to run again. |

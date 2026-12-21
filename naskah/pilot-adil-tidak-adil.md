@@ -73,3 +73,13 @@ Illustration and interaction details live in giliran-kiki.html.
 - Pernahkah kamu mengalami hal yang tidak adil? Apa yang kamu rasakan?
 - Apa yang bisa kamu ubah? Apa yang tidak bisa?
 - (B2) Menurutmu, apakah Dimas salah? Kenapa?
+
+## Art (paper-theatre redraw of *Giliran Kiki*, 2026-12-22)
+
+The pictures use the same paper-theatre kit and cast rules as the other redrawn books (`tools/paper-theatre/`, pages in `giliran-kiki.js`).
+
+- **The cast** is `anak({who})` in `chars.js`: Kiki (red T-shirt, long hair with a yellow clip), Ibu (teal dress, hair in a bun; a grown-up, so longer legs and arms and a smaller head), the friend (blue), the big kid (purple, a head taller than Kiki) and the little one (yellow, pigtails). Same build as Nara and Sari: one-piece arms with round hands, the same face. Sizes come from the cast lineup.
+- **The playground** is the same on every page: sun, paper clouds, green hills, white fence, two trees and the red swing set. The swing rocks in the browser (SMIL), and the rider sits on the seat holding the ropes.
+- **Story beats kept from the first version:** the storm cloud over Kiki's head grows and shrinks with her anger (p.5-8), the big kid dashes in (p.4), the sandcastle builds up with each tap (p.9). Ibu now stands by the bench on p.1.
+- The site uses baked WebP pictures (`site/gambar/giliran-kiki/`, about 0.8 MB, loaded page by page). The swing and its rider stay drawn in the browser so they can rock. Print from a vector build.
+
