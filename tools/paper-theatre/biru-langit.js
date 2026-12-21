@@ -76,7 +76,7 @@ const L1=c=>`<g filter="url(#lay1)">${c}</g>`;
 /* the table: the stage front. Top at y=372, front panel to the bottom. */
 const table=(x0=70,x1=730)=>`<g data-w="meja">${piece(`M${x0+50} 372 L${x1-50} 372 L${x1} 432 L${x0} 432Z`,'url(#gWood)',.25)}${path(`M${x0} 432 L${x1} 432 L${x1} 500 L${x0} 500Z`,'#a8703f')}${path(`M${x0} 432 L${x1} 432 L${x1} 438 L${x0} 438Z`,'#8f5c31')}${line(`M${x0+90} 392 L${x1-90} 392`,'#e6b47c',1.6,' opacity=".6"')}</g>`;
 /* seated pupils: their legs are under the table */
-const atTable=(who,x,o={})=>murid(Object.assign({who,x,y:440,s:1.75,legs:'sit'},o));
+const atTable=(who,x,o={})=>murid(Object.assign({who,x,y:425,s:1.75,legs:'sit'},o));
 
 /* small helpers for hands and pictures on paper */
 const handAt=(x,y,ang,who,side=1)=>{const K=MURID[who];return mitten(x,y,ang,side,K.skin,K.skinD)};
@@ -92,20 +92,20 @@ const skyArt=(w,h,cls)=>{const c=n=>cls?` class="k${n}" opacity="0"`:'';
   `<circle${c(3)} cx="${w*.86}" cy="${h*.3}" r="${h*.17}" fill="#ffd23f"/>`+
   `<path${c(4)} d="M${w*.45} ${h*.26} q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#2b2b33" stroke-width="2.4" stroke-linecap="round"/>`};
 const seaArt=(w=150)=>waves(3,w);
+const inHand=(top=true,l=15)=>crayon(10,-70,28,l,SKY,top?'tip':'break');
 const SHELF_SARI=o=>sari(Object.assign({x:706,y:404,s:1.12,turn:1,look:[1,-.6],mood:'happy',arms:'reach'},o));
 
 /* 0. Cover: Nara and Sari draw one big sky together with the two short blue crayons. */
 S[0]=()=>{let s=room({noShelf:true});
- s+=atTable('nara',290,{arms:'lap',mood:'big',turn:.5,look:[1,1]})+atTable('sari',510,{arms:'lap',mood:'big',turn:-.5,look:[-1,1],flip:true});
+ s+=atTable('nara',300,{arms:'table',mood:'big',turn:.5,look:[1,1],hold:inHand(true)})+atTable('sari',500,{arms:'table',mood:'big',turn:-.5,look:[-1,1],flip:true,hold:inHand(false)});
  s+=table();
- s+=paper(240,380,320,46,skyArt(320,46));
- s+=reachArm('nara',[318,372],[356,404],1,half(362,404,36,true))+reachArm('sari',[482,372],[444,404],-1,half(438,404,-36,false));
+ s+=paper(250,376,300,46,skyArt(300,46));
  return s+grain(.7)};
 
 /* 1. Sari opens her new box; Nara looks. Tap the box: "krayon". */
 S[1]=()=>{let s=room();
  s+=atTable('nara',270,{mood:'o',turn:.6,look:[1,.8],arms:'lap'})+atTable('sari',520,{mood:'big',arms:'lap',turn:-.3,look:[-1,.8]});
- s+=table()+box(410,414,1.05,'full')+reachArm('sari',[506,372],[484,404],-1);
+ s+=table()+box(420,414,1.05,'full');
  return s+grain(.7)};
 
 /* 2. Close-up of the box, twelve colours; the sky blue is a bit taller and sparkles. Sari points at it. */
@@ -118,10 +118,9 @@ S[2]=()=>{let s=`<rect width="800" height="500" fill="url(#gWood)"/>`+path('M0 0
 /* 3. Nara draws the sea with the blue crayon; Sari is at the bookshelf. Tap: waves (#sea .sw1-3). */
 S[3]=()=>{let s=room();
  s+=SHELF_SARI();
- s+=atTable('nara',290,{arms:'lap',mood:'happy',look:[.6,1.2],turn:.3});
+ s+=atTable('nara',290,{arms:'table',mood:'happy',look:[.6,1.2],turn:.3,hold:crayon(10,-70,28,26,SKY,'tip')});
  s+=table(40,600);
- s+=paper(300,382,180,46,waves(3,150,'sw'),'sea');
- s+=reachArm('nara',[316,372],[352,406],1,crayon(358,404,30,30,SKY,'tip'));
+ s+=paper(250,376,180,46,waves(3,150,'sw'),'sea');
  return s+grain(.7)};
 
 /* 4. Close-up of Nara's hand: the crayon snaps in two. "Krek!" */
@@ -204,16 +203,15 @@ S[13]=()=>{let s=room();
 
 /* 14. They draw a sky together. Tap adds to the sky (#sky .k1-.k4). */
 S[14]=()=>{let s=room({noShelf:true});
- s+=atTable('nara',250,{arms:'lap',mood:'big',turn:.4,look:[1,1]})+atTable('sari',550,{arms:'lap',mood:'big',turn:-.4,look:[-1,1],flip:true});
+ s+=atTable('nara',300,{arms:'table',mood:'big',turn:.4,look:[1,1],hold:inHand(true)})+atTable('sari',500,{arms:'table',mood:'big',turn:-.4,look:[-1,1],flip:true,hold:inHand(false)});
  s+=table();
- s+=paper(260,378,280,50,skyArt(280,50,true),'sky');
- s+=reachArm('nara',[278,372],[322,404],1,half(328,404,36,true))+reachArm('sari',[522,372],[478,404],-1,half(472,404,-36,false));
+ s+=paper(260,376,280,50,skyArt(280,50,true),'sky');
  return s+grain(.7)};
 
 /* 15. The next day (Selasa): Sari holds the box out to Nara; the two halves sit in the gap. */
 S[15]=()=>{let s=room({day:'Selasa'});
  s+=atTable('nara',270,{mood:'big',arms:'lap',turn:.5,look:[1,.6]})+atTable('sari',510,{mood:'happy',arms:'lap',turn:-.4,look:[-1,.4]});
- s+=table()+box(400,414,1.05,'halves')+reachArm('sari',[496,372],[474,404],-1);
+ s+=table()+box(400,414,1.05,'halves');
  return s+grain(.7)};
 
 /* end. The finished sky drawing taped to the wall. */
