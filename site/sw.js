@@ -1,6 +1,6 @@
 /* Rak cerita service worker: makes the app installable and readable offline.
    When you add a book, add its page to PAGES and bump VERSION. */
-const VERSION = 'v10';
+const VERSION = 'v11';
 const CACHE = 'rak-cerita-' + VERSION;
 const FONTS = 'rak-cerita-fonts';
 const PAGES = [
@@ -22,7 +22,8 @@ const ASSETS = [
   'icons/apple-touch-icon.png',
   'apple-touch-icon.png',
   'sampul/ke-mana-bulan-pergi.webp',
-  'sampul/batu-bersinar.webp'
+  'sampul/batu-bersinar.webp',
+  'sampul/biru-langit.webp'
 ];
 
 self.addEventListener('install', e => {

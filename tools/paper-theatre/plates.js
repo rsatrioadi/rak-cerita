@@ -122,7 +122,20 @@ async function page(i) {
         for (const x of [...el.querySelectorAll('*')].filter(x => isLive(x) && !hasLiveAncestor(x, el))) items.push({ t: 'live', body: wrap(chain.concat(ancestors(x, el)), x.outerHTML, true) });
         continue;
       }
+      if (el.hasAttribute('filter') && hasInside(el, isLive) && !hasInside(el, x => isSprite(x) || isHoist(x))) {
+        // A filtered layer (paper shadow) with text or a moving part inside: bake the layer whole without
+        // those parts, so it casts one shadow as in the browser, and put the parts on top.
+        const copy = el.cloneNode(true); copy.querySelectorAll('*').forEach(x => { if (isLive(x) && !hasLiveAncestor(x, copy)) x.remove(); });
+        still(copy, chain);
+        flush();
+        for (const x of [...el.querySelectorAll('*')].filter(x => isLive(x) && !hasLiveAncestor(x, el))) items.push({ t: 'live', body: wrap(chain.concat(ancestors(x, el)), x.outerHTML, true) });
+        continue;
+      }
       if (hasInside(el, x => isLive(x) || isSprite(x) || isHoist(x))) { walk(el, chain.concat(el)); continue; }
+      still(el, chain);
+    }
+  };
+  const still = (el, chain) => {
       pending.push(wrap(chain, el.outerHTML));
       // a still thing with a tap label gets an invisible box on top, so a tap still names it
       for (const t of [el, ...el.querySelectorAll('[data-w]')].filter(x => x.hasAttribute('data-w'))) {
@@ -130,7 +143,6 @@ async function page(i) {
         const b = r.getBBox(); if (!b || b.width * b.height > 800 * 500 * .6) continue;   // skip big scenery
         items.push({ t: 'hit', body: `<rect data-w="${t.getAttribute('data-w')}" x="${f1(b.x)}" y="${f1(b.y)}" width="${f1(b.width)}" height="${f1(b.height)}" fill="#000" opacity="0"/>` });
       }
-    }
   };
   walk(root, []);
   flush();
