@@ -244,13 +244,13 @@ function nagaBody(P,o={}){const {wmax=30,wtail=3,segs=[{a:0,b:1}],side=1,pat=tru
   if(fins){let fd='';for(let i=a+4;i<b-2;i+=6){const [tx,ty]=nrm(i),[cx,cy]=C[i],r=Wa[i]*sd,bx=cx-ty*r*.8,by=cy+tx*r*.8,h=(Wa[i]*.7+5)*sd,ww=Wa[i]*.5+2;
     fd+=`M${pt(bx-tx*ww,by-ty*ww)}Q${pt(bx-ty*h*1.15-tx*ww*.2,by+tx*h*1.15-ty*ww*.2)} ${pt(bx-ty*h+tx*ww*.9,by+tx*h+ty*ww*.9)}Q${pt(bx-ty*h*.3+tx*ww*.4,by+tx*h*.3+ty*ww*.4)} ${pt(bx+tx*ww,by+ty*ww)}Z`}
    if(fd)s+=piece(fd,F.fin,.25)}
-  const T=tube(Cs,Ws,a===0,b===n-1);
+  const T=tube(Cs,Ws,a===0||!!sg.capS,b===n-1);
   const tone=sg.tone==='dark2'?F.dark2:sg.tone||F.body;
   s+=sg.shadow===false?path(T.d,tone):piece(T.d,tone,.3,2.2,2.8);
   /* a lighter stripe where the light catches the back */
-  s+=path(tube(Cs.map((p,i)=>{const [tx,ty]=nrm(a+i);const r=Ws[i]*.6*sd;return [p[0]-ty*r,p[1]+tx*r]}),Ws.map(r=>r*.2),a===0,b===n-1).d,F.light,' opacity=".5"');
+  s+=path(tube(Cs.map((p,i)=>{const [tx,ty]=nrm(a+i);const r=Ws[i]*.6*sd;return [p[0]-ty*r,p[1]+tx*r]}),Ws.map(r=>r*.2),a===0||!!sg.capS,b===n-1).d,F.light,' opacity=".5"');
   /* belly band on the other edge, with scale lines */
-  if(belly){const bw=sg.bw||.4;s+=path(tube(Cs.map((p,i)=>{const [tx,ty]=nrm(a+i);const r=Ws[i]*(1-bw*1.1)*sd;return [p[0]+ty*r,p[1]-tx*r]}),Ws.map(r=>r*bw),a===0,b===n-1).d,F.belly);
+  if(belly){const bw=sg.bw||.4;s+=path(tube(Cs.map((p,i)=>{const [tx,ty]=nrm(a+i);const r=Ws[i]*(1-bw*1.1)*sd;return [p[0]+ty*r,p[1]-tx*r]}),Ws.map(r=>r*bw),a===0||!!sg.capS,b===n-1).d,F.belly);
    let sc='';for(let i=a+3;i<b-1;i+=4){const [tx,ty]=nrm(i),[cx,cy]=C[i],r=Wa[i]*sd;
     sc+=`M${pt(cx+ty*r*.14,cy-tx*r*.14)}Q${pt(cx+ty*r*.5+tx*Wa[i]*.25,cy-tx*r*.5+ty*Wa[i]*.25)} ${pt(cx+ty*r*.92,cy-tx*r*.92)}`}
    if(sc)s+=line(sc,K.bellyD,1.8)}
@@ -278,7 +278,7 @@ function coil(cx,rings,a0,turns,neck,dir=1,neckSide=1){
  const segs=[];
  for(const r of runs)if(r.t==='b')segs.push({a:r.a/(N-1),b:Math.min(1,(r.b+1)/(N-1)),side:outer(r),fins:true,belly:false,joint:false,tone:'dark2',pat:false});
  for(const r of runs.slice().reverse())if(r.t==='f')segs.push({a:Math.max(0,(r.a-1)/(N-1)),b:Math.min(1,(r.b+1)/(N-1)),side:-outer(r),fins:false,belly:true,joint:false,shadow:false});
- segs.push({a:(C.length-3)/(N-1),b:1,side:neckSide,fins:true,belly:true,joint:false,shadow:false,bw:.3});
+ segs.push({a:(C.length-9)/(N-1),b:1,side:neckSide,fins:true,belly:true,joint:false,shadow:false,bw:.3,capS:true});
  return {P:all,segs};
 }
 /* head: faces right (flip for left); mood changes eyes, brows and mouth */
@@ -307,9 +307,26 @@ function nagaHead(o={}){const {mood='happy',look=[0,0],blink=false}=o;const K=NG
  h+=mood==='joy'?path(M.joy,'#6b231f'):line(M[mood]||M.happy,K.ink,2.6);
  h+=ell(0,4,7,4.4,'#ff8f8f',' opacity=".35"');
  return h}
+/* The naga's neck must run into its head. NAGA_NAPE is where the neck enters (the back of the jaw) in the
+   head's own coordinates (head facing right); nagaNape() gives that point on the page for a head placed with
+   translate(hx hy) rotate(hrot) scale(hs), flipped if hflip. nagaJoin() carries a body's centre line on to it,
+   leaving the old end along its own direction, so neck and head are one piece. */
+const NAGA_NAPE=[-8,6];
+function nagaNape(hx,hy,hrot=0,hs=1,hflip=false){const lx=NAGA_NAPE[0]*(hflip?-hs:hs),ly=NAGA_NAPE[1]*hs,c=Math.cos(rad(hrot)),sn=Math.sin(rad(hrot));
+ return [hx+lx*c-ly*sn,hy+lx*sn+ly*c]}
+function nagaJoin(P,to,dense=false,segs=null){const n=P.length,L=P[n-1],Q=P[n-2],d=Math.hypot(to[0]-L[0],to[1]-L[1]);
+ if(d<2)return {P,segs};
+ if(!dense)return {P:P.concat([to]),segs};
+ const m=Math.hypot(L[0]-Q[0],L[1]-Q[1])||1,c=[L[0]+(L[0]-Q[0])/m*d*.5,L[1]+(L[1]-Q[1])/m*d*.5],k=Math.max(2,Math.round(d/5)),add=[];
+ for(let i=1;i<=k;i++){const t=i/k,u=1-t;add.push([u*u*L[0]+2*u*t*c[0]+t*t*to[0],u*u*L[1]+2*u*t*c[1]+t*t*to[1]])}
+ const P2=P.concat(add),f=(n-1)/(P2.length-1);
+ return {P:P2,segs:segs&&segs.map(g=>Object.assign({},g,{a:g.a*f,b:g.b>=1?1:g.b*f}))}}
 function naga(o={}){
  /* P = body centre line (tail tip first), head at (hx,hy) facing right unless hflip */
- const {x=0,y=0,s=1,flip=false,P,hx,hy,hrot=0,hs=1,hflip=false,mood='happy',look=[0,0],w='Naga',cls='',hcls='',fx='chr',wmax=30,segs,side=1,tailTip=true,front='',dense=false,id='',fills,noHead=false}=o;
+ let {x=0,y=0,s=1,flip=false,P,hx,hy,hrot=0,hs=1,hflip=false,mood='happy',look=[0,0],w='Naga',cls='',hcls='',fx='chr',wmax=30,segs,side=1,tailTip=true,front='',dense=false,id='',fills,noHead=false,nape=null}=o;
+ /* run the neck into the head (or to a nape given for a head drawn elsewhere) */
+ const to=nape||(noHead?null:nagaNape(hx,hy,hrot,hs,hflip));
+ if(to){const j=nagaJoin(P,to,dense,segs);P=j.P;if(segs)segs=j.segs}
  const K=NG;let g='';
  const body=nagaBody(P,{wmax,segs,side,dense,fills});
  /* the tail ends in a leafy flourish */

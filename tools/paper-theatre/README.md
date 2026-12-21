@@ -34,7 +34,7 @@ Drawing every page's SVG at start-up, with all its soft shadows, made the pilot 
 SVG built in the browser). `plates.js` runs the same drawings once, at build time, and splits each page into
 layers, keeping the drawing order:
 
-- still scenery becomes a WebP plate (`site/gambar/<id>/p<page>-<n>.webp`; later plates are cropped and transparent);
+- still scenery becomes a WebP plate (`site/gambar/<id>/p<page>-<n>-<hash>.webp`, the hash so a changed picture is never served stale from a cache; later plates are cropped and transparent);
 - each character lit with a character filter (`chr…`, `silh`) becomes its own transparent WebP sprite, inside
   a `<g data-w>` group, so a tap still names it and it still pops;
 - anything that moves for the story or that the page script changes (classes animated under `.on`, elements
@@ -59,6 +59,12 @@ python3 build.py ../../site/cerita/<id>.html <id>.js /tmp/<id>.html && node ../p
 edge across a joint, and the joint is covered by the parent's colour. `limb()` draws an arm or leg as one smooth
 tube through shoulder, elbow and wrist; only the part past the elbow casts a shadow. Tika has a neck and mitten
 hands (`mitten()`); Kancil has a neck and haunches, and its forelegs end in a hoof cut from the same tube.
+
+**The naga in one piece.** `naga()` carries the body's centre line on into the head (`nagaJoin()` to the
+nape that `nagaNape()` works out from the head's placement), so the neck always runs into the head; a head
+drawn elsewhere (for example one that nods) passes `nape:` instead. In a `coil()`, the neck starts inside the
+top coil with a rounded end. End a coil where it already heads towards the head, or the neck folds back on
+itself (see page 10).
 
 **One size lineup.** `CAST` in `chars.js` fixes each character's size relative to Tika (Kancil 0.72 of her
 height, owl 0.5, slow loris 0.4, porcupine 0.22, frog 0.2). A page's `s` is only the camera scale: characters
