@@ -218,17 +218,17 @@ function tikus(o){
 }
 function kodok(o){
  const {x=0,y=0,s=1,flip=false,mood='happy',arms='down',id='',cls=''}=o;
- const G='#6cbf5a',L='#d4ecb0';
+ const G='#2aa6b8',L='#dff5f2',O='stroke="#17606b" stroke-width="2.5"';
  const A={down:'M-24 -44 q-12 12 -10 26 M24 -44 q12 12 10 26',eyes:'M-24 -44 q-22 -16 6 -36 M24 -44 q22 -16 -6 -36',up:'M-24 -44 q-16 -14 -22 -38 M24 -44 q16 -14 22 -38',point:'M-24 -44 q-12 12 -10 26 M24 -44 q20 -4 38 -12'}[arms];
  let g=`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})"><g ${id?`id="${id}"`:''} ${cls?`class="${cls}"`:''} data-w="Kodok"><ellipse cx="0" cy="0" rx="34" ry="6" fill="#000" opacity=".15"/>`;
- g+=`<ellipse cx="-16" cy="-4" rx="16" ry="6" fill="${G}"/><ellipse cx="16" cy="-4" rx="16" ry="6" fill="${G}"/><ellipse cx="0" cy="-36" rx="32" ry="34" fill="${G}"/><ellipse cx="0" cy="-30" rx="21" ry="22" fill="${L}"/>`;
- g+=`<circle cx="-16" cy="-78" r="14" fill="${G}"/><circle cx="16" cy="-78" r="14" fill="${G}"/><ellipse cx="0" cy="-62" rx="30" ry="18" fill="${G}"/>`;
+ g+=`<ellipse cx="-16" cy="-4" rx="16" ry="6" fill="${G}" ${O}/><ellipse cx="16" cy="-4" rx="16" ry="6" fill="${G}" ${O}/><ellipse cx="0" cy="-36" rx="32" ry="34" fill="${G}" ${O}/><ellipse cx="0" cy="-30" rx="21" ry="22" fill="${L}"/>`;
+ g+=`<circle cx="-16" cy="-78" r="14" fill="${G}" ${O}/><circle cx="16" cy="-78" r="14" fill="${G}" ${O}/><ellipse cx="0" cy="-62" rx="30" ry="18" fill="${G}" ${O}/>`;
  if(arms==='eyes')g+=`<path d="M-21 -78 q5 4 10 0 M11 -78 q5 4 10 0" fill="none" stroke="${INK}" stroke-width="2.6"/>`;
  else if(mood==='grin'||mood==='laugh')g+=`<circle cx="-16" cy="-79" r="8.5" fill="#fff"/><circle cx="16" cy="-79" r="8.5" fill="#fff"/><path d="M-21 -78 q5 -6 10 0 M11 -78 q5 -6 10 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
  else g+=`<circle cx="-16" cy="-79" r="8.5" fill="#fff"/><circle cx="16" cy="-79" r="8.5" fill="#fff"/><circle cx="-14" cy="-78" r="4.4" fill="${INK}"/><circle cx="18" cy="-78" r="4.4" fill="${INK}"/>`;
  g+=mood==='laugh'||mood==='big'?`<path d="M-16 -60 Q0 -42 16 -60Z" fill="#7a2a2a"/>`:mood==='o'?`<ellipse cx="0" cy="-56" rx="6" ry="7" fill="#7a2a2a"/>`:`<path d="M-18 -60 Q0 -48 18 -60" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
  g+=`<circle cx="-22" cy="-58" r="5" fill="#ff8a8a" opacity=".4"/><circle cx="22" cy="-58" r="5" fill="#ff8a8a" opacity=".4"/>`;
- g+=`<path d="${A}" fill="none" stroke="${G}" stroke-width="9" stroke-linecap="round"/>`;if(arms==='eyes')g+=`<ellipse cx="-16" cy="-80" rx="11" ry="8" fill="#5aae4a"/><ellipse cx="16" cy="-80" rx="11" ry="8" fill="#5aae4a"/>`;
+ g+=`<path d="${A}" fill="none" stroke="${G}" stroke-width="9" stroke-linecap="round"/>`;if(arms==='eyes')g+=`<ellipse cx="-16" cy="-80" rx="11" ry="8" fill="#24909f" ${O}/><ellipse cx="16" cy="-80" rx="11" ry="8" fill="#24909f" ${O}/>`;
  return g+`</g></g>`;
 }
 /* ---------- props ---------- */
@@ -268,7 +268,7 @@ S[12]=countG;
 S[13]=()=>`${meadow()}${lubang(130,440)}${tikus({x:126,y:426,s:0.7,mood:'laugh',arms:'up'})}${kolam(640,450,130,30)}${kodok({x:640,y:452,s:0.8,mood:'laugh',arms:'up'})}${gajah({x:370,y:470,s:.95,mood:'happy',trunk:'curl',ant:true})}`;
 S[14]=()=>`${meadow()}${daun(660,456,1.2,14)}${gajah({x:380,y:470,s:1.05,mood:'o',trunk:'up',ant:true})}${batu(110,452,1.2)}${word('?',620,210,'#5b4bc4',56,'bob')}`;
 S[15]=()=>`${meadow()}${gajah({x:330,y:520,s:1.6,mood:'o',trunk:'up',ant:'ant15'})}${word('?',120,140,'#5b4bc4',60,'bob')}${word('?',190,100,'#5b4bc4',40,'bob',.4)}`;
-S[16]=()=>`${meadow()}${gajah({x:230,y:620,s:2.1,mood:'cross',trunk:'up',ant:true,noBody:true})}${word('Hihi!',150,130,'#e63946',44,'bob')}`;
+S[16]=()=>`${meadow()}${gajah({x:-10,y:840,s:3,mood:'cross',trunk:'up',ant:true})}${word('Hihi!',640,300,'#e63946',44,'bob')}`;
 S[17]=()=>`${meadow('gEve')}${tiang(660,450)}${gajah({x:420,y:462,s:1,mood:'laugh',trunk:'up',ant:true})}${kodok({x:110,y:462,s:0.8,mood:'laugh',arms:'up'})}${tikus({x:220,y:464,s:0.7,mood:'laugh',arms:'up'})}`;
 S[18]=()=>`${meadow('gEve')}${gajah({x:420,y:452,s:1,mood:'grin',ant:true})}${tiang(470,456)}`;
 
