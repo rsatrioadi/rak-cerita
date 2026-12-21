@@ -215,8 +215,9 @@ S[10]=()=>{const fx=420,fy=452;
  let s=caveBack(fx,fy,{shadow:`<g opacity=".4">${nagaShadow({x:640,y:170,s:1.7,op:.8,hump:[10,150,120,40],neck:[[40,120],[44,80],[34,40],[22,12]]})}</g>`});
  s+=rock(300,472,40,16,'#4a2c2a',5);
  const L=fireLit(fx,fy);s+=L.defs;
- const nc=coil(664,[[138,30,468],[102,25,430]],150,1.55,[[612,350],[606,308]],1,1);
- s+=naga({P:nc.P,dense:true,segs:nc.segs,noHead:true,wmax:34,fx:'chrCaveL',fills:L.fills});
+ /* the coil ends at its front left, already heading up, so the neck rises out of it in one S-curve */
+ const nc=coil(664,[[138,30,468],[102,25,430]],150,1.0,[[552,392],[570,336]],1,1);
+ s+=naga({P:nc.P,dense:true,segs:nc.segs,noHead:true,nape:nagaNape(588,280,-14,1.1,true),wmax:34,fx:'chrCaveL',fills:L.fills});
  s+=`<g transform="translate(588 280) rotate(-14) scale(-1.1 1.1)"><g data-w="Naga" class="nod">${tinted(nagaHead({mood:'happy',look:[-1,.6]}),TINT.cave)}</g></g>`;
  s+=campfire(fx,fy,.9,{r:300});
  s+=tika({x:150,y:470,s:.96,mood:'happy',turn:.5,look:[1,0],arms:'clasp',fx:'chrCaveR'});
@@ -251,6 +252,9 @@ S[12]=()=>{const N=NIGHT,fx=400,fy=420;
  s+=`<g pointer-events="none">${ell(fx,fy-20,330,200,'url(#gFireGlow)',' opacity=".7"')}</g>`;
  /* the naga, curled round the back of the fire like a sofa */
  const P=[];for(let a=28;a>=-208;a-=6){P.push([fx+Math.cos(rad(a))*292,fy+30+Math.sin(rad(a))*84])}
+ /* the head sits at the left end, turned back towards the fire: carry the neck into it */
+ const hX=fx-292*Math.cos(rad(20))-30,hY=fy+28-74*Math.sin(rad(-20))-20;
+ P.push(...nagaJoin(P,nagaNape(hX,hY,-8,1,false),true).P.slice(P.length));
  const L=fireLit(fx,fy+10,360);s+=L.defs;
  s+=`<g filter="url(#chr)" data-w="Naga">${nagaBody(P,{wtail:4,dense:true,fills:L.fills,segs:[{a:0,b:1,side:1,fins:true,belly:true,joint:false,bw:.32}],wmax:40})}</g>`;
  /* the owl on the naga's back, drawing two empty nights */

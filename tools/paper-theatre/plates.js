@@ -16,6 +16,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const { JSDOM } = require('jsdom');
 const { Resvg } = require('@resvg/resvg-js');
 const sharp = require('sharp');
+const crypto = require('crypto');
 
 const HERE = __dirname, ROOT = path.resolve(HERE, '..', '..');
 const args = process.argv.slice(2);
@@ -87,8 +88,10 @@ async function bake(defs, body, file, full) {
   let img = sharp(png);
   if (!full) img = img.extract({ left: Math.round(box.x * K), top: Math.round(box.y * K), width: Math.round(box.w * K), height: Math.round(box.h * K) });
   const buf = await img.webp({ quality: QUALITY, alphaQuality: 90, effort: 6, smartSubsample: true }).toBuffer();
-  fs.writeFileSync(path.join(outImg, file), buf);
-  return { box, bytes: buf.length };
+  // a short content hash in the name, so a changed picture never comes stale out of a cache
+  const name = file.replace(/\.webp$/, `-${crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8)}.webp`);
+  fs.writeFileSync(path.join(outImg, name), buf);
+  return { box, bytes: buf.length, name };
 }
 const imageTag = (file, b) => `<image data-src="${urlOf(file)}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" preserveAspectRatio="none"/>`;
 
@@ -129,7 +132,7 @@ async function page(i) {
       first = false;
       if (!r) { n--; continue; }
       bytes += r.bytes;
-      out += it.t === 'sprite' ? `<g data-w="${it.w}">${imageTag(file, r.box)}</g>` : imageTag(file, r.box);
+      out += it.t === 'sprite' ? `<g data-w="${it.w}">${imageTag(r.name, r.box)}</g>` : imageTag(r.name, r.box);
     } else out += it.body;
   }
   if (hoisted.length) { const k = out.lastIndexOf('<image '), e = k < 0 ? out.length : out.indexOf('>', k) + 1; out = out.slice(0, e) + hoisted.join('') + out.slice(e); }
