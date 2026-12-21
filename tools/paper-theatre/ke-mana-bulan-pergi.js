@@ -13,8 +13,8 @@ S[0]=()=>{
  s+=L3(path(hillPath(crest),N.near)+fringe(crest,5,N.near,11,8));
  const nc=coil(626,[[128,30,456],[96,24,420]],150,1.55,[[574,334],[576,296]],1,1);
  s+=naga({P:nc.P,dense:true,segs:nc.segs,hx:560,hy:268,hflip:true,hrot:-16,mood:'up',look:[-.7,-.8],wmax:31,fx:'chrNight'});
- s+=owl({x:690,y:400,s:.66,look:[-.9,-.6],fx:'chrNight'});
- s+=kancil({x:196,y:446,s:1.02,mood:'up',arms:'clasp',look:[.6,-1],fx:'chrNight'});
+ s+=owl({x:690,y:400,s:0.97,look:[-.9,-.6],fx:'chrNight'});
+ s+=kancil({x:196,y:446,s:1.14,mood:'up',arms:'clasp',look:[.6,-1],fx:'chrNight'});
  s+=tika({x:300,y:440,s:1.12,arms:'clasp',mood:'big',turn:.4,look:[.7,-1.2],tilt:7,fx:'chrNight'});
  s+=L3(banyanFrame({side:-1,x:28,base:470,reachX:300,dip:200}));
  s+=fireflies(11,8,[60,180,420,380]);
@@ -67,7 +67,7 @@ S[9]=()=>{const fx=470,fy=446;
  s+=naga({id:'ngCave',P:nc.P,dense:true,segs:nc.segs,hx:556,hy:352,hflip:true,hrot:4,hs:1.12,mood:'scared',look:[-1,.4],wmax:36,fx:'chrCaveL',fills:L.fills});
  s+=campfire(fx,fy,1,{r:330});
  /* Tika and Kancil in the mouth of the cave */
- s+=groundShadow(146,458,34)+tinted(kancil({x:150,y:458,s:.86,mood:'scared',arms:'scared',cls:'shake',fx:'',look:[1,0]}),TINT.cave);
+ s+=groundShadow(146,458,34)+tinted(kancil({x:150,y:458,s:0.91,mood:'scared',arms:'scared',cls:'shake',fx:'',look:[1,0]}),TINT.cave);
  s+=tika({x:226,y:460,s:.92,mood:'o',turn:.55,look:[1,0],arms:'clasp',fx:'chrCaveR'});
  return s+caveFront(fx,fy)+grain(.9)};
 
@@ -124,7 +124,7 @@ S[3]=()=>{const N=NIGHT;
  s+=tr+truntum(286,384,.55,-.2)+truntum(222,410,.45,-.9)+truntum(310,420,.4,-1.5);
  s+=tika({x:262,y:448,s:1.04,legs:'sila',arms:'wide',mood:'o',hairUp:.3,turn:.6,look:[1,-.2],fx:'chrNight'});
  s+=speedLines(650,350,1,4,76,3);
- s+=groundShadow(586,432,40)+tinted(kancil({x:584,y:432,s:1.12,flip:true,legs:'run',arms:'run',mood:'scared',cls:'bob',fx:''}),TINT.night);
+ s+=groundShadow(586,432,40)+tinted(kancil({x:584,y:432,s:0.98,flip:true,legs:'run',arms:'run',mood:'scared',cls:'bob',fx:''}),TINT.night);
  s+=fern(-10,520,1.1,40,N.fore,5)+fern(820,520,1,-40,N.fore,7);
  return s+grain(.9)};
 
@@ -139,13 +139,13 @@ S[4]=()=>{const N=NIGHT;
  const crest=[[-40,456],[200,446],[460,452],[700,458],[840,450]];
  s+=L3(path(hillPath(crest),N.near)+fringe(crest,13,N.near,10,8));
  s+=fireflies(23,7,[40,160,380,360]);
- s+=kukang({x:250,y:456,s:.84,mood:'scared',arms:'hug',fx:'chrNight'});
- s+=landak({x:318,y:470,s:.82,mood:'scared',raised:1,fx:'chrNight'});
- s+=katak({x:206,y:474,s:.8,mood:'scared',fx:'chrNight'});
- s+=kukang({x:392,y:466,s:.76,flip:true,mood:'scared',arms:'up',look:[1,-1],fx:'chrNight'});
- s+=katak({x:450,y:478,s:.86,flip:true,mood:'scared',arms:'up',fx:'chrNight'});
+ s+=kukang({x:250,y:456,s:0.91,mood:'scared',arms:'hug',fx:'chrNight'});
+ s+=landak({x:318,y:470,s:0.96,mood:'scared',raised:1,fx:'chrNight'});
+ s+=katak({x:206,y:474,s:0.97,mood:'scared',fx:'chrNight'});
+ s+=kukang({x:392,y:466,s:0.95,flip:true,mood:'scared',arms:'up',look:[1,-1],fx:'chrNight'});
+ s+=katak({x:450,y:478,s:0.99,flip:true,mood:'scared',arms:'up',fx:'chrNight'});
  s+=tika({x:510,y:476,s:.98,mood:'worried',turn:.3,look:[.8,-.2],arms:'clasp',fx:'chrNight'});
- s+=kancil({x:604,y:478,s:1.12,flip:true,mood:'scared',arms:[[124,138],[14,-60]],look:[.4,-.2],fx:'chrNight'});
+ s+=kancil({x:604,y:478,s:0.99,flip:true,mood:'scared',arms:[[124,138],[14,-60]],look:[.4,-.2],fx:'chrNight'});
  return s+grain(.9)};
 
 /* 5. Tika looks up: no moon. But who saw the naga take it? Nobody. A big, quiet sky. */
@@ -156,11 +156,11 @@ S[5]=()=>{const N=NIGHT;
  const crest=[[-40,446],[200,438],[420,442],[640,436],[840,444]];
  s+=L3(path(hillPath(crest),N.near)+fringe(crest,15,N.near,10,8));
  s+=tika({x:300,y:452,s:1,arms:'chin',front:'l',mood:'think',turn:.15,look:[.3,-1.4],tilt:-4,fx:'chrNight'});
- s+=kancil({x:420,y:452,s:.98,flip:true,mood:'neutral',look:[.2,.6],fx:'chrNight'});
- s+=kukang({x:500,y:450,s:.74,flip:true,mood:'neutral',arms:'hug',look:[-1,.4],fx:'chrNight'});
- s+=landak({x:572,y:452,s:.7,flip:true,mood:'neutral',fx:'chrNight'});
- s+=katak({x:640,y:456,s:.74,flip:true,mood:'neutral',fx:'chrNight'});
- s+=kukang({x:700,y:450,s:.66,flip:true,mood:'neutral',arms:'down',look:[1,.6],fx:'chrNight'});
+ s+=kancil({x:420,y:452,s:1.0,flip:true,mood:'neutral',look:[.2,.6],fx:'chrNight'});
+ s+=kukang({x:500,y:450,s:0.99,flip:true,mood:'neutral',arms:'hug',look:[-1,.4],fx:'chrNight'});
+ s+=landak({x:572,y:452,s:1.0,flip:true,mood:'neutral',fx:'chrNight'});
+ s+=katak({x:640,y:456,s:1.01,flip:true,mood:'neutral',fx:'chrNight'});
+ s+=kukang({x:700,y:450,s:0.99,flip:true,mood:'neutral',arms:'down',look:[1,.6],fx:'chrNight'});
  return s+grain(.9)};
 
 /* 6. Close up: Kancil scratches his head. He only guessed; he never saw the naga. */
@@ -171,9 +171,9 @@ S[6]=()=>{const N=NIGHT;
  s+=fireflies(29,5,[480,160,780,330]);
  s+=L3(path('M-40 520 L-40 470 Q200 452 420 466 Q620 478 840 462 L840 520Z',N.near));
  s+=tika({x:190,y:560,s:1.5,mood:'happy',turn:.45,look:[1,-.6],arms:'clasp',fx:'chrNight'});
- s+=kancil({x:470,y:552,s:2.3,mood:'shy',arms:[[10,4],[-140,189]],fx:'chrNight'});
+ s+=kancil({x:470,y:552,s:1.46,mood:'shy',arms:[[10,4],[-140,189]],fx:'chrNight'});
  s+=line('M418 214 q-8 -6 -4 -14 M404 232 q-10 -2 -10 -10 M430 196 q-2 -9 5 -13','#f3dcb6',3,' opacity=".8"');
- s+=landak({x:720,y:500,s:.9,flip:true,mood:'neutral',fx:'chrNight'});
+ s+=landak({x:720,y:500,s:1.27,flip:true,mood:'neutral',fx:'chrNight'});
  return s+grain(.9)};
 
 /* 7. The owl flies down with her notebook: every night she drew the moon, thinner and thinner, then gone */
@@ -188,9 +188,9 @@ S[7]=()=>{const N=NIGHT;
  /* a flat rock with the notebook open on it */
  s+=L2(path(rocky([[300,470],[310,430],[400,418],[520,424],[548,446],[540,474]],51,8),'#3b4660'));
  s+=buku(424,400,.56,owlPage(),'',{rot:-3});
- s+=`<g transform="translate(424 186)"><g class="bob">${owl({x:0,y:0,s:1.02,wings:'open',look:[0,.8],fx:'chrNight'})}</g></g>`;
+ s+=`<g transform="translate(424 186)"><g class="bob">${owl({x:0,y:0,s:1.0,wings:'open',look:[0,.8],fx:'chrNight'})}</g></g>`;
  s+=tika({x:176,y:476,s:1,mood:'o',turn:.5,look:[1,-1.2],tilt:-6,arms:'clasp',fx:'chrNight'});
- s+=kancil({x:666,y:476,s:1.06,flip:true,mood:'up',look:[.6,-1],arms:'clasp',fx:'chrNight'});
+ s+=kancil({x:666,y:476,s:1.0,flip:true,mood:'up',look:[.6,-1],arms:'clasp',fx:'chrNight'});
  return s+grain(.9)};
 
 /* 8. Up the hill to the naga's cave, slowly; Kancil's legs are shaking. Puppets on a lit screen. */
@@ -220,7 +220,7 @@ S[10]=()=>{const fx=420,fy=452;
  s+=`<g transform="translate(588 280) rotate(-14) scale(-1.1 1.1)"><g data-w="Naga" class="nod">${tinted(nagaHead({mood:'happy',look:[-1,.6]}),TINT.cave)}</g></g>`;
  s+=campfire(fx,fy,.9,{r:300});
  s+=tika({x:150,y:470,s:.96,mood:'happy',turn:.5,look:[1,0],arms:'clasp',fx:'chrCaveR'});
- s+=kancil({x:290,y:468,s:1.02,mood:'shy',arms:'bow',fx:'chrCaveR'});
+ s+=kancil({x:290,y:468,s:0.95,mood:'shy',arms:'bow',fx:'chrCaveR'});
  return s+caveFront(fx,fy)+grain(.9)};
 
 /* 11. So where did the moon go? Nobody knows yet. But they can wait and watch. Everyone sits on the hilltop. */
@@ -234,12 +234,12 @@ S[11]=()=>{const N=NIGHT;
  s+=fireflies(37,5,[100,300,700,420]);
  /* the naga lies along the hilltop, chin on the grass, looking up; the owl sits on its back */
  s+=naga({P:[[900,470],[846,440],[790,462],[732,436],[680,452],[650,440]],hx:622,hy:424,hflip:true,hrot:-10,hs:.9,mood:'up',look:[-.4,-1],wmax:28,fx:'chrNight'});
- s+=owl({x:762,y:420,s:.5,look:[-.4,-1],fx:'chrNight'});
- s+=katak({x:150,y:452,s:.74,mood:'neutral',fx:'chrNight'});
- s+=kukang({x:212,y:448,s:.7,mood:'neutral',arms:'hug',look:[.5,-1],fx:'chrNight'});
+ s+=owl({x:762,y:420,s:0.89,look:[-.4,-1],fx:'chrNight'});
+ s+=katak({x:150,y:452,s:1.0,mood:'neutral',fx:'chrNight'});
+ s+=kukang({x:212,y:448,s:0.99,mood:'neutral',arms:'hug',look:[.5,-1],fx:'chrNight'});
  s+=tika({x:320,y:452,s:1,legs:'sila',arms:'chin',front:'l',mood:'think',turn:.2,look:[.4,-1.4],tilt:-5,fx:'chrNight'});
- s+=kancil({x:440,y:446,s:.94,legs:'sit',mood:'up',look:[.3,-1],arms:'clasp',fx:'chrNight'});
- s+=landak({x:520,y:452,s:.62,mood:'neutral',fx:'chrNight'});
+ s+=kancil({x:440,y:446,s:0.98,legs:'sit',mood:'up',look:[.3,-1],arms:'clasp',fx:'chrNight'});
+ s+=landak({x:520,y:452,s:1.0,mood:'neutral',fx:'chrNight'});
  return s+grain(.9)};
 
 /* 12. The first night, dark. The second night, still dark. They keep waiting together, warm by the naga's fire. */
@@ -255,14 +255,14 @@ S[12]=()=>{const N=NIGHT,fx=400,fy=420;
  s+=`<g filter="url(#chr)" data-w="Naga">${nagaBody(P,{wtail:4,dense:true,fills:L.fills,segs:[{a:0,b:1,side:1,fins:true,belly:true,joint:false,bw:.32}],wmax:40})}</g>`;
  /* the owl on the naga's back, drawing two empty nights */
  const note=`<g transform="translate(0 -18)">${buku(0,0,.2,mphase(-60,-30,26,0,'#f2c443',3)+mphase(-60,40,26,0,'#f2c443',4),'',{w:'buku catatan'})}</g>`;
- s+=owl({x:410,y:318,s:.62,fx:'chrFireL',hold:note,mood:'calm'});
+ s+=owl({x:410,y:318,s:0.92,fx:'chrFireL',hold:note,mood:'calm'});
  s+=`<g transform="translate(${fx-292*Math.cos(rad(20))-30} ${fy+28-74*Math.sin(rad(-20))-20})">${`<g transform="scale(-1 1) rotate(-8)">${nagaHead({mood:'calm'})}</g>`}</g>`.replace('<g transform="scale(-1 1)','<g filter="url(#chrFireL)" data-w="Naga"><g transform="scale(1 1)')+'</g>';
  s+=campfire(fx,fy+14,.78,{r:260});
  s+=tika({x:262,y:446,s:.92,legs:'sila',arms:'sit',mood:'calm',turn:.4,look:[1,0],fx:'chrFireR'});
- s+=kukang({x:186,y:448,s:.66,mood:'calm',arms:'hug',fx:'chrFireR'});
- s+=katak({x:328,y:462,s:.6,mood:'calm',fx:'chrFireR'});
- s+=kancil({x:540,y:442,s:.9,flip:true,legs:'sit',mood:'calm',arms:'clasp',fx:'chrFireL'});
- s+=landak({x:470,y:462,s:.56,flip:true,mood:'calm',fx:'chrFireL'});
+ s+=kukang({x:186,y:448,s:0.93,mood:'calm',arms:'hug',fx:'chrFireR'});
+ s+=katak({x:328,y:462,s:0.97,mood:'calm',fx:'chrFireR'});
+ s+=kancil({x:540,y:442,s:0.91,flip:true,legs:'sit',mood:'calm',arms:'clasp',fx:'chrFireL'});
+ s+=landak({x:470,y:462,s:0.97,flip:true,mood:'calm',fx:'chrFireL'});
  return s+grain(.9)};
 
 /* 13. The third night: the owl looks up. A thin line at the edge of the sky, like a smile. The moon is back! */
@@ -277,12 +277,12 @@ S[13]=()=>{
  s+=L3(path(hillPath(top),'#15283a')+fringe(top,29,'#15283a',10,8));
  const f='chrDuskR';
  s+=naga({P:[[-60,470],[-10,452],[30,440],[60,400],[70,360]],hx:92,hy:330,hrot:-20,hs:.95,mood:'joy',look:[1,-.5],wmax:28,fx:f});
- s+=rock(168,452,54,22,'#2a2f52',7)+owl({x:166,y:404,s:.66,wings:'point',look:[1,-.4],fx:f});
- s+=kukang({x:226,y:448,s:.7,mood:'happy',arms:'up',look:[1,-1],fx:f});
+ s+=rock(168,452,54,22,'#2a2f52',7)+owl({x:166,y:404,s:0.85,wings:'point',look:[1,-.4],fx:f});
+ s+=kukang({x:226,y:448,s:0.99,mood:'happy',arms:'up',look:[1,-1],fx:f});
  s+=tika({x:310,y:452,s:1,arms:'cheer',legs:'jump',mood:'big',turn:.5,look:[1,-1],fx:f});
- s+=kancil({x:410,y:452,s:1,arms:'cheer',mood:'up',look:[1,-1],fx:f});
- s+=katak({x:480,y:458,s:.72,arms:'up',mood:'joy',fx:f});
- s+=landak({x:536,y:462,s:.6,mood:'happy',raised:.5,fx:f});
+ s+=kancil({x:410,y:452,s:1.0,arms:'cheer',mood:'up',look:[1,-1],fx:f});
+ s+=katak({x:480,y:458,s:1.02,arms:'up',mood:'joy',fx:f});
+ s+=landak({x:536,y:462,s:1.03,mood:'happy',raised:.5,fx:f});
  return s+grain(.9)};
 
 /* 14. The notebook up close: thinner, gone, then back again. Maybe the moon always does that. Kancil draws too (tap). */
@@ -296,7 +296,7 @@ S[14]=()=>{
   +scribble(26,48,[96,60],8)
   +`<g class="tapshow" id="ts14" style="opacity:0"><g transform="rotate(-9 84 44)">${mphase(84,44,24,.22,'#ff9f43',11)}</g></g>`;
  s+=buku(404,236,1.52,owlPage(),right,{rot:-1.5});
- s+=owl({x:96,y:146,s:.74,look:[1,.6],mood:'calm',fx:'chrFireL'});
+ s+=owl({x:96,y:146,s:1.03,look:[1,.6],mood:'calm',fx:'chrFireL'});
  s+=kancil({x:690,y:532,s:1.3,flip:true,arms:'hold',mood:'happy',look:[1,.4],hold:pensil(-4,-74,24,1.1),fx:'chrFireL'});
  return s+grain(.85)};
 
@@ -310,14 +310,14 @@ S[15]=()=>{const N=NIGHT;
  s+=L3(path(hillPath(top),N.near)+fringe(top,31,N.near,10,8));
  s+=genangan(420,458,150,36,homePool(150,36),{seed:17});
  const f='chrNight';
- s+=katak({x:96,y:478,s:.74,arms:'up',mood:'happy',fx:f});
- s+=kukang({x:164,y:474,s:.74,arms:'up',mood:'happy',look:[1,-.5],fx:f});
- s+=kancil({x:250,y:476,s:1,arms:'wave',mood:'happy',look:[1,-.6],fx:f});
+ s+=katak({x:96,y:478,s:1.0,arms:'up',mood:'happy',fx:f});
+ s+=kukang({x:164,y:474,s:1.0,arms:'up',mood:'happy',look:[1,-.5],fx:f});
+ s+=kancil({x:250,y:476,s:1.0,arms:'wave',mood:'happy',look:[1,-.6],fx:f});
  s+=groundShadow(420,458,46,10,.3)+`<g class="bob">${tinted(tika({x:420,y:396,s:1,legs:'jump',arms:'cheer',mood:'big',hairUp:.4,look:[0,-.2],fx:''}),TINT.night)}</g>`;
- s+=landak({x:566,y:476,s:.62,mood:'happy',flip:true,fx:f});
+ s+=landak({x:566,y:476,s:1.0,mood:'happy',flip:true,fx:f});
  const nc=coil(690,[[96,22,480],[70,18,456]],150,1.5,[[650,420],[648,392]],1,1);
  s+=naga({P:nc.P,dense:true,segs:nc.segs,hx:634,hy:366,hflip:true,hrot:-8,hs:.8,mood:'happy',look:[-1,0],wmax:26,fx:f});
- s+=owl({x:740,y:404,s:.5,wings:'open',look:[-1,0],fx:f});
+ s+=owl({x:740,y:404,s:1.03,wings:'open',look:[-1,0],fx:f});
  return s+grain(.9)};
 
 /* 16. Home at dusk: a thin moon like a smile. Tika gets her notebook and draws it (tap). */
