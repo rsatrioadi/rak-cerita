@@ -131,7 +131,7 @@ const KC={fur:'#a9592c',furD:'#713617',furL:'#c9773f',cream:'#f3dcb6',white:'#fb
 const KARMS={back:[[24,60],[-30,-60]],offer:[[-40,-70],[64,80]],lap:[[18,-60],[18,-60]],pointUp:[[10,4],[128,134]],clasp:[[22,-84],[22,-84]],down:[[10,4],[10,4]],up:[[10,4],[150,170]],both:[[140,160],[140,160]],head:[[10,4],[150,-150]],point:[[10,4],[95,100]],
  hold:[[20,-80],[20,-80]],bow:[[-10,-30],[-10,-30]],wave:[[130,176],[10,4]],run:[[60,110],[-50,-10]],scared:[[40,150],[40,150]],cover:[[30,-150],[30,-150]],cheer:[[118,150],[118,150]]};
 function kancil(o={}){o=sized('kancil',o);
- const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='down',legs='stand',w='Kancil',cls='',hold='',fx='chr',look=[0,0],ears=0,lt=1,outfit='vest',back='',chest=''}=o;
+ const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='down',legs='stand',w='Kancil',cls='',hold='',fx='chr',look=[0,0],ears=0,lt=1,outfit='vest',back='',chest=''}=o; /* chest (e.g. a beating heart) is drawn on top, so a page can animate it without splitting the baked picture */
  const K=KC,A=typeof arms==='string'?KARMS[arms]:arms;
  const bow=arms==='bow'?28:0;
  let g='';
@@ -151,7 +151,6 @@ function kancil(o={}){o=sized('kancil',o);
   b+=piece('M-21 -96 Q-26 -76 -21 -58 Q-14 -50 -6 -52 L-4 -100 Q-14 -106 -21 -96Z',K.vest,.2)+piece('M8 -104 Q19 -94 19 -72 Q19 -60 13 -54 L8 -55 Q12 -80 8 -104Z',K.vest,.2);
   b+=path('M-21 -60 Q-14 -52 -6 -53 L-6 -57 Q-14 -56 -21 -63Z',K.vestD);
   b+=circ(-8,-88,2.4,K.btn)+circ(-8,-74,2.4,K.btn);}
-  b+=chest;
   return b};
  const arm=(side,[a1,a2],front)=>{const sx=side*9,sy=-96;const e=[sx+side*Math.sin(rad(a1))*20,sy+Math.cos(rad(a1))*20];const h=[e[0]+side*Math.sin(rad(a2))*19,e[1]+Math.cos(rad(a2))*19];
   /* the foreleg grows out of the shoulder (starts inside the body) and ends in a little dark hoof */
@@ -184,8 +183,8 @@ function kancil(o={}){o=sized('kancil',o);
  let up='';
  /* a leaf scarf: Cil's mark in Batu Bersinar */
  const scarf=()=>outfit!=='scarf'?'':`<g transform="rotate(${bow?18:0} 0 -112)">${piece('M-12 -106 Q2 -100 16 -108 L17 -100 Q2 -92 -12 -98Z','#4f9a3e',.22)}${piece('M-8 -100 Q-20 -92 -18 -74 Q-10 -84 -4 -98Z','#3f8a33',.22)}${line('M-16 -78 Q-12 -88 -6 -98','#2f6a27',1.2,' opacity=".7"')}</g>`;
- if(arms==='back')up+=arm(1,A[1],false)+back+arm(-1,A[0],false)+body()+neck()+head()+scarf()+hold;
- else up+=arm(-1,A[0],false)+body()+neck()+head()+scarf()+arm(1,A[1],true)+hold;
+ if(arms==='back')up+=arm(1,A[1],false)+back+arm(-1,A[0],false)+body()+neck()+head()+scarf()+chest+hold;
+ else up+=arm(-1,A[0],false)+body()+neck()+head()+scarf()+arm(1,A[1],true)+chest+hold;
  g+=`<g transform="translate(0 ${legs==='sit'?32:0}) rotate(${bow} 0 -50)">${up}</g>`;
  return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`;
 }

@@ -145,7 +145,7 @@ S[7]=()=>pair('scared','shake',41)+`<g pointer-events="none">${line('M610 290 q1
 
 /* 8. Cil close-up, heart thumping on his chest. Tap: "Dag! Dig! Dug!" (#ht8). */
 S[8]=()=>{let s=hutan(43,{trees:false});
- s+=cil({x:400,y:640,s:2.4,flip:true,mood:'scared',arms:'back',back:stone(-34,-84,.7,{glow:1}),look:[-.6,0],fx:'chrNight',chest:heartP('ht8')});
+ s+=cil({x:430,y:610,s:3.1,flip:true,mood:'scared',arms:'back',back:stone(-34,-84,.7,{glow:1}),look:[-.6,0],fx:'chrNight',chest:heartP('ht8')});
  s+=word('Dag!',170,230,'#ff8fa3',40,'pulse',0)+word('Dig!',640,200,'#ff8fa3',40,'pulse',.4)+word('Dug!',190,360,'#ff8fa3',40,'pulse',.8);
  return s+grain(.85)};
 
