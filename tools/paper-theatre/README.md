@@ -39,8 +39,18 @@ layers, keeping the drawing order:
   a `<g data-w>` group, so a tap still names it and it still pops;
 - anything that moves for the story or that the page script changes (classes animated under `.on`, elements
   with an `id`, `tapshow`, text, the paper grain) stays SVG;
-- still things with a tap label get an invisible box with the same label;
+- still things with a tap label get an invisible outline with the same label, placed where they are drawn;
 - ambient sparkle (`tw`, `pulse`, `glint`) is baked still; fireflies (`drift`) are lifted to the top layer.
+
+**Taps.** A browser hit-tests an `<image>` by its whole box, transparent corners included, so a plate drawn
+over a page (a foreground leaf, a frame) would swallow every tap under it. So every picture gets
+`pointer-events="none"`, and taps land on invisible outlines traced from each thing's solid pixels (alpha above
+64, so soft glows and paper shadows don't count): a loose outline for a character (3 units of padding, for small
+fingers), the same for labelled scenery, and a tight one for a labelled thing a character holds (the owl's
+notebook), which goes on top of the character's outline inside its group. To check a change, compare the baked
+book with a vector build (`build.py` without `--raster`) tap by tap: Ke Mana Bulan Pergi? matches on about 93%
+of sample points and Batu Bersinar on about 95%; most of the rest is the soft glow around the moon, which the
+vector book counts as the moon.
 
 Pictures load when their page comes near the screen (IntersectionObserver), and the rest are fetched quietly a
 few seconds after load so the book still reads offline. Ke Mana Bulan Pergi?: 18 pages → 97 pictures, 1.5 MB in
