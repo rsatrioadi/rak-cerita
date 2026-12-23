@@ -32,6 +32,14 @@ Nenek comes home, laughs, puts everything back, whistles, and only the apple com
 Refrain: *Blub, blub, blub!* and *Yang keluar…* so the child can predict the page turn. Tap the hat to shake it.
 Rules: max 7 words per sentence, max 5 sentences per page, no direct speech, no speech or thought bubbles. About 98 different words, above the 25 to 40 in the rule.
 
+### Art (paper-theatre redraw, 2026-12-24)
+
+Same kit and cast rules as the other redrawn books (`tools/paper-theatre/`, pages in `topi-ungu-nenek.js`).
+
+- **The cast:** Dodi and Nenek are `anak()` in `chars.js`, the same build as Kiki and Ibu (one-piece arms, round hands, the same face). Nenek is a grown-up with grey hair in a bun, round glasses and a purple dress. New: the hat `topi()` (worn, or upside down with the opening on top), `bebek()`, `kambing()`, `gurita()` (eight tube legs, a sock on each foot) and the walking boots `sepatu()`.
+- **Nenek's house** is the same on every page: warm wall with a cut-paper border, window with curtains, wooden floor; evening light on p.15.
+- Every hat is still `data-w="topi"`, so tapping it shakes it. The site uses baked WebP pictures (`site/gambar/topi-ungu-nenek/`, about 0.8 MB, loaded page by page). Print from a vector build.
+
 ## Hujan Kerupuk (B2, 16 pages)
 
 A cloudy afternoon in Bimo's kampung, and kerupuk rain down instead of water. Above the clouds a clumsy green giant (a friendly nod to Buto Ijo) is eating lunch and has knocked over his jar, then the kecap, then rice and a fried egg that lands on Pak Darto's head like a hat.
