@@ -15,7 +15,7 @@ function split(a,b,at=.66,side=1,vertical=false){
    everyone standing at the same depth; each character's own size relative to Tika is set here, once, so
    Kancil can never end up taller than Tika by accident. Heights at s=1: Tika 194, Kancil 140, owl 97,
    slow loris 78, porcupine 42, frog 39 (in picture units, 500 = the picture's height). */
-const CAST={dodi:1,nenek:1.25,bebek:1,kambing:1,gurita:1,tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62,nara:1,sari:1,kiki:1,teman:1,besar:1.22,adik:.78,ibu:1.3,gajah:1,tikus:.62};
+const CAST={bimo:1,siti:1.25,darto:1.3,kucing:1,dodi:1,nenek:1.25,bebek:1,kambing:1,gurita:1,tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62,nara:1,sari:1,kiki:1,teman:1,besar:1.22,adik:.78,ibu:1.3,gajah:1,tikus:.62};
 const sized=(n,o)=>Object.assign({},o,{s:(o.s==null?1:o.s)*CAST[n]});
 
 /* ---------- connected limbs ----------
@@ -575,9 +575,12 @@ const ANAK={
  adik:{skin:'#c99266',skinD:'#a06d48',hair:'#241713',hairL:'#46322a',brow:'#241713',top:'#f4c430',topD:'#d29e1a',bot:'#f08aa8',botD:'#c9668a',clip:'#f08aa8',shoe:'#e0567a',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e',st:{top:'tee',bottom:'shorts',hair:'pigtails'}},
  ibu:{skin:'#9a6142',skinD:'#7a4630',hair:'#1c1311',hairL:'#43302a',brow:'#1c1311',top:'#2a9d8f',topD:'#1f776c',shoe:'#5a3a2a',sock:'#9a6142',ink:'#1e1210',cheek:'#ff7f6e',st:{top:'dress',bottom:null,hair:'bun'},leg:34,headS:.84},
  dodi:{skin:'#94603d',skinD:'#744629',hair:'#1a1311',hairL:'#3e2c26',brow:'#1a1311',top:'#3fae6a',topD:'#2d8a50',bot:'#2f4a8a',botD:'#22376a',shoe:'#2a2422',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e',st:{top:'tee',bottom:'shorts',hair:'short'}},
- nenek:{skin:'#c08660',skinD:'#97603f',hair:'#d8d4cc',hairL:'#f4f1ea',brow:'#a8a29a',top:'#8e5bb5',topD:'#6c3f92',shoe:'#4a3428',sock:'#c08660',ink:'#1e1210',cheek:'#ff8f7e',st:{top:'dress',bottom:null,hair:'bun'},leg:30,headS:.84,glasses:'#5a3a2a'}};
+ nenek:{skin:'#c08660',skinD:'#97603f',hair:'#d8d4cc',hairL:'#f4f1ea',brow:'#a8a29a',top:'#8e5bb5',topD:'#6c3f92',shoe:'#4a3428',sock:'#c08660',ink:'#1e1210',cheek:'#ff8f7e',st:{top:'dress',bottom:null,hair:'bun'},leg:30,headS:.84,glasses:'#5a3a2a'},
+ bimo:{skin:'#8f5a38',skinD:'#6f4226',hair:'#18110f',hairL:'#3a2a24',brow:'#18110f',top:'#f28c28',topD:'#d06a12',bot:'#2f4a8a',botD:'#22376a',shoe:'#2a2422',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e',st:{top:'tee',bottom:'shorts',hair:'short'}},
+ siti:{skin:'#c08660',skinD:'#97603f',jil:'#3fae6a',jilD:'#2d8a50',brow:'#3a2620',top:'#f2c14e',topD:'#d29e2c',shoe:'#5a3a2a',sock:'#c08660',ink:'#1e1210',cheek:'#ff8f7e',st:{top:'dress',bottom:null,hair:'hijab'},leg:30,headS:.84},
+ darto:{skin:'#8a5634',skinD:'#6a3e22',hair:'#1a1311',hairL:'#3a2a24',brow:'#1a1311',top:'#8a5a34',topD:'#6a4224',dots:'#e2b66a',bot:'#2f3b4f',botD:'#1f2838',shoe:'#2a2422',sock:'#8a5634',ink:'#1e1210',cheek:'#ff7f6e',stache:'#1a1311',st:{top:'tee',bottom:'shorts',hair:'short'},leg:30,headS:.84}};
 function anak(o={}){const who=o.who||'kiki';o=sized(who,o);
- const {x=0,y=0,s=1,flip=false,rot=0,turn=0,look=[0,0],mood='happy',arms='down',legs='stand',w={kiki:'Kiki',teman:'teman',besar:'anak besar',adik:'adik kecil',ibu:'Ibu',dodi:'Dodi',nenek:'Nenek'}[who],lt=1,front=null,hold='',cls='',fx='chr',chest='',tilt=0,back=''}=o;
+ const {x=0,y=0,s=1,flip=false,rot=0,turn=0,look=[0,0],mood='happy',arms='down',legs='stand',w={kiki:'Kiki',teman:'teman',besar:'anak besar',adik:'adik kecil',ibu:'Ibu',dodi:'Dodi',nenek:'Nenek',bimo:'Bimo',siti:'Bu Siti',darto:'Pak Darto'}[who],lt=1,front=null,hold='',cls='',fx='chr',chest='',tilt=0,back=''}=o;
  const K=ANAK[who],ST=K.st,A=typeof arms==='string'?MARMS[arms]:arms,L=K.leg||0,HS=K.headS||1;
  const shade=(a,b)=>split(a,b,.64,flip?-lt:lt);
  const by=legs==='sit'||legs==='swing'?40:legs==='squat'?36:0;
@@ -598,6 +601,7 @@ function anak(o={}){const who=o.who||'kiki';o=sized(who,o);
  if(ST.top==='tee'){
   if(ST.bottom==='shorts')up+=piece(`M-22 -80 L22 -80 L25 -${legs==='swing'||legs==='sit'||legs==='squat'?44:50} Q14 -47 3 -50 L0 -58 L-3 -50 Q-14 -47 -25 -50Z`,shade(K.bot,K.botD),.22);
   up+=piece(T0,shade(K.top,K.topD),.18,1.4,2);
+  if(K.dots)for(const [dx,dy] of [[-14,-108],[0,-102],[14,-108],[-16,-90],[-2,-86],[12,-92],[-12,-76],[6,-76],[18,-80]])up+=circ(dx,dy,2.6,K.dots)+circ(dx,dy,1,K.topD);
   up+=path('M-8 -121 Q0 -114 8 -121 L9 -119 Q0 -110 -9 -119Z',K.topD);
  }else{
   /* a long dress from the shoulders to the ankles */
@@ -616,6 +620,13 @@ function anak(o={}){const who=o.who||'kiki';o=sized(who,o);
   return a};
  const head=()=>{let h=`<g transform="translate(0 ${-152+(1-HS)*30}) rotate(${tilt}) scale(${HS})">`;
   const tx=turn*7,ty=(look[1]||0)*4;
+  if(ST.hair==='hijab'){
+   h+=piece('M-37 8 Q-42 -34 0 -41 Q42 -34 37 8 Q40 30 34 44 Q0 54 -34 44 Q-40 30 -37 8Z',shade(K.jil,K.jilD),.22,1.4,2);
+   h+=path(`M${-24+tx*.3} -6 Q${-26+tx*.3} 16 ${-13+tx*.35} 26 Q${tx*.4} 32 ${13+tx*.35} 26 Q${26+tx*.3} 16 ${24+tx*.3} -6 Q${24+tx*.3} -24 ${tx*.3} -26 Q${-24+tx*.3} -24 ${-24+tx*.3} -6Z`,K.skin);
+   h+=line(`M${-24+tx*.3} -6 Q${-24+tx*.3} -24 ${tx*.3} -26 Q${24+tx*.3} -24 ${24+tx*.3} -6`,K.jilD,1.6,' opacity=".8"');
+   h+=line(`M${-25+tx*.3} -4 Q${-26+tx*.3} 18 ${-12+tx*.35} 28 Q${tx*.4} 34 ${12+tx*.35} 28 Q${26+tx*.3} 18 ${25+tx*.3} -4`,K.jil,3.4);
+   h+=kidFace(K,mood,look,tx,ty);
+   return h+'</g>'}
   /* hair behind the head */
   if(ST.hair==='long')h+=piece(`M-33 -6 Q-38 -36 0 -40 Q38 -36 33 -6 Q36 20 31 36 Q20 42 12 34 L-12 34 Q-20 42 -31 36 Q-36 20 -33 -6Z`,K.hair,.22,1.4,2);
   if(ST.hair==='bun')h+=circ(0,-38,13,K.hair)+line('M-9 -38 Q0 -44 9 -38',K.hairL,1.6,' opacity=".8"');
@@ -629,9 +640,11 @@ function anak(o={}){const who=o.who||'kiki';o=sized(who,o);
    h+=line(`M${-18+tx*.4} -30 Q${-2+tx*.4} -37 ${14+tx*.4} -31`,K.hairL,2,' opacity=".9"');
    if(ST.hair==='long')h+=`<g transform="translate(${-20+tx*.3} -24) rotate(-14)">${path('M-6 -3 L6 -3 L6 3 L-6 3Z',K.clip)}${path('M-6 -3 L-2 0 L-6 3Z M6 -3 L2 0 L6 3Z',K.topD,' opacity=".35"')}</g>`;}
   h+=kidFace(K,mood,look,tx,ty);
+  if(K.stache)h+=path(`M${f1(-11+tx*1.05)} ${f1(14+ty)} Q${f1(-6+tx)} ${f1(9+ty)} ${f1(tx)} ${f1(12+ty)} Q${f1(6+tx)} ${f1(9+ty)} ${f1(11+tx*1.05)} ${f1(14+ty)} Q${f1(6+tx)} ${f1(13+ty)} ${f1(tx)} ${f1(15+ty)} Q${f1(-6+tx)} ${f1(13+ty)} ${f1(-11+tx*1.05)} ${f1(14+ty)}Z`,K.stache);
   if(K.glasses){const gy=2+ty;h+=line(`M${f1(-4+tx)} ${f1(gy-1)} Q${f1(tx)} ${f1(gy-3)} ${f1(4+tx)} ${f1(gy-1)} M${f1(-18+tx)} ${f1(gy-1)} L${f1(-25+tx*.4)} ${f1(gy-4)} M${f1(18+tx)} ${f1(gy-1)} L${f1(25+tx*.4)} ${f1(gy-4)}`,K.glasses,1.8)+circ(-11+tx,gy,7.4,'#ffffff',` fill-opacity=".18" stroke="${K.glasses}" stroke-width="2"`)+circ(11+tx,gy,7.4,'#ffffff',` fill-opacity=".18" stroke="${K.glasses}" stroke-width="2"`)}
   return h+'</g>'};
  const AL=arm(-1,A[0]),AR=arm(1,A[1]);
+ if(ST.hair==='hijab')up+=piece('M-31 -128 Q-35 -112 -30 -96 Q0 -82 30 -96 Q35 -112 31 -128 Q0 -118 -31 -128Z',shade(K.jil,K.jilD),.16)+line('M-24 -104 Q0 -94 24 -104',K.jilD,1.2,' opacity=".7"');
  if(front==='r')up+=AL+head()+AR;else if(front==='l')up+=AR+head()+AL;else up+=head()+AL+AR;
  up+=hold+chest;
  g+=`<g transform="translate(0 ${by-L})">${up}</g>`;
@@ -823,3 +836,89 @@ function sepatu(o={}){const {x=0,y=0,s=1,flip=false,rot=0,cls='',w='sepatu',fx='
  g+=boot(-18,0,d)+boot(18,step?12:0,c);
  if(step)g+=line('M-52 -20 h-18 M-50 -34 h-12','#ffffff',3,' opacity=".7"');
  return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}"${fx?` filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
+/* ---------- Hujan Kerupuk: the giant above the clouds and Si Oyen (Bimo, Bu Siti, Pak Darto are anak()) ----------
+   raksasa(): a friendly green giant, drawn from the waist up; (0,0) is the middle of his waist, where the
+   table edge hides the rest. Arms are given as hand targets and bend at the elbow by themselves (two-bone IK),
+   so a hand always stays joined to its arm. */
+const RK={skin:'#7cc06a',skinD:'#5a9a4c',hair:'#2e2018',hairL:'#4a3428',shirt:'#e14b4b',shirtD:'#b5333a',stripe:'#ffd9d0',ink:'#1a1310',cheek:'#ff7f6e'};
+const RPOSE={rest:[[-44,-14],[44,-14]],eat:[[-44,-14],[26,-214]],wave:[[-44,-14],[176,-300]],knock:[[-222,-8],[44,-14]],scratch:[[-44,-14],[66,-312]],
+ napkin:[[-110,60],[110,60]],point:[[-44,-14],[200,30]],up:[[-176,-300],[176,-300]]};
+function ik(S,T,L1,L2,side){const dx=T[0]-S[0],dy=T[1]-S[1];let d=Math.hypot(dx,dy);d=Math.min(d,L1+L2-1);d=Math.max(d,Math.abs(L1-L2)+1);
+ const a=Math.atan2(dy,dx),al=Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d));
+ const c1=[S[0]+Math.cos(a+al)*L1,S[1]+Math.sin(a+al)*L1],c2=[S[0]+Math.cos(a-al)*L1,S[1]+Math.sin(a-al)*L1];
+ /* elbow goes outwards (away from the body), then downwards */
+ const score=c=>c[0]*side+c[1]*.35;const E=score(c1)>=score(c2)?c1:c2;
+ const k=Math.hypot(dx,dy)>d?d/Math.hypot(dx,dy):1;return [E,[S[0]+dx*k,S[1]+dy*k]]}
+function raksasa(o={}){const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='rest',blush=false,hold='',cls='',w='raksasa',fx='chr',look=[0,0],legs=true}=o;
+ const K=RK,A=typeof arms==='string'?RPOSE[arms]||RPOSE.rest:arms;let g='';
+ /* below the waist: he sits on a cloud behind the table, knees apart, shins down to the clouds */
+ if(legs){const P='#3a5a9a',PD='#2b4578';
+  for(const sd of [-1,1]){g+=limb([[sd*46,44],[sd*84,92],[sd*92,190]],26,22,sd>0?PD:P,{sh:.16,shFrom:.5});g+=piece(`M${sd*92-28} 186 Q${sd*92-30} 168 ${sd*92} 168 Q${sd*92+34} 168 ${sd*92+34} 186Z`,'#3a2a24',.2)}
+  g+=piece('M-86 30 Q-96 66 -104 92 Q-60 112 -24 84 L24 84 Q60 112 104 92 Q96 66 86 30Z',split(P,PD,.66,flip?-1:1),.22);}
+ const arm=(side,T)=>{const S=[side*86,-150],[E,H]=ik(S,T,82,78,side);let a='';
+  a+=limb([[side*60,-156],S,E,H],15,12.6,K.skin,{sh:.14,shFrom:.5});
+  const sl=[lerp(S[0],E[0],.7),lerp(S[1],E[1],.7)];
+  a+=limb([[side*56,-158],S,sl],21,19,K.shirtD,{sh:0})+limb([[side*56,-158],S,sl],19.4,17.6,K.shirt,{sh:0});
+  for(const t of [.3,.55])a+=circ(lerp(S[0],sl[0],t),lerp(S[1],sl[1],t),3,K.stripe,' opacity=".9"');
+  a+=circ(H[0],H[1],21,K.skin)+circ(H[0]-side*14,H[1]-8,8,K.skin)+path(`M${pt(H[0]-10,H[1]+8)}Q${pt(H[0],H[1]+16)} ${pt(H[0]+10,H[1]+8)}`,'none',` stroke="${K.skinD}" stroke-width="2.4" stroke-linecap="round"`);
+  return a};
+ /* torso */
+ g+=piece('M-86 40 Q-98 -90 -92 -150 Q-86 -176 -40 -182 L40 -182 Q86 -176 92 -150 Q98 -90 86 40Z',split(K.shirt,K.shirtD,.66,flip?-1:1),.22);
+ for(const sx of [-60,-30,0,30,60])g+=path(`M${sx-4} -178 L${sx+4} -178 L${sx*1.08+4} 40 L${sx*1.08-4} 40Z`,K.stripe,' opacity=".75"');
+ if(legs)g+=path('M-88 32 H88 V44 H-88Z','#6b4a2e')+path('M-10 31 H10 V45 H-10Z','#f2c14e');
+ g+=path('M-30 -182 Q0 -160 30 -182 L32 -176 Q0 -150 -32 -176Z',K.shirtD);
+ g+=path('M-20 -196 L20 -196 L22 -176 L-22 -176Z',K.skin);
+ /* head */
+ const head=()=>{let h='';const tx=(look[0]||0)*4,ty=(look[1]||0)*3;
+  for(const [hx,hy,r] of [[-64,-262,22],[-50,-296,26],[-18,-314,28],[18,-314,28],[50,-296,26],[64,-262,22],[-72,-232,18],[72,-232,18]])h+=circ(hx,hy,r,K.hair);
+  h+=circ(-74,-236,14,K.skin)+circ(74,-236,14,K.skin)+circ(-74,-236,7,K.skinD,' opacity=".5"')+circ(74,-236,7,K.skinD,' opacity=".5"');
+  h+=piece('M-66 -240 Q-70 -300 0 -304 Q70 -300 66 -240 Q66 -190 0 -186 Q-66 -190 -66 -240Z',K.skin,.15);
+  for(const [hx,hy,r] of [[-40,-292,16],[-12,-300,18],[16,-300,18],[42,-290,15]])h+=circ(hx,hy,r,K.hair);
+  h+=line('M-22 -302 Q0 -310 22 -302',K.hairL,3,' opacity=".9"');
+  const ey=-246+ty,cheekO=blush?.75:.35;
+  h+=ell(-36+tx,-222+ty,13,8,blush?'#e8474f':K.cheek,` opacity="${cheekO}"`)+ell(36+tx,-222+ty,13,8,blush?'#e8474f':K.cheek,` opacity="${cheekO}"`);
+  const eye=(cx,closed)=>closed?line(`M${cx-8} ${ey} Q${cx} ${ey-7} ${cx+8} ${ey}`,K.ink,4):ell(cx,ey,7.4*(mood==='o'?1.2:1),9.4*(mood==='o'?1.2:1),K.ink)+circ(cx+2.6,ey-3.4,2.6,'#fff');
+  h+=eye(-24+tx,mood==='big')+eye(24+tx,mood==='wink'||mood==='big');
+  const bw=mood==='sorry'?[[-34,-266],[-14,-262],[14,-262],[34,-266]]:[[-34,-264],[-14,-266],[14,-266],[34,-264]];
+  h+=line(`M${-34+tx} ${(mood==='sorry'?-262:-266)+ty} L${-14+tx} ${(mood==='sorry'?-268:-268)+ty} M${14+tx} ${-268+ty} L${34+tx} ${(mood==='sorry'?-262:-266)+ty}`,K.hair,5);
+  h+=ell(tx,-228+ty,11,9,K.skinD);
+  const my=-208+ty;
+  h+=mood==='o'?ell(tx,my,9,11,'#6b231f'):mood==='big'?path(`M${-20+tx} ${my-4} Q${tx} ${my+22} ${20+tx} ${my-4} Q${tx} ${my+2} ${-20+tx} ${my-4}Z`,'#6b231f'):mood==='sorry'?line(`M${-14+tx} ${my+2} Q${-7+tx} ${my-4} ${tx} ${my+1} Q${7+tx} ${my+6} ${14+tx} ${my}`,K.ink,3.4):line(`M${-16+tx} ${my-2} Q${tx} ${my+10} ${16+tx} ${my-2}`,K.ink,3.6);
+  if(mood==='sorry')h+=path('M58 -282 q6 10 0 14 q-6 -4 0 -14Z','#bfe6f8');
+  return h};
+ const AL=arm(-1,A[0]),AR=arm(1,A[1]);
+ g+=head()+AL+AR+hold;
+ return `<g ${at(x,y,s,flip,rot)}><g data-w="${w}"${fx?` filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
+/* Si Oyen: an orange tabby cat, side-on, facing right; paws on y=0. jump: stretched in a leap; fat: sitting, round. */
+function kucing(o={}){o=sized('kucing',o);const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',jump=false,fat=false,cls='',w='Si Oyen',fx='chr',id=''}=o;
+ const c='#f39a3c',d='#d27420',l='#fcd9a8',ink='#1a1310',pk='#f2a7b3';let g='';
+ const head=(hx,hy)=>{let h='';
+  h+=piece(`M${hx-16} ${hy-14} L${hx-12} ${hy-34} L${hx-2} ${hy-20}Z M${hx+6} ${hy-20} L${hx+16} ${hy-34} L${hx+20} ${hy-12}Z`,c,.18)+path(`M${hx-13} ${hy-18} L${hx-11} ${hy-28} L${hx-6} ${hy-20}Z M${hx+9} ${hy-20} L${hx+15} ${hy-28} L${hx+16} ${hy-17}Z`,pk);
+  h+=piece(`M${hx-22} ${hy} Q${hx-24} ${hy-24} ${hx+2} ${hy-24} Q${hx+28} ${hy-24} ${hx+26} ${hy} Q${hx+24} ${hy+18} ${hx+2} ${hy+18} Q${hx-20} ${hy+18} ${hx-22} ${hy}Z`,c,.18);
+  h+=line(`M${hx-6} ${hy-22} L${hx-4} ${hy-14} M${hx+2} ${hy-23} L${hx+2} ${hy-15} M${hx+10} ${hy-22} L${hx+8} ${hy-14}`,d,2.4);
+  h+=ell(hx+6,hy+8,10,7,l);
+  for(const ex of [hx-6,hx+14])h+=mood==='happy'||mood==='full'?line(`M${ex-4} ${hy-2} Q${ex} ${hy-6} ${ex+4} ${hy-2}`,ink,2.2):ell(ex,hy-2,3.4,4.4,'#4f8a3a')+ell(ex,hy-2,1.4,3.8,ink);
+  h+=path(`M${hx+3} ${hy+5} L${hx+9} ${hy+5} L${hx+6} ${hy+8}Z`,'#e0707f')+line(`M${hx+6} ${hy+8} Q${hx+2} ${hy+13} ${hx-1} ${hy+11} M${hx+6} ${hy+8} Q${hx+10} ${hy+13} ${hx+13} ${hy+11}`,ink,1.4);
+  h+=line(`M${hx+16} ${hy+6} L${hx+32} ${hy+2} M${hx+16} ${hy+9} L${hx+32} ${hy+10} M${hx-4} ${hy+6} L${hx-20} ${hy+2}`,'#6a3a14',1,' opacity=".7"');
+  return h};
+ if(fat){
+  g+=line('M-30 -8 Q-52 -10 -48 -34',d,7);
+  g+=piece('M-34 0 Q-44 -50 -4 -56 Q32 -56 34 -20 Q36 0 18 0Z',split(c,d,.7,1),.22)+ell(6,-18,18,16,l,' opacity=".9"');
+  g+=line('M-24 -44 Q-16 -40 -10 -46 M-30 -30 Q-22 -26 -16 -32',d,3);
+  g+=ell(14,-2,9,5,c)+ell(-14,-2,9,5,d);
+  g+=head(14,-66);
+ }else if(jump){
+  g+=line('M-34 -60 Q-60 -64 -70 -40',d,7);
+  g+=line('M-26 -52 L-54 -24 M-18 -50 L-44 -18',d,8)+line('M20 -70 L44 -92 M26 -66 L52 -82',c,8);
+  g+=piece('M-36 -48 Q-40 -70 -6 -76 Q24 -82 30 -64 Q30 -48 0 -44 Q-26 -40 -36 -48Z',split(c,d,.72,1,true),.22);
+  g+=line('M-18 -70 L-14 -60 M-6 -74 L-4 -64 M6 -76 L6 -66',d,2.6);
+  g+=head(40,-90);
+ }else{
+  g+=line('M-34 -30 Q-56 -36 -54 -60 Q-52 -70 -44 -66',d,7);
+  g+=line('M-24 -28 L-26 -2 M18 -28 L18 -2',d,8)+ell(-26,-2,6,3.4,d)+ell(18,-2,6,3.4,d);
+  g+=piece('M-38 -30 Q-42 -56 -6 -58 Q28 -62 34 -40 Q36 -22 10 -20 Q-26 -18 -38 -30Z',split(c,d,.72,1,true),.22);
+  g+=line('M-20 -54 L-16 -44 M-8 -56 L-6 -46 M4 -58 L4 -48',d,2.6);
+  g+=line('M-14 -24 L-12 -2 M28 -26 L30 -2',c,8)+ell(-12,-2,6,3.4,l)+ell(30,-2,6,3.4,l);
+  g+=head(34,-62);
+ }
+ return `<g ${at(x,y,s,flip,rot)}><g ${id?`id="${id}" `:''}data-w="${w}"${fx?` filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
