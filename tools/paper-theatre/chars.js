@@ -849,8 +849,12 @@ function ik(S,T,L1,L2,side){const dx=T[0]-S[0],dy=T[1]-S[1];let d=Math.hypot(dx,
  /* elbow goes outwards (away from the body), then downwards */
  const score=c=>c[0]*side+c[1]*.35;const E=score(c1)>=score(c2)?c1:c2;
  const k=Math.hypot(dx,dy)>d?d/Math.hypot(dx,dy):1;return [E,[S[0]+dx*k,S[1]+dy*k]]}
-function raksasa(o={}){const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='rest',blush=false,hold='',cls='',w='raksasa',fx='chr',look=[0,0]}=o;
+function raksasa(o={}){const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='rest',blush=false,hold='',cls='',w='raksasa',fx='chr',look=[0,0],legs=true}=o;
  const K=RK,A=typeof arms==='string'?RPOSE[arms]||RPOSE.rest:arms;let g='';
+ /* below the waist: he sits on a cloud behind the table, knees apart, shins down to the clouds */
+ if(legs){const P='#3a5a9a',PD='#2b4578';
+  for(const sd of [-1,1]){g+=limb([[sd*46,44],[sd*84,92],[sd*92,190]],26,22,sd>0?PD:P,{sh:.16,shFrom:.5});g+=piece(`M${sd*92-28} 186 Q${sd*92-30} 168 ${sd*92} 168 Q${sd*92+34} 168 ${sd*92+34} 186Z`,'#3a2a24',.2)}
+  g+=piece('M-86 30 Q-96 66 -104 92 Q-60 112 -24 84 L24 84 Q60 112 104 92 Q96 66 86 30Z',split(P,PD,.66,flip?-1:1),.22);}
  const arm=(side,T)=>{const S=[side*86,-150],[E,H]=ik(S,T,82,78,side);let a='';
   a+=limb([[side*60,-156],S,E,H],15,12.6,K.skin,{sh:.14,shFrom:.5});
   const sl=[lerp(S[0],E[0],.7),lerp(S[1],E[1],.7)];
@@ -859,8 +863,9 @@ function raksasa(o={}){const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',arms='re
   a+=circ(H[0],H[1],21,K.skin)+circ(H[0]-side*14,H[1]-8,8,K.skin)+path(`M${pt(H[0]-10,H[1]+8)}Q${pt(H[0],H[1]+16)} ${pt(H[0]+10,H[1]+8)}`,'none',` stroke="${K.skinD}" stroke-width="2.4" stroke-linecap="round"`);
   return a};
  /* torso */
- g+=piece('M-80 10 Q-96 -90 -92 -150 Q-86 -176 -40 -182 L40 -182 Q86 -176 92 -150 Q96 -90 80 10Z',split(K.shirt,K.shirtD,.66,flip?-1:1),.22);
- for(const sx of [-60,-30,0,30,60])g+=path(`M${sx-4} -178 L${sx+4} -178 L${sx*1.05+4} 10 L${sx*1.05-4} 10Z`,K.stripe,' opacity=".75"');
+ g+=piece('M-86 40 Q-98 -90 -92 -150 Q-86 -176 -40 -182 L40 -182 Q86 -176 92 -150 Q98 -90 86 40Z',split(K.shirt,K.shirtD,.66,flip?-1:1),.22);
+ for(const sx of [-60,-30,0,30,60])g+=path(`M${sx-4} -178 L${sx+4} -178 L${sx*1.08+4} 40 L${sx*1.08-4} 40Z`,K.stripe,' opacity=".75"');
+ if(legs)g+=path('M-88 32 H88 V44 H-88Z','#6b4a2e')+path('M-10 31 H10 V45 H-10Z','#f2c14e');
  g+=path('M-30 -182 Q0 -160 30 -182 L32 -176 Q0 -150 -32 -176Z',K.shirtD);
  g+=path('M-20 -196 L20 -196 L22 -176 L-22 -176Z',K.skin);
  /* head */

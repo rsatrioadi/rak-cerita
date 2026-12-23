@@ -35,7 +35,7 @@ const kampung=(o={})=>{const {sky='gHkGrey',dark=true,houses=true}=o;
  if(houses)s+=L2(house(110,402,1)+house(400,402,.95,'#fbe7bd')+house(690,402,1,'#e3f0e0'));
  s+=road();return s};
 const skyTop=(g='gHkDay')=>`<rect width="800" height="500" fill="url(#${g})"/>`+L1(path('M70 90 q-14 0 -12 -12 q2 -14 20 -10 q8 -14 24 -6 q14 0 12 14 q12 4 2 14Z M690 70 q-14 0 -12 -12 q2 -14 20 -10 q8 -14 24 -6 q14 0 12 14 q12 4 2 14Z','#ffffff'));
-const mejaR=(x,y,w=560)=>`<g data-w="meja raksasa">${L3(piece(`M${x-w/2} ${y-6} H${x+w/2} V${y+16} H${x-w/2}Z`,'#9a643a',.3)+path(`M${x-w/2+40} ${y+16} H${x-w/2+62} V${y+90} H${x-w/2+40}Z M${x+w/2-62} ${y+16} H${x+w/2-40} V${y+90} H${x+w/2-62}Z`,'#7a4e2d'))}</g>`;
+const mejaR=(x,y,w=560)=>`<g data-w="meja raksasa">${L3(piece(`M${x-w/2} ${y-6} H${x+w/2} V${y+16} H${x-w/2}Z`,'#9a643a',.3)+path(`M${x-w/2+40} ${y+16} H${x-w/2+62} V${y+140} H${x-w/2+40}Z M${x+w/2-62} ${y+16} H${x+w/2-40} V${y+140} H${x+w/2-62}Z`,'#7a4e2d'))}</g>`;
 const stoples=(x,y,s=1,r=0,spill=false)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g data-w="stoples">${piece('M-30 -86 H30 V-4 Q30 0 26 0 H-26 Q-30 0 -30 -4Z','#dff2fb',.2)}${kRain(7,9,-74,-14,'',[-20,20]).replace(/data-w="kerupuk"/g,'')}${path('M-30 -86 H30 V0 H-30Z','#ffffff',' opacity=".25"')}${piece('M-34 -100 H34 V-84 H-34Z','#e63946',.2)}</g></g>`;
 const kecap=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g data-w="kecap">${piece('M-16 0 V-60 Q-16 -76 -6 -84 V-104 H6 V-84 Q16 -76 16 -60 V0Z','#2a1a14',.22)}${path('M-14 -54 H14 V-26 H-14Z','#f2c14e')+path('M-6 -46 H6 V-34 H-6Z','#e63946')}${path('M-7 -110 H7 V-102 H-7Z','#e63946')}</g></g>`;
 const piring=(x,y,s=1,o={})=>`<g transform="translate(${x} ${y}) scale(${s})"><g data-w="${o.egg?'nasi dan telur':o.rice?'nasi':'piring'}">${piece('M-48 -8 Q0 -22 48 -8 Q40 4 0 6 Q-40 4 -48 -8Z','#fbfbf6',.22)}${o.rice?piece('M-30 -12 Q-26 -40 0 -42 Q26 -40 30 -12Z','#ffffff',.15)+[[-14,-24],[-2,-32],[10,-22],[-6,-16],[16,-14]].map(([a,b])=>ell(a,b,2.6,1.6,'#e9e4d8')).join(''):''}${o.egg?`<g transform="translate(26 -26)">${path('M-16 0 Q-18 -14 -4 -14 Q8 -20 16 -8 Q20 6 4 8 Q-14 10 -16 0Z','#ffffff')+circ(0,-3,6,'#f6b21a')}</g>`:''}</g></g>`;
@@ -74,11 +74,11 @@ S[4]=()=>kampung()+kRain(26,13,40,300)+siti({x:170,y:476,s:.86,mood:'big',arms:'
 
 /* 5. Above the clouds: a giant eating lunch at a giant table. Bimo looks up. */
 S[5]=()=>skyTop()+raksasa({x:400,y:330,s:1,arms:'eat',mood:'happy',hold:spoon})+mejaR(400,330)+stoples(220,324,1)+kecap(310,324,.9)+piring(520,324,1,{rice:true,egg:true})+gelas(630,324,.9)
- +floorClouds(420)+bimo({x:90,y:560,s:.9,mood:'o',look:[0,-1]})+grain(.6);
+ +floorClouds(456)+bimo({x:90,y:560,s:.9,mood:'o',look:[0,-1]})+grain(.6);
 
 /* 6. He knocks the jar of kerupuk over. */
 S[6]=()=>skyTop()+raksasa({x:400,y:330,s:1,arms:'knock',mood:'o'})+mejaR(400,330)+stoples(150,324,1,-100)+kecap(310,324,.9)+piring(520,324,1,{rice:true,egg:true})+gelas(630,324,.9)
- +floorClouds(420)+kRain(18,17,300,500,'fall',[40,320])+grain(.6);
+ +floorClouds(456)+kRain(18,17,300,500,'fall',[40,320])+grain(.6);
 
 /* 7. The soy sauce pours down from the sky. Everyone runs under the roofs. */
 S[7]=()=>kampung()+spill(470,0)+puddle(480,440,120)+puddle(220,470,60)+puddle(700,462,70)+bimo({x:120,y:472,s:.95,mood:'o',arms:'lift'})+siti({x:300,y:476,s:.78,mood:'o',arms:'lift'})
@@ -94,14 +94,14 @@ S[9]=()=>kampung()+jambu(470,472,1.3)+`<g id="b9">${bimo({x:470,y:240,s:.8,mood:
 S[10]=()=>skyTop()+`<g transform="rotate(-6 400 330)">${raksasa({x:400,y:370,s:1.05,arms:'rest',mood:'o'})}${mejaR(400,370)}${floorClouds(440)}</g>`+jambu(140,640,1)+bimo({x:140,y:430,s:.7,mood:'big',arms:'point'})+grain(.6);
 
 /* 11. His cheeks go red as a sunset. He nods, and takes a giant napkin. */
-S[11]=()=>skyTop('gHkDusk')+raksasa({x:400,y:330,s:1,arms:'scratch',mood:'sorry',blush:true})+mejaR(400,330)+serbet(250,300,.55,-8)+floorClouds(420)+grain(.6);
+S[11]=()=>skyTop('gHkDusk')+raksasa({x:400,y:330,s:1,arms:'scratch',mood:'sorry',blush:true})+mejaR(400,330)+serbet(250,300,.55,-8)+floorClouds(456)+grain(.6);
 
 /* 12. Wus! The napkin wipes the kampung clean. (tap the napkin) */
 S[12]=()=>kampung({sky:'gHkDay',dark:false})+serbet(400,130,1.5,-10)+`<g data-w="raksasa" filter="url(#chr)">${path(tube(spline([[250,-20],[262,30],[244,58]],8),t=>lerp(26,20,t)).d,'#7cc06a')+circ(244,62,30,'#7cc06a')+path(tube(spline([[560,-20],[566,26],[556,52]],8),t=>lerp(26,20,t)).d,'#7cc06a')+circ(556,58,30,'#7cc06a')}</g>`+wind(80,220)+wind(520,260)
  +darto({x:640,y:476,s:.84,mood:'big',arms:'cheer'})+bimo({x:200,y:476,s:1,mood:'big',arms:'cheer'})+kGround(14,8)+grain(.6);
 
 /* 13. The kerupuk are left: he points at them, then at Bimo's mouth, and winks. */
-S[13]=()=>skyTop()+raksasa({x:400,y:340,s:1.05,arms:'point',mood:'wink'})+mejaR(400,340)+floorClouds(430)+kerupuk(300,470,1.2)+kerupuk(560,480,1.2,'#f6a07a')+grain(.6);
+S[13]=()=>skyTop()+raksasa({x:400,y:340,s:1.05,arms:'point',mood:'wink'})+mejaR(400,340)+floorClouds(462)+kerupuk(300,470,1.2)+kerupuk(560,480,1.2,'#f6a07a')+grain(.6);
 
 /* 14. That night the kampung eats together under lanterns. Si Oyen is full. */
 S[14]=()=>`<rect width="800" height="500" fill="url(#gHkNight)"/>`+lanterns()+L2(house(680,402,1,'#e3f0e0'))+road('#8a7a68')
@@ -110,7 +110,7 @@ S[14]=()=>`<rect width="800" height="500" fill="url(#gHkNight)"/>`+lanterns()+L2
  +oyen({x:660,y:484,s:1,fat:true,mood:'full'})+grain(.6);
 
 /* 15. The giant eats slowly this time. But his iced tea is at the edge of the table… */
-S[15]=()=>skyTop('gHkDusk')+raksasa({x:380,y:330,s:1,arms:'eat',mood:'happy',hold:spoon})+mejaR(400,330)+piring(330,324,1,{rice:true})+gelas(650,324,.9,14)+floorClouds(420)+word('?',720,160,'#5b4bc4',56,'bob')+grain(.6);
+S[15]=()=>skyTop('gHkDusk')+raksasa({x:380,y:330,s:1,arms:'eat',mood:'happy',hold:spoon})+mejaR(400,330)+piring(330,324,1,{rice:true})+gelas(650,324,.9,14)+floorClouds(456)+word('?',720,160,'#5b4bc4',56,'bob')+grain(.6);
 
 /* 16. Tes. Tes. Bimo sticks out his tongue. The rain is sweet! (tap: the drops) */
 S[16]=()=>kampung({sky:'gHkDay',dark:false})+drops(36,4)+gelas(560,40,.9,150)+bimo({x:380,y:478,s:1.35,mood:'o',look:[0,-1],arms:'cheer',hold:ell(0,-130.4,3.2,4.6,'#e8776b')})+oyen({x:560,y:484,s:1})
