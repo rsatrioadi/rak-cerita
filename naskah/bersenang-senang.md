@@ -45,3 +45,12 @@ Same kit and cast rules as the other redrawn books (`tools/paper-theatre/`, page
 A cloudy afternoon in Bimo's kampung, and kerupuk rain down instead of water. Above the clouds a clumsy green giant (a friendly nod to Buto Ijo) is eating lunch and has knocked over his jar, then the kecap, then rice and a fried egg that lands on Pak Darto's head like a hat.
 Bimo climbs the guava tree and shouts; the giant blushes, wipes the kampung with his napkin, and leaves the kerupuk as a gift. Evening feast. Last page: the giant's es teh glass tips and the rain tastes sweet.
 Rules: max 9 words per sentence, max 7 sentences per page, simple and coordinate sentences only, no dialogue. 16 pages is under the 24 to 48 in the rule, like Ke Mana Bulan Pergi?.
+
+### Art for Hujan Kerupuk (paper-theatre redraw, 2026-12-24)
+
+Same kit and cast rules as the other redrawn books (`tools/paper-theatre/`, pages in `hujan-kerupuk.js`).
+
+- **The cast:** Bimo, Bu Siti and Pak Darto are `anak()` in `chars.js`, the same build as Kiki and Ibu. Bu Siti wears a green jilbab (the same drawing as Sari's), Pak Darto a moustache and a dotted shirt. New: the green giant `raksasa()`, drawn from the waist up, whose arms are given as hand positions and bend at the elbow by themselves, and Si Oyen, the orange cat `kucing()` (standing, jumping, sitting full).
+- **The kampung** (three houses, road, rain clouds) and the giant's table above the clouds are the same throughout.
+- Kept for the taps: Si Oyen on p.4 (`#cat4`), Bimo in the tree on p.9 (`#b9`), the napkin on p.12. On p.16 Bimo now sticks his tongue out, as the text says.
+- The site uses baked WebP pictures (`site/gambar/hujan-kerupuk/`, about 1.2 MB, loaded page by page). Print from a vector build.
