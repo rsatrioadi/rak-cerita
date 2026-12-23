@@ -15,7 +15,7 @@ function split(a,b,at=.66,side=1,vertical=false){
    everyone standing at the same depth; each character's own size relative to Tika is set here, once, so
    Kancil can never end up taller than Tika by accident. Heights at s=1: Tika 194, Kancil 140, owl 97,
    slow loris 78, porcupine 42, frog 39 (in picture units, 500 = the picture's height). */
-const CAST={bimo:1,siti:1.25,darto:1.3,kucing:1,dodi:1,nenek:1.25,bebek:1,kambing:1,gurita:1,tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62,nara:1,sari:1,kiki:1,teman:1,besar:1.22,adik:.78,ibu:1.3,gajah:1,tikus:.62};
+const CAST={raka:1,rakaSD:1,dimas:1,ayah:1.3,guru:1.25,bimo:1,siti:1.25,darto:1.3,kucing:1,dodi:1,nenek:1.25,bebek:1,kambing:1,gurita:1,tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62,nara:1,sari:1,kiki:1,teman:1,besar:1.22,adik:.78,ibu:1.3,gajah:1,tikus:.62};
 const sized=(n,o)=>Object.assign({},o,{s:(o.s==null?1:o.s)*CAST[n]});
 
 /* ---------- connected limbs ----------
@@ -578,9 +578,14 @@ const ANAK={
  nenek:{skin:'#c08660',skinD:'#97603f',hair:'#d8d4cc',hairL:'#f4f1ea',brow:'#a8a29a',top:'#8e5bb5',topD:'#6c3f92',shoe:'#4a3428',sock:'#c08660',ink:'#1e1210',cheek:'#ff8f7e',st:{top:'dress',bottom:null,hair:'bun'},leg:30,headS:.84,glasses:'#5a3a2a'},
  bimo:{skin:'#8f5a38',skinD:'#6f4226',hair:'#18110f',hairL:'#3a2a24',brow:'#18110f',top:'#f28c28',topD:'#d06a12',bot:'#2f4a8a',botD:'#22376a',shoe:'#2a2422',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e',st:{top:'tee',bottom:'shorts',hair:'short'}},
  siti:{skin:'#c08660',skinD:'#97603f',jil:'#3fae6a',jilD:'#2d8a50',brow:'#3a2620',top:'#f2c14e',topD:'#d29e2c',shoe:'#5a3a2a',sock:'#c08660',ink:'#1e1210',cheek:'#ff8f7e',st:{top:'dress',bottom:null,hair:'hijab'},leg:30,headS:.84},
- darto:{skin:'#8a5634',skinD:'#6a3e22',hair:'#1a1311',hairL:'#3a2a24',brow:'#1a1311',top:'#8a5a34',topD:'#6a4224',dots:'#e2b66a',bot:'#2f3b4f',botD:'#1f2838',shoe:'#2a2422',sock:'#8a5634',ink:'#1e1210',cheek:'#ff7f6e',stache:'#1a1311',st:{top:'tee',bottom:'shorts',hair:'short'},leg:30,headS:.84}};
+ darto:{skin:'#8a5634',skinD:'#6a3e22',hair:'#1a1311',hairL:'#3a2a24',brow:'#1a1311',top:'#8a5a34',topD:'#6a4224',dots:'#e2b66a',bot:'#2f3b4f',botD:'#1f2838',shoe:'#2a2422',sock:'#8a5634',ink:'#1e1210',cheek:'#ff7f6e',stache:'#1a1311',st:{top:'tee',bottom:'shorts',hair:'short'},leg:30,headS:.84},
+ raka:{skin:'#9a6142',skinD:'#7a4630',hair:'#1a1311',hairL:'#3e2c26',brow:'#1a1311',top:'#3a86d4',topD:'#2a66a8',bot:'#2f3b4f',botD:'#1f2838',shoe:'#2a2422',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e',st:{top:'tee',bottom:'shorts',hair:'short'}},
+ rakaSD:{skin:'#9a6142',skinD:'#7a4630',hair:'#1a1311',hairL:'#3e2c26',brow:'#1a1311',top:'#f7f5ef',topD:'#d8d4c8',bot:'#c7362b',botD:'#982519',shoe:'#26201d',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e',st:{top:'tee',bottom:'shorts',hair:'short'}},
+ dimas:{skin:'#c48a5e',skinD:'#9a6640',hair:'#2a1d16',hairL:'#4a362c',brow:'#2a1d16',top:'#f4c430',topD:'#d29e1a',bot:'#34495e',botD:'#243444',shoe:'#3a2a24',sock:'#f2f0ea',ink:'#1e1210',cheek:'#ff7f6e',glasses:'#3a2a24',st:{top:'tee',bottom:'shorts',hair:'short'}},
+ ayah:{skin:'#94603d',skinD:'#744629',hair:'#1a1311',hairL:'#3a2a24',brow:'#1a1311',top:'#8b4a2b',topD:'#6a3418',dots:'#f2c14e',bot:'#3a3a48',botD:'#2a2a36',shoe:'#2a2422',sock:'#94603d',ink:'#1e1210',cheek:'#ff7f6e',stache:'#1a1311',st:{top:'tee',bottom:'shorts',hair:'short'},leg:30,headS:.84},
+ guru:{skin:'#c48a5e',skinD:'#9a6640',jil:'#e05d8b',jilD:'#b8406a',brow:'#3a2620',top:'#2d6a8f',topD:'#1f4f6c',shoe:'#3a2a24',sock:'#c48a5e',ink:'#1e1210',cheek:'#ff8f7e',st:{top:'dress',bottom:null,hair:'hijab'},leg:30,headS:.84}};
 function anak(o={}){const who=o.who||'kiki';o=sized(who,o);
- const {x=0,y=0,s=1,flip=false,rot=0,turn=0,look=[0,0],mood='happy',arms='down',legs='stand',w={kiki:'Kiki',teman:'teman',besar:'anak besar',adik:'adik kecil',ibu:'Ibu',dodi:'Dodi',nenek:'Nenek',bimo:'Bimo',siti:'Bu Siti',darto:'Pak Darto'}[who],lt=1,front=null,hold='',cls='',fx='chr',chest='',tilt=0,back=''}=o;
+ const {x=0,y=0,s=1,flip=false,rot=0,turn=0,look=[0,0],mood='happy',arms='down',legs='stand',w={kiki:'Kiki',teman:'teman',besar:'anak besar',adik:'adik kecil',ibu:'Ibu',dodi:'Dodi',nenek:'Nenek',bimo:'Bimo',siti:'Bu Siti',darto:'Pak Darto',raka:'Raka',rakaSD:'Raka',dimas:'Dimas',ayah:'Ayah',guru:'Bu Guru'}[who],lt=1,front=null,hold='',cls='',fx='chr',chest='',tilt=0,back=''}=o;
  const K=ANAK[who],ST=K.st,A=typeof arms==='string'?MARMS[arms]:arms,L=K.leg||0,HS=K.headS||1;
  const shade=(a,b)=>split(a,b,.64,flip?-lt:lt);
  const by=legs==='sit'||legs==='swing'?40:legs==='squat'?36:0;
