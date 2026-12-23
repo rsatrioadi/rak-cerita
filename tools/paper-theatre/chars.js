@@ -15,7 +15,7 @@ function split(a,b,at=.66,side=1,vertical=false){
    everyone standing at the same depth; each character's own size relative to Tika is set here, once, so
    Kancil can never end up taller than Tika by accident. Heights at s=1: Tika 194, Kancil 140, owl 97,
    slow loris 78, porcupine 42, frog 39 (in picture units, 500 = the picture's height). */
-const CAST={tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62,nara:1,sari:1,kiki:1,teman:1,besar:1.22,adik:.78,ibu:1.3};
+const CAST={tika:1,kancil:.9,owl:.72,kukang:.81,katak:.7,landak:.72,lala:.62,nara:1,sari:1,kiki:1,teman:1,besar:1.22,adik:.78,ibu:1.3,gajah:1,tikus:.62};
 const sized=(n,o)=>Object.assign({},o,{s:(o.s==null?1:o.s)*CAST[n]});
 
 /* ---------- connected limbs ----------
@@ -416,13 +416,16 @@ function katak(o={}){o=sized('katak',o);const {x=0,y=0,s=1,flip=false,mood='happ
  g+=piece('M0 -44 Q26 -42 28 -18 Q28 -2 0 -1 Q-28 -2 -28 -18 Q-26 -42 0 -44Z',split(c,d,.74,flip?-1:1),.24);
  g+=path('M0 -26 Q16 -24 16 -12 Q14 -3 0 -3 Q-14 -3 -16 -12 Q-16 -24 0 -26Z',b);
  g+=circ(-26,-2,3,toe)+circ(-20,0,3,toe)+circ(26,-2,3,toe)+circ(20,0,3,toe);
- const ar=arms==='up'?['M-16 -26 Q-30 -40 -30 -52','M16 -26 Q30 -40 30 -52']:['M-16 -26 Q-22 -14 -16 -4','M16 -26 Q22 -14 16 -4'];
- g+=line(ar[0],c,6.4)+line(ar[1],c,6.4);
- if(arms==='up')g+=circ(-30,-53,3,toe)+circ(30,-53,3,toe);else g+=circ(-15,-2,2.8,toe)+circ(15,-2,2.8,toe);
+ const KA={up:['M-16 -26 Q-30 -40 -30 -52','M16 -26 Q30 -40 30 -52',[-30,-53],[30,-53]],point:['M-16 -26 Q-22 -14 -16 -4','M16 -26 Q34 -30 44 -40',[-15,-2],[45,-41]]};
+ const ar=KA[arms]||['M-16 -26 Q-22 -14 -16 -4','M16 -26 Q22 -14 16 -4',[-15,-2],[15,-2]];
+ if(arms!=='eyes'){g+=line(ar[0],c,6.4)+line(ar[1],c,6.4);
+ if(arms==='up')g+=circ(-30,-53,3,toe)+circ(30,-53,3,toe);else g+=circ(ar[2][0],ar[2][1],2.8,toe)+circ(ar[3][0],ar[3][1],arms==='point'?3:2.8,toe);}
  for(const sx of [-1,1]){g+=piece(`M${sx*14-9} -42 Q${sx*14} -56 ${sx*14+9} -42Z`,c,.2);
-  g+=circ(sx*14,-44,6.2,'#f4cb3a')+(mood==='calm'||mood==='sleep'?line(`M${sx*14-5} -44 Q${sx*14} ${mood==='sleep'?-41:-48} ${sx*14+5} -44`,ink,2):ell(sx*14,-44,mood==='scared'?1.6:3.2,mood==='scared'?3.2:4.6,ink)+circ(sx*14+1.4,-46,1,'#fff'))}
- g+=mood==='scared'?ell(0,-30,3,3.4,'#6b231f'):line(mood==='happy'||mood==='joy'?'M-10 -32 Q0 -25 10 -32':'M-8 -30 L8 -30',ink,2);
+  g+=circ(sx*14,-44,6.2,'#f4cb3a')+(mood==='calm'||mood==='sleep'||mood==='laugh'?line(`M${sx*14-5} -44 Q${sx*14} ${mood==='sleep'?-41:-48} ${sx*14+5} -44`,ink,2):ell(sx*14,-44,mood==='scared'?1.6:3.2,mood==='scared'?3.2:4.6,ink)+circ(sx*14+1.4,-46,1,'#fff'))}
+ g+=mood==='scared'?ell(0,-30,3,3.4,'#6b231f'):mood==='laugh'?path('M-11 -33 Q0 -18 11 -33Z','#7a2a35'):mood==='o'?ell(0,-30,3.4,4,'#7a2a35'):line(mood==='happy'||mood==='joy'?'M-10 -32 Q0 -25 10 -32':'M-8 -30 L8 -30',ink,2);
  g+=ell(-17,-32,3.4,2.2,'#ff8f8f',' opacity=".35"')+ell(17,-32,3.4,2.2,'#ff8f8f',' opacity=".35"');
+ /* hands over both eyes, for counting */
+ if(arms==='eyes')g+=line('M-16 -26 Q-30 -34 -18 -44','#62b84a',6.4)+line('M16 -26 Q30 -34 18 -44','#62b84a',6.4)+ell(-14,-45,8,6,c)+ell(14,-45,8,6,c)+circ(-20,-50,2.6,toe)+circ(-14,-52,2.6,toe)+circ(-8,-50,2.6,toe)+circ(20,-50,2.6,toe)+circ(14,-52,2.6,toe)+circ(8,-50,2.6,toe);
  return `<g ${at(x,y,s,flip)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
 /* Landak (porcupine): a round little brush of quills, soft face. */
 function landak(o={}){o=sized('landak',o);const {x=0,y=0,s=1,flip=false,mood='happy',w='landak',cls='',fx='chr',raised=0}=o;
@@ -638,3 +641,96 @@ const flat=(svg,c)=>svg.replace(/url\(#sp[0-9a-f]{12}\d+[rl]v?\)/g,c).replace(/#
 /* A soft shadow on the ground under someone (drawn once, does not move). */
 const groundShadow=(x,y,rx,ry=rx*.22,o=.45)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="url(#gShade)" opacity="${o}" pointer-events="none"/>`;
 const TINT={night:[.84,.88,1],cave:[.95,.8,.62]};
+/* ---------- Gajah Main Petak Umpet: Gajah, Tikus and Semut (Kodok is katak()) ----------
+   Gajah is a big, gentle Sumatran elephant drawn side-on, facing right, feet on y=0. One body piece with
+   four column legs tucked into it, a head that overlaps the body, a big ear laid over the join, and a trunk
+   that is one tube from the face (trunk: down, up, curl, sneeze, or a list of points). An ant can ride the trunk tip
+   (ant:true, or ant:'id' to make it tappable). Disguises: hat, glasses, stache, branch. */
+const GJ={c:'#a3abbd',d:'#7a8399',l:'#c2c9d6',ear:'#949db1',earIn:'#eeb0bb',nail:'#f1e7d3',ink:'#1b1820',tusk:'#f7f1e2',cheek:'#ff8f9f'};
+const GTRUNK={down:[[116,-138],[132,-118],[138,-90],[136,-62],[142,-42],[156,-38]],up:[[116,-140],[136,-150],[152,-176],[156,-204],[148,-222],[134,-220]],
+ curl:[[116,-138],[134,-122],[142,-98],[136,-78],[120,-74],[114,-86],[122,-96]],
+ sneeze:[[116,-140],[140,-156],[160,-186],[172,-220]]};
+function semut(o={}){const {x=0,y=0,s=1,rot=0,flip=false,id='',w='semut',cls='',fx='',wave=false}=o;
+ const c='#d63a2f',d='#9c2219',ink='#1a1010';let g='';
+ g+=line('M-4 -6 L-10 0 M0 -6 L-2 1 M4 -6 L8 1',ink,1.4);
+ g+=ell(-9,-7,6,4.6,d)+ell(0,-8,3.6,3.2,c)+ell(8,-11,4.6,4.2,c);
+ g+=line(wave?'M9 -14 Q12 -22 18 -24 M11 -14 Q16 -18 20 -16':'M9 -14 Q11 -20 16 -21 M11 -14 Q15 -17 19 -15',ink,1.2);
+ g+=circ(10,-12,1.2,'#fff')+circ(10.3,-12,.7,ink);
+ return `<g ${at(x,y,s,flip,rot)}><g ${id?`id="${id}" `:''}data-w="${w}"${fx?` filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
+function gajah(o={}){o=sized('gajah',o);
+ const {x=0,y=0,s=1,flip=false,rot=0,mood='happy',trunk='down',legs='stand',w='gajah',cls='',fx='chr',id='',ant=false,hat=false,glasses=false,stache=false,branch=false,look=[0,0],head=true,body=true,lt=1}=o;
+ const K=GJ;let g='';
+ /* tail first, so the body covers its root */
+ if(body){g+=line('M-92 -128 Q-112 -112 -110 -84','#7a8399',4)+path('M-114 -90 Q-110 -76 -104 -86 Q-106 -92 -110 -92Z','#4f566a');
+ /* legs: far pair darker, near pair in front; each starts inside the body */
+ const step=legs==='walk'?1:legs==='tiptoe'?.5:0;
+ const leg=(lx,fill,ang,near)=>{let l=path(`M${lx-15} -96 L${lx-15} -8 Q${lx-15} 0 ${lx-7} 0 L${lx+7} 0 Q${lx+15} 0 ${lx+15} -8 L${lx+15} -96Z`,fill);
+  if(near)l+=ell(lx-7,-3,3.4,3,K.nail)+ell(lx,-2.6,3.4,3,K.nail)+ell(lx+7,-3,3.4,3,K.nail);
+  return ang?`<g transform="rotate(${ang} ${lx} -90)">${l}</g>`:l};
+ g+=leg(-54,K.d,step*10,false)+leg(46,K.d,-step*10,false);
+ g+=piece('M-98 -112 Q-102 -170 -30 -178 Q44 -182 66 -142 Q74 -100 58 -66 Q2 -52 -70 -60 Q-100 -70 -98 -112Z',split(K.c,K.d,.74,1,true),.22);
+ g+=path('M-98 -112 Q-102 -170 -30 -178 Q-70 -160 -80 -112 Q-82 -80 -70 -60 Q-100 -70 -98 -112Z',K.d,' opacity=".35"');
+ g+=line('M-56 -164 Q-20 -174 18 -167',K.l,3,' opacity=".7"');
+ g+=leg(-72,K.c,-step*10,true)+leg(28,K.c,step*10,true);}
+ if(head){
+ /* branches stuck on for the tree disguise (behind the head, poking up from the back) */
+ if(branch){g+=line('M-40 -170 L-56 -236 M-52 -214 L-80 -238 M-10 -174 L-4 -250 M-6 -226 L18 -246 M40 -160 L60 -230 M54 -206 L80 -220','#7a5535',7);
+  for(const [cx,cy,r] of [[-60,-246,22],[-84,-244,16],[-4,-262,24],[22,-250,16],[62,-240,22],[84,-224,15]])g+=circ(cx,cy,r,'#5aa64a')+circ(cx-r*.3,cy-r*.3,r*.45,'#78c060',' opacity=".8"')}
+ g+=piece('M40 -170 Q58 -202 96 -194 Q128 -186 126 -150 Q124 -126 108 -118 Q86 -106 62 -114 Q40 -124 40 -150Z',K.c,.2);
+ g+=path('M60 -116 Q86 -108 108 -118 Q118 -124 122 -134 Q100 -120 70 -124Z',K.d,' opacity=".55"');
+ /* a small tusk under the trunk root */
+ g+=piece('M104 -122 Q112 -110 124 -110 Q118 -116 112 -124Z',K.tusk,.15);
+ /* trunk: one tube out of the face, with a few wrinkle rings */
+ const P=Array.isArray(trunk)?trunk:GTRUNK[trunk]||GTRUNK.down,C=spline(P,8),n=C.length;
+let tr='';
+ const T=tube(C,t=>lerp(15,7.5,t),false,true);
+ tr+=path(tube(C.slice(Math.floor(n*.4)),t=>lerp(11,7.5,t),false,true).d,'#120c18',' opacity=".18" transform="translate(1.4 2)"');
+tr+=path(T.d,K.c);
+ for(let k=Math.floor(n*.25);k<n-3;k+=Math.max(3,Math.floor(n/9))){const a=C[k-1],b=C[k+1],tx=b[0]-a[0],ty=b[1]-a[1],m=Math.hypot(tx,ty)||1,r=lerp(15,7.5,k/(n-1))*.7;
+  tr+=line(`M${pt(C[k][0]-ty/m*r,C[k][1]+tx/m*r)} L${pt(C[k][0]+ty/m*r,C[k][1]-tx/m*r)}`,K.d,1.8,' opacity=".8"')}
+ const E=C[n-1],E2=C[n-3],ang=Math.atan2(E[1]-E2[1],E[0]-E2[0]);
+ tr+=ell(E[0]+Math.cos(ang)*2,E[1]+Math.sin(ang)*2,4.2,2.6,'#4f566a',` transform="rotate(${f1(ang*180/Math.PI+90)} ${f1(E[0]+Math.cos(ang)*2)} ${f1(E[1]+Math.sin(ang)*2)})"`);
+ if(trunk==='sneeze')tr+=circ(E[0]+8,E[1]-14,5,'#dff4ff')+circ(E[0]+20,E[1]-6,4,'#dff4ff')+circ(E[0]-2,E[1]-24,3.4,'#dff4ff')+circ(E[0]+16,E[1]-26,3,'#dff4ff');
+ g+=tr;
+ /* mouth under the trunk */
+ const mouth={laugh:path('M90 -118 Q100 -104 112 -116 Q102 -112 90 -118Z','#7a2a35'),grin:line('M90 -119 Q100 -110 110 -117',K.ink,2),o:ell(100,-115,4,4.6,'#7a2a35'),
+  sneeze:line('M92 -118 Q100 -114 108 -118',K.ink,2),cross:line('M92 -117 Q100 -112 108 -117',K.ink,2),shut:line('M92 -118 Q100 -113 108 -118',K.ink,2)}[mood]||line('M92 -118 Q100 -112 108 -117',K.ink,2);
+ g+=mouth;
+ /* eye and brow */
+ const ex=94+(look[0]||0)*1.6,ey=-160+(look[1]||0)*1.6;
+ if(mood==='shut'||mood==='laugh')g+=line(`M${ex-6} ${ey} Q${ex} ${ey+(mood==='laugh'?-6:5)} ${ex+6} ${ey}`,K.ink,2.6);
+ else if(mood==='sneeze')g+=line(`M${ex-6} ${ey-4} L${ex+5} ${ey} L${ex-6} ${ey+4}`,K.ink,2.4);
+ else if(mood==='cross')g+=ell(ex,ey,6.4,7,'#fff')+circ(ex+2.8,ey-3,3,K.ink)+circ(ex+3.4,ey-4,1,'#fff')+line(`M${ex-6} ${ey-12} Q${ex} ${ey-15} ${ex+6} ${ey-11}`,K.d,2);
+ else if(mood==='o')g+=ell(ex,ey,6,7,'#fff')+circ(ex+.6,ey+.4,3.4,K.ink)+circ(ex+1.6,ey-1,1.1,'#fff')+line(`M${ex-6} ${ey-12} Q${ex} ${ey-16} ${ex+6} ${ey-12}`,K.d,2);
+ else g+=ell(ex,ey,5,6.2,K.ink)+circ(ex+1.7,ey-2.2,1.8,'#fff')+line(`M${ex-6} ${ey-11} Q${ex} ${ey-14} ${ex+5} ${ey-11}`,K.d,2);
+ g+=ell(104,-138,6,3.6,K.cheek,` opacity="${mood==='laugh'||mood==='grin'?.45:.3}"`);
+ /* the big ear, laid over the join of head and body */
+ g+=piece('M54 -178 Q22 -190 8 -164 Q-2 -132 16 -106 Q32 -92 50 -108 Q62 -128 60 -160Z',K.ear,.22);
+ g+=path('M50 -170 Q26 -180 16 -160 Q8 -134 22 -114 Q34 -104 46 -116 Q54 -132 54 -158Z',K.earIn,' opacity=".75"');
+ /* disguises */
+ if(stache)g+=piece('M100 -132 Q88 -134 80 -124 Q90 -126 98 -124 Q106 -120 112 -126 Q122 -122 130 -128 Q122 -136 112 -132Z','#3a2a22',.2);
+ if(glasses)g+=line('M70 -162 L86 -164',K.ink,2.4)+piece(`M${ex-12} -168 H${ex+12} Q${ex+12} -150 ${ex} -150 Q${ex-12} -150 ${ex-12} -168Z`,'#22202a',.2)+path(`M${ex-8} -165 L${ex-2} -165 L${ex-6} -158Z`,'#fff',' opacity=".4"');
+ if(hat)g+=piece('M36 -184 Q80 -200 132 -186 Q118 -178 84 -180 Q54 -178 36 -184Z','#d9a441',.22)+piece('M58 -184 Q60 -220 86 -222 Q110 -220 108 -186 Q84 -180 58 -184Z','#e8b94e',.22)+path('M59 -192 Q84 -186 108 -194 L108 -186 Q84 -180 58 -186Z','#c9332a');
+ if(ant)g+=semut({x:E[0]-2,y:E[1]-6,s:1.5,id:typeof ant==='string'?ant:'',rot:0});}
+ return `<g ${at(x,y,s,flip,rot)}><g ${id?`id="${id}" `:''}data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}
+/* Tikus: a little grey mouse who stands on her hind legs, big round ears, a long tail. */
+function tikus(o={}){o=sized('tikus',o);const {x=0,y=0,s=1,flip=false,mood='happy',w='tikus',cls='',fx='chr',arms='down',look=[0,0]}=o;
+ const c='#9a9aa6',d='#6f6f7d',b='#e6e0d8',pk='#f2a7b3',ink='#16131a';let g='';
+ g+=line('M-14 -12 Q-44 -6 -50 -30 Q-54 -48 -40 -52',pk,3.2);
+ g+=piece('M-16 -2 Q-20 6 -6 4 L-4 -6Z M16 -2 Q20 6 6 4 L4 -6Z',d);
+ g+=piece('M0 -62 Q22 -60 22 -32 Q22 -4 0 -2 Q-22 -4 -22 -32 Q-22 -60 0 -62Z',split(c,d,.72,flip?-1:1),.22);
+ g+=path('M0 -46 Q13 -44 13 -26 Q12 -8 0 -8 Q-12 -8 -13 -26 Q-13 -44 0 -46Z',b);
+ const ar=arms==='up'?['M-14 -46 Q-28 -60 -26 -74','M14 -46 Q28 -60 26 -74']:arms==='hide'?['M-14 -46 Q-10 -34 -2 -34','M14 -46 Q10 -34 2 -34']:['M-14 -46 Q-22 -34 -16 -22','M14 -46 Q22 -34 16 -22'];
+ g+=line(ar[0],c,5.4)+line(ar[1],c,5.4);
+ const hd=arms==='up'?[[-26,-75],[26,-75]]:arms==='hide'?[[-2,-34],[2,-34]]:[[-16,-21],[16,-21]];g+=circ(hd[0][0],hd[0][1],3,pk)+circ(hd[1][0],hd[1][1],3,pk);
+ /* head with round ears */
+ for(const sx of [-1,1])g+=piece(`M${sx*18} -104 m-13 0 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0`,c,.2)+circ(sx*18,-104,8,pk);
+ g+=piece('M0 -100 Q20 -98 20 -80 Q20 -62 0 -58 Q-20 -62 -20 -80 Q-20 -98 0 -100Z',c,.2);
+ g+=path('M-9 -70 Q0 -62 9 -70 Q8 -60 0 -59 Q-8 -60 -9 -70Z',b);
+ const ex=(look[0]||0)*1.4,ey=(look[1]||0)*1.4;
+ for(const sx of [-1,1])g+=mood==='laugh'||mood==='shut'?line(`M${sx*8-4} -82 Q${sx*8} ${mood==='laugh'?-86:-79} ${sx*8+4} -82`,ink,2):ell(sx*8+ex,-82+ey,2.8,3.4,ink)+circ(sx*8+1+ex,-83.4+ey,.9,'#fff');
+ g+=ell(0,-71,2.8,2.2,'#e0707f');
+ for(const sx of [-1,1])g+=line(`M${sx*6} -70 L${sx*20} -73 M${sx*6} -68 L${sx*20} -66`,'#5a5a66',1,' opacity=".7"');
+ g+=mood==='laugh'?path('M-5 -66 Q0 -58 5 -66Z','#7a2a35'):mood==='o'?ell(0,-64.5,2,2.4,'#7a2a35'):line('M-4 -66 Q0 -63 4 -66',ink,1.5);
+ g+=ell(-12,-74,3,2,'#ff8f9f',' opacity=".4"')+ell(12,-74,3,2,'#ff8f9f',' opacity=".4"');
+ return `<g ${at(x,y,s,flip)}><g data-w="${w}" ${fx?`filter="url(#${fx})"`:''}${cls?` class="${cls}"`:''}>${g}</g></g>`}

@@ -16,6 +16,15 @@ Then he has to seek and can't find the ant, which has been sitting on the tip of
 Refrain: *Ketahuan!* Tap Gajah on every hiding page; tap to count along on the counting pages; on p.15 the reader helps find Semut.
 Rules: max 5 words per sentence, max 3 sentences per page (checked with a script). About 62 different words, above the 5 to 20 in the rule, as with the other A books.
 
+### Art (paper-theatre redraw, 2026-12-22)
+
+Same kit and cast rules as the other redrawn books (`tools/paper-theatre/`, pages in `gajah-petak-umpet.js`).
+
+- **The cast:** `gajah()` is one connected figure, side-on: one body with four column legs tucked in, a head over the body, the big ear laid over the join, and the trunk as one tube out of the face (down, up, curl, sneeze). Kodok is the tree frog `katak()` from *Ke Mana Bulan Pergi?* (it now also covers its eyes, points and laughs); `tikus()` and `semut()` are new. The ant can ride the trunk tip.
+- **The meadow** is the same on every page: sun, paper clouds, two layers of hills, two trees, flowers. Props: a thin lamp post, a big sunflower, a bucket, a pond, a mouse hole, a rock, a leaf. Evening sky on p.17-18.
+- **Changed from the first version:** on p.12 Gajah counts with his face to a tree (the trunk over the eyes did not read in side view); on p.7 he stands in the bucket. ALT text updated for p.7, 8 and 12.
+- The site uses baked WebP pictures (`site/gambar/gajah-petak-umpet/`, about 0.9 MB, loaded page by page). Print from a vector build.
+
 ## Topi Ungu Nenek (B1, 15 pages)
 
 Nenek goes to the market and leaves her big purple hat. Dodi drops things in and something sillier comes out: apple → duck, spoon → walking red boots, ball → goat that chews the tablecloth, socks → octopus wearing socks on all eight legs, one pencil → a hundred pencils raining down.
