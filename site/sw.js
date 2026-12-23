@@ -1,6 +1,6 @@
 /* Rak cerita service worker: makes the app installable and readable offline.
    When you add a book, add its page to PAGES and bump VERSION. */
-const VERSION = 'v13';
+const VERSION = 'v14';
 const CACHE = 'rak-cerita-' + VERSION;
 const FONTS = 'rak-cerita-fonts';
 const PAGES = [
@@ -25,7 +25,8 @@ const ASSETS = [
   'sampul/batu-bersinar.webp',
   'sampul/biru-langit.webp',
   'sampul/giliran-kiki.webp',
-  'sampul/gajah-petak-umpet.webp'
+  'sampul/gajah-petak-umpet.webp',
+  'sampul/topi-ungu-nenek.webp'
 ];
 
 self.addEventListener('install', e => {
