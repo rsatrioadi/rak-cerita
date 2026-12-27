@@ -117,10 +117,10 @@ S[7]=()=>room({wall:'gLmEve',win:[560,60,180,140,'gLmDusk'],sunIn:false})+lamp(4
  +`<g transform="translate(310 372)"><g data-w="nasi">${ell(0,0,50,13,'#fff')+path('M-26 -2 Q-22 -26 0 -28 Q22 -26 26 -2Z','#fffdf6')+path('M18 -10 h22 v10 h-22Z','#b07a3a')}</g></g>`+steam(310,352)+path('M530 330 h22 v38 h-22Z','#cfe8f7',' opacity=".85"')+grain(.6);
 
 /* 8. Raka tells it all. Ayah listens to the end: "Iya, itu memang tidak adil." */
-S[8]=()=>living()+raka({x:380,y:374,legs:'sit',mood:'neutral',turn:.4})+ayah({x:480,y:402,s:1,legs:'sit',mood:'happy',turn:-.4,arms:[[52,86],[10,6]]})+sofaFront()+grain(.6);
+S[8]=()=>living()+sofaFront()+raka({x:380,y:352,legs:'sofa',feet:'out',mood:'neutral',turn:.4})+ayah({x:480,y:391,s:1,legs:'sofa',mood:'happy',turn:-.4,arms:[[52,86],[10,6]]})+grain(.6);
 
 /* 9. "What can you still change?" Raka thinks for a long time. */
-S[9]=()=>living()+raka({x:380,y:374,legs:'sit',mood:'think',arms:'chin'})+ayah({x:490,y:402,s:1,legs:'sit',mood:'happy',turn:-.4,arms:'clasp'})+sofaFront()
+S[9]=()=>living()+sofaFront()+raka({x:380,y:352,legs:'sofa',feet:'out',mood:'think',arms:'chin'})+ayah({x:490,y:391,s:1,legs:'sofa',mood:'happy',turn:-.4,arms:'clasp'})
  +circ(356,262,6,'#fff')+circ(340,238,10,'#fff')+`<g transform="translate(290 168)"><g data-w="berpikir"><g class="bob">${ell(0,0,78,48,'#fff')+circ(-46,-24,30,'#fff')+circ(40,-28,32,'#fff')}<text x="-22" y="16" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="48" fill="#ff8a1f">?</text><text x="24" y="10" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="38" fill="#3a7bd5">?</text></g></g></g>`+grain(.6);
 
 /* 10. He writes a letter to Bu Guru. */
