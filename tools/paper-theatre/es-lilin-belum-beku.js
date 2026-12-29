@@ -194,8 +194,8 @@ S[16]=()=>`<rect width="800" height="500" fill="url(#gElDay)"/>`+L1(cloud(130,80
  +L2(`<g data-w="teras">${path('M0 292 H800 V336 H0Z','#e9dcc6')+line([1,2,3,4,5,6,7].map(i=>`M${i*110-40} 292 L${i*110-60} 336`).join('')+'M0 314 H800','#cdbb9c',1.6)+piece('M0 336 H800 V440 H0Z','#9a6a3e',.25)+line('M0 370 H800 M0 404 H800','#7e5430',2)+line('M0 337 H800','#c49a6a',3)}</g>`)+path('M0 440 H800 V500 H0Z','#8fbf5a')
  +`<g transform="translate(600 326) rotate(-6)"><g data-w="kertas">${piece('M-30 -12 H30 V12 H-30Z','#fffbe6',.2)}<text x="0" y="5" text-anchor="middle" font-family="Patrick Hand,Andika,sans-serif" font-weight="700" font-size="11" fill="#e63946">JANGAN DIBUKA</text></g></g>`
  +`<g transform="translate(690 330)"><g data-w="jeruk">${circ(0,-12,13,'#ff9a1f')+circ(24,-10,11,'#ffa83a')+path('M-2 -25 q4 -6 9 -4 q-4 4 -9 4Z','#5fa046')}</g></g>`
- +raka({x:300,y:336,legs:'swing',arms:[[10,6],[150,-150]],mood:'joy',hold:pop(26,-128,{s:.8,st:'frozen',r:-10})})
- +dimas({x:420,y:336,legs:'swing',arms:[[150,-150],[10,6]],mood:'laugh',turn:-.3,hold:pop(-26,-128,{s:.8,st:'frozen',r:10})})+grain(.6);
+ +raka({x:300,y:336,legs:'swing',arms:[[10,6],[60,150]],mood:'joy',hold:pop(50,-112,{s:.8,st:'frozen',r:8})})
+ +dimas({x:420,y:336,legs:'swing',arms:[[60,150],[10,6]],mood:'laugh',turn:-.3,hold:pop(-50,-112,{s:.8,st:'frozen',r:-8})})+grain(.6);
 
 /* 17. The end: the note and two frozen ice pops. */
 S[17]=()=>`<rect width="800" height="500" fill="url(#gElDay)"/>`+L2(path('M0 330 H800 V500 H0Z','#cdb388'))
