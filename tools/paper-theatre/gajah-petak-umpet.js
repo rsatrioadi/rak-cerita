@@ -59,7 +59,7 @@ S[1]=()=>meadow()+gj({x:420,y:452,s:1,mood:'laugh',trunk:'up'})+kodok({x:150,y:4
  +daun(680,462,.9,12)+ant(608,355,1.8,{wave:true})+grain(.6);
 
 /* 2. Kodok counts (tap: Satu, dua, tiga). Gajah and Tikus tiptoe away. */
-S[2]=()=>meadow({trees:[[200,382,1.6,5],[758,354,.95,9]]})+kodok({x:250,y:458,arms:'eyes'})+nums([['Satu',470],['dua',580],['tiga…',690]])
+S[2]=()=>meadow({trees:[[200,382,1.6,5],[758,354,.95,9]]})+kodok({x:250,y:458,arms:'eyes'})+nums([['Satu',440],['dua',550],['tiga…',660]],150)
  +gj({x:540,y:474,s:.8,mood:'grin',legs:'tiptoe',cls:'bob'})+tik({x:740,y:474,s:.8,mood:'happy',cls:'bob'})+grain(.6);
 
 /* 3. Tikus into the hole, Semut onto a leaf, Gajah looks for a place. */
@@ -70,7 +70,7 @@ S[3]=()=>meadow()+lubang(130,444)+tik({x:128,y:440,s:.8,mood:'happy',arms:'hide'
 S[4]=()=>meadow()+gj({x:390,y:466,s:1.15,mood:'grin',id:'g4'})+tiang(452,472)+kodok({x:118,y:462,arms:'point',mood:'laugh'})+grain(.6);
 
 /* 5. Main lagi! Kodok counts again; Gajah tiptoes off smiling. */
-S[5]=()=>meadow({trees:[[200,382,1.6,5],[758,354,.95,9]]})+kodok({x:250,y:458,arms:'eyes'})+nums([['Satu',470],['dua',580],['tiga…',690]])
+S[5]=()=>meadow({trees:[[200,382,1.6,5],[758,354,.95,9]]})+kodok({x:250,y:458,arms:'eyes'})+nums([['Satu',440],['dua',550],['tiga…',660]],150)
  +gj({x:590,y:474,s:.85,mood:'grin',legs:'tiptoe',cls:'bob'})+grain(.6);
 
 /* 6. Behind a sunflower; his ears show (tap #g6). */
@@ -95,7 +95,7 @@ S[11]=()=>meadow()+gj({x:400,y:462,s:1.05,mood:'laugh',trunk:'up'})+kodok({x:130
 
 /* 12. Gajah counts with his face to a tree (tap: Satu… Sepuluh!). The ant is already on his trunk. */
 const countG=()=>meadow({trees:[[46,352,1,5]]})+gj({x:420,y:474,s:1,mood:'shut',trunk:'curl',ant:true})+L2(tree(588,390,1.75,7))
- +nums([['Satu',80],['dua',190],['tiga…',300]],110)+word('sepuluh!',200,214,'#e63946',52,'pulse',.6)+grain(.6);
+ +nums([['Satu',80],['dua',190],['tiga…',300]],170)+word('sepuluh!',200,256,'#e63946',52,'pulse',.6)+grain(.6);
 S[12]=countG;
 
 /* 13. Tikus found! Kodok found! Where is Semut? */
