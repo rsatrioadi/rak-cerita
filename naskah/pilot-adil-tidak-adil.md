@@ -83,3 +83,12 @@ The pictures use the same paper-theatre kit and cast rules as the other redrawn 
 - **Story beats kept from the first version:** the storm cloud over Kiki's head grows and shrinks with her anger (p.5-8), the big kid dashes in (p.4), the sandcastle builds up with each tap (p.9). Ibu now stands by the bench on p.1.
 - The site uses baked WebP pictures (`site/gambar/giliran-kiki/`, about 0.8 MB, loaded page by page). The swing and its rider stay drawn in the browser so they can rock. Print from a vector build.
 
+## Art (paper-theatre redraw of *Layangan Miring*, 2026-12-24)
+
+Same kit and cast rules as the other redrawn books (`tools/paper-theatre/`, pages in `layangan-miring.js`).
+
+- **The cast** is `anak({who})` in `chars.js`, the same build as Kiki: Raka (blue at home, white shirt and red shorts at school), Dimas (yellow, round glasses), Ayah (batik shirt, moustache; a grown-up) and Bu Guru (pink jilbab, blue dress). The other children at the contest are the Giliran Kiki children, small and faded, and they answer "teman" when tapped.
+- **The kites:** Raka's orange kite is lopsided on purpose; Dimas's red dragon kite has gold horns and a long tail; Dimas's own kite at the end is blue.
+- **Places:** the kite field (day, grey, sunset), the school wall with the poster, Raka's room, the dining table, the sofa, the desk at night, the classroom.
+- Kept for the taps: the kite that builds up on p.2 (`#b2`), the kite and string that rise on p.12 (`#k12`, `#s12`, the string starting at Raka's hand). On the sofa Ayah's hand rests on Raka's shoulder.
+- The site uses baked WebP pictures (`site/gambar/layangan-miring/`, about 0.6 MB, loaded page by page). Print from a vector build.
